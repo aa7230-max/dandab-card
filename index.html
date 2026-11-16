@@ -2324,10 +2324,14 @@ label.srow{justify-content:flex-start;cursor:pointer}
   }
   function padRedraw(){cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.restore();PAD.strokes.forEach(drawStroke)}
   function padPt(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  /* S펜을 뒤집은 지우개 끝: 브라우저가 button 5(또는 buttons 32)로 알려 줘요. 그때는 지우개로 그려요. */
+  function penEraser(e){return e.pointerType==="pen"&&(e.button===5||(e.buttons&32)===32)}
   cv.addEventListener("pointerdown",function(e){
-    if(e.button>0)return;e.preventDefault();
+    var er=penEraser(e);
+    if(e.button>0&&!er)return;e.preventDefault();
     try{cv.setPointerCapture(e.pointerId)}catch(err){}
-    PAD.cur={erase:PAD.tool==="erase",color:PAD.color,size:PAD.tool==="erase"?24:PAD.size,pts:[padPt(e)],id:e.pointerId};
+    var erase=er||PAD.tool==="erase";
+    PAD.cur={erase:erase,color:PAD.color,size:erase?24:PAD.size,pts:[padPt(e)],id:e.pointerId};
     PAD.strokes.push(PAD.cur);drawStroke(PAD.cur);
   });
   cv.addEventListener("pointermove",function(e){
