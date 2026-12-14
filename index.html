@@ -416,6 +416,18 @@ a.ghost{text-decoration:none;display:inline-flex;align-items:center;color:var(--
 .acc i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%)}
 .acc[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 label.srow{justify-content:flex-start;cursor:pointer}
+
+/* concept map */
+.mapwrap{position:relative;height:430px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.mapwrap svg line{stroke:var(--line);stroke-width:1.5}
+.mapnode{position:absolute;transform:translate(-50%,-50%);border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:7px 10px;font-size:12.5px;font-weight:600;line-height:1.25;max-width:118px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.mapnode small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.mapnode[aria-pressed="true"]{border-color:var(--accent);background:var(--sage-soft)}
+.mapcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--on-accent);border-radius:999px;padding:12px 16px;font-family:var(--font-display);font-size:16px;text-align:center;max-width:150px;line-height:1.3}
+.mapcards{display:flex;flex-direction:column;gap:8px}
+.mapcard{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14.5px}
+.mapcard em{font-style:normal;color:var(--muted);font-size:12.5px;white-space:nowrap}
 </style></head><body><div class="wrap">
 
   <!-- SPLASH -->
@@ -503,6 +515,9 @@ label.srow{justify-content:flex-start;cursor:pointer}
       <div class="row2">
         <button type="button" class="primary" id="f-all">▶ 전체 풀기</button>
         <button type="button" class="ghost" id="open-list">📋 목록 · 검색</button>
+      </div>
+      <div class="row2">
+        <button type="button" class="ghost" id="open-map">🗺 개념 연결 지도</button>
       </div>
       <div>
         <h2>차시</h2>
@@ -839,6 +854,20 @@ label.srow{justify-content:flex-start;cursor:pointer}
     <button type="button" class="ghost" id="l-more" hidden="">더 보기</button>
   </section>
 
+
+  <section id="map" class="wrap" hidden="" aria-label="개념 연결 지도">
+    <div class="topbar">
+      <button type="button" class="back-btn" id="map-back">← 돌아가기</button>
+    </div>
+    <div>
+      <div class="eyebrow">개념 연결 지도</div>
+      <h1 style="font-size:clamp(28px,8vw,38px)">헷갈리는 개념 묶어 보기</h1>
+      <p style="color:var(--muted);margin:8px 0 0">묶음을 누르면 관련 카드가 아래에 나와요. 카드를 누르면 그 카드부터 공부해요.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="덱" id="map-tabs"></div>
+    <div class="mapwrap" id="map-wrap"></div>
+    <div id="map-panel"></div>
+  </section>
 </div><div class="modal" id="resume" hidden="" role="dialog" aria-modal="true" aria-labelledby="rs-title">
   <div class="sheet">
     <div class="eyebrow">이어서 풀기</div>
@@ -1462,140 +1491,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
     w10:"3 · 5 · 9 · 12 · 15",
     w23:"5~10 % 비우기",
     w48:"낄낄 (알킬알루미늄 · 알킬리튬)",
-    w49:"특일이 (특수인화물 · 1석 · 2석) 접지",
-    g1:"하한 10 아래, 차이 20 위",
-    g2:"예외는 암브(암모니아·브롬화메탄)",
-    g3:"헬수질산 · 269·252·196·183",
-    g4:"메프암부 · 162·42·33·0.5",
-    g5:"오천(5,000) 이하가 독성",
-    g6:"포스겐 0.05, 제일 독하다",
-    g7:"암일시 · 산황벤 · 염브이",
-    g8:"헬네아 크크라(크립톤·크세논·라돈)",
-    g9:"포염아 황시암 산염",
-    g10:"수수아이 3등급, 에석 2등급",
-    g11:"산분화(산화·분해·화합)",
-    g12:"주투침(주수·투입·침지)",
-    g13:"다공 75~92 · 충전 2.5 · 정치 1.5",
-    g14:"석생카아(석회석→생석회→카바이드→아세틸렌)",
-    g15:"순도 98, 두 달(60일) 안에 이사",
-    g16:"산구구오 수구팔오 아구팔",
-    g17:"가연 속 산소 넷(4%), 산소 속 합계 둘(2%)",
-    g18:"산수아 · 액염 · 액암",
-    g19:"숯목코는 표면, 석목종중은 분해",
-    g20:"알가등경 증발, 메프아 확산",
-    g22:"독백 가삼 조육 · 액화는 1·3·6톤",
-    g23:"오십 미터마다 문 하나",
-    g25:"가산 만팔천, 독성 만이천",
-    g26:"황화 영점영이, 암모 영점이, 황 영점오",
-    g27:"높이 1.6~2 · 화기 2m · 전선 15cm · 스위치 60cm",
-    g28:"자연 3%(300cm²), 강제 0.5",
-    g29:"열 퍼센트(10%) 이하 합격",
-    g31:"산녹 아황 수주 암백 염갈",
-    g32:"의료는 산백 에자 질흑 헬갈",
-    g33:"염소는 셋, 포스겐 둘, 시안 하나 — 가성소다는 공통",
-    g34:"15 아세 · 35 충전 · 40 한계",
-    g37:"아홉 할(90%)까지만",
-    g38:"마흔 도(40℃) 아래 따뜻한 물",
-    g39:"주관은 매달, 기타는 석 달",
-    g40:"가압주 · 아유고 · 암합압",
-    g41:"가반주 · 아지 · 가압오 · 화염",
-    g42:"가불공분수불가",
-    g43:"저안긴 · 역역기 · 자",
-    g44:"내d 압p 유o 안e 본i 특s",
-    g45:"터보는 원사축, 용적은 왕회",
-    g46:"직렬은 높이(양정), 병렬은 양(유량)",
-    g47:"낮·줄·넓·양(낮추고 줄이고 넓히고 양흡입)",
-    g49:"조관유(조압수조·관성차·유속)",
-    g50:"분해 2년 · 작동 매주 · 필터 3년",
-    g51:"레피엑(레이놀즈·피셔·엑셀플로우)",
-    g52:"한조면가(한냉·조성·면적·가감)",
-    g53:"접촉 열압저열, 비접촉 광고방색",
-    g54:"1차는 액분, 2차는 부벨다전",
-    g55:"직접은 습식, 차압은 피오벤로",
-    g56:"화학 흡연화, 물리 열밀적자",
-    g57:"캐리어는 수헬네아질, 흡착은 활활실",
-    g58:"이산·산소·일산 순서, 흡수제는 가성·피로·구리",
-    g59:"헴펠은 탄화수소가 둘째",
-    g60:"방향 엘보, 분기 티와이, 끝은 플캡맹",
-    g61:"산소는 물, 염소는 황산, LPG는 식물성",
-    g63:"1종은 사람 많은 곳 · 천 제곱·삼백 명",
-    g64:"2종은 주택 · 백에서 천",
-    g65:"높이 2m · 철콘 12 · 블록 15 · 박판 3.2 · 후판 6",
-    g66:"은백 탱크에 빨간 이름",
-    g67:"내압은 1.5배, 기밀은 상용 이상",
-    g68:"여덟 할(8/10) 이하에서 열리고, 산소는 1.5배",
-    g69:"천·천·오백·다섯",
-    g70:"다섯·다섯·백십(5m³·5m·110℃)",
-    g71:"냉동 반년 · 압축 1년 · 기타 2년",
-    g72:"땅속 1m, 마흔 도 이하",
-    g73:"일점오 · 십 · 삼백",
-    g74:"경계 스물(20m), 설비끼리 서른(30m)",
-    g75:"염소는 아암수와 같은 차 금지",
-    g76:"아세 다섯(5mg), 탄화 오백(500mg)",
-    g77:"동은 62 이하, 표면 70 이하",
-    g78:"산화에틸렌은 다섯 도 이하로 차갑게",
-    s1:"손원예대",
-    s2:"일·이구·삼백(1:29:300)",
-    s3:"사개불사상, 셋째(불안전)를 끊어라",
-    s4:"통기부직사상, 통제가 먼저",
-    s5:"조발분선적",
-    s6:"도수는 백만 시간",
-    s7:"강도는 천 시간",
-    s8:"연천인은 천 명, 종합은 도강 곱의 루트",
-    s9:"소라인 · 중스태프 · 대라스",
-    s10:"정수특임",
-    s11:"무선참",
-    s12:"현본대목",
-    s13:"생안사존자",
-    s14:"기동습습감",
-    s15:"빨금 노주 파지 초안",
-    s16:"A 떨어짐, B 넘어짐, E 전기",
-    s17:"진은 먼지, 독은 가스",
-    s18:"지기태(지식→기능→태도)",
-    s20:"OJT는 안, Off는 밖",
-    s22:"감저처행",
-    s24:"공운개(공간·운동·개념)",
-    s26:"극조평(극단·조절·평균)",
-    s27:"준파결대공기",
-    s28:"제거·공학·관리·보호구, 보호구는 마지막",
-    s29:"PHA는 처음, FMEA는 고장",
-    s30:"AND는 다, OR은 하나",
-    s31:"직렬은 곱해서 줄고, 병렬은 빼서 는다",
-    s32:"착오는 머리(계획), 실수는 손(실행)",
-    s38:"사기매관, 전부 M",
-    s39:"목기인지원",
-    s40:"Fail은 고장, Fool은 실수",
-    s41:"협끼절물접회",
-    s42:"협은 왕복, 끼는 회전-고정, 물은 회전끼리",
-    s43:"안전율은 극한 나누기 설계",
-    s44:"양광수손",
-    s45:"1.6 곱하기 시간",
-    s46:"1분 돌리고, 옆면 금지",
-    s48:"과권훅",
-    s51:"2미터 · 40센티 · 3센티",
-    s52:"상중발기",
-    s53:"사람은 추락, 물건은 낙하",
-    s54:"서른 이하, 열다섯 넘으면 미끄럼 방지",
-    s55:"예순 센티(60cm) 삐죽",
-    s56:"히빙은 점토가 부풀고, 보일링은 모래가 끓는다",
-    s57:"타우는 씨 더하기 시그마 탄젠트 파이",
-    s58:"열여덟에서 스물셋반(18~23.5%)",
-    s59:"강시달이",
-    s61:"크기가 1차, 시간·경로·전원",
-    s63:"삼십 밀리(30mA), 영점영삼 초(0.03초)",
-    s65:"접습대이",
-    s66:"내압력유안본",
-    s67:"영은 항상, 일은 평소, 이는 가끔",
-    s69:"굉은 음속을 넘는다",
-    s71:"가산점 · 제거·질식·냉각·억제",
-    s72:"물냉 · 포질냉 · 탄질 · 분억",
-    s73:"1산 2가 3자 4인 5자 6산",
-    s74:"안파긴역",
-    s75:"밸브는 다시 닫히고, 파열판은 갈아 끼운다",
-    s77:"8시간 · 15분 · 절대금지",
-    s78:"단과누접",
-    s81:"인연발 순서로 뜨겁다",
-    s82:"하한에 산소 나누기 연료"
+    w49:"특일이 (특수인화물 · 1석 · 2석) 접지"
   };
   BUILTIN.forEach(function(b){b.cards.forEach(function(c){if(MEMO[c.id])c.memo=MEMO[c.id]})});
   (function(){
@@ -2080,7 +1976,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
   var Q={queue:[],byId:{},total:0,known:{},first:{},pending:null,flipped:false,busy:false,range:[],write:false,subject:null};
   var swipe=$("#swipe"),card=$("#card");
   function show(name){
-    ["splash","home","folder","tools","study","done","list"].forEach(function(n){$("#"+n).hidden=(n!==name)});
+    ["splash","home","folder","tools","study","done","list","map"].forEach(function(n){$("#"+n).hidden=(n!==name)});
     if(name!=="study"&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}
     document.body.classList.toggle("wide",name==="study"&&!!S.prefs.pad);
     window.scrollTo(0,0);
@@ -4070,6 +3966,98 @@ label.srow{justify-content:flex-start;cursor:pointer}
       else out.textContent=online?"구름 무료 AI가 지금 답하지 못했어요. 한도가 찼거나 연결이 불안정할 수 있어요. 잠시 뒤 다시 물어보세요.":"기기 작은 AI를 불러오지 못했어요. 처음 한 번은 받기가 끝나야 해요.";
     }finally{go.disabled=false}
   };
+
+  /* ================= concept map ================= */
+  var MAP_GROUPS={
+    gas:[
+      ["폭발·연소",["가연성","폭발","연소","화재","압축 금지"]],
+      ["독성·허용농도",["독성","허용농도","2중관","제독제","시안화수소"]],
+      ["아세틸렌",["아세틸렌"]],
+      ["용기·도색·검사",["용기","도색","내압시험","충전용기","과충전"]],
+      ["운반",["운반","차량","경계표시"]],
+      ["방폭·전기",["방폭","폭발등급","안전간격"]],
+      ["펌프·압축기",["펌프","캐비테이션","서징","수격","압축기","윤활유"]],
+      ["정압기·계측·분석",["정압기","온도계","압력계","유량계","분석","오르사트","헴펠","크로마토그래피","계량기"]],
+      ["시설 거리·방호",["보호시설","방호벽","방류둑","거리","배관","제조소"]],
+      ["안전장치",["안전밸브","긴급차단","역류방지","역화방지","특정설비"]]
+    ],
+    safe:[
+      ["재해 이론·통계",["하인리히","버드","도수율","강도율","연천인율","재해예방","사고예방"]],
+      ["교육·조직·점검",["교육","조직","점검","무재해","위험예지","OJT","재해조사"]],
+      ["보호구·표지",["안전모","마스크","표지","심리","욕구"]],
+      ["인간공학·작업환경",["인간","작업역","인체","근골격","소음","조도","WBGT","VDT","표시장치","조종장치"]],
+      ["위험성평가·신뢰도",["위험성","PHA","FMEA","FTA","신뢰도","휴먼에러","4M","Fail Safe"]],
+      ["기계 방호",["위험점","협착","프레스","연삭기","롤러기","크레인","지게차","보일러","안전율"]],
+      ["건설·추락·굴착",["발판","난간","추락","가설통로","사다리","히빙","보일링","비계","거푸집","밀폐공간","전단강도"]],
+      ["감전·접지·정전기",["감전","누전차단기","접지","정전기","활선","전기화재"]],
+      ["폭발·연소·소화",["폭발","연소","인화점","최소산소농도","소화","방폭","위험장소","분진"]],
+      ["화학·노출",["위험물","화학설비","안전밸브","파열판","MSDS","노출기준","치환"]]
+    ]
+  };
+  var MAP={deck:"gas",group:null};
+  function mapGroups(deck){
+    var s=subj(deck);if(!s)return[];
+    var defs=MAP_GROUPS[deck]||[],used={};
+    var out=defs.map(function(d){
+      var cards=s.cards.filter(function(c){
+        var t=c.q+" "+(c.a||[]).join(" ")+" "+(c.exp||"");
+        return d[1].some(function(k){return t.indexOf(k)>=0});
+      });
+      cards.forEach(function(c){used[c.id]=1});
+      return {name:d[0],cards:cards};
+    }).filter(function(g){return g.cards.length});
+    var rest=s.cards.filter(function(c){return !used[c.id]});
+    if(rest.length)out.push({name:"그 밖의 카드",cards:rest});
+    return out;
+  }
+  function renderMap(){
+    var tabs=$("#map-tabs");tabs.textContent="";
+    [["gas","가스기능사"],["safe","산업안전산업기사"]].forEach(function(d){
+      var b=h("button",{type:"button",class:"tab","aria-selected":MAP.deck===d[0]?"true":"false",onclick:function(){MAP.deck=d[0];MAP.group=null;renderMap()}},d[1]);
+      tabs.appendChild(b);
+    });
+    var s=subj(MAP.deck),groups=mapGroups(MAP.deck),wrap=$("#map-wrap");
+    wrap.textContent="";
+    var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("preserveAspectRatio","none");
+    wrap.appendChild(svg);
+    wrap.appendChild(h("div",{class:"mapcenter"},s?s.name:MAP.deck));
+    groups.forEach(function(g,i){
+      var ang=(i/groups.length)*Math.PI*2-Math.PI/2;
+      var x=50+Math.cos(ang)*36,y=50+Math.sin(ang)*38;
+      var line=document.createElementNS("http://www.w3.org/2000/svg","line");
+      line.setAttribute("x1","50");line.setAttribute("y1","50");
+      line.setAttribute("x2",String(x));line.setAttribute("y2",String(y));
+      svg.appendChild(line);
+      var kn=g.cards.filter(function(c){return S.status[c.id]==="know"}).length;
+      var node=h("button",{type:"button",class:"mapnode","aria-pressed":MAP.group===g.name?"true":"false",
+        style:"left:"+x+"%;top:"+y+"%",
+        onclick:function(){MAP.group=g.name;renderMap()}},
+        g.name,h("small",null,kn+" / "+g.cards.length+"장 외움"));
+      wrap.appendChild(node);
+    });
+    var panel=$("#map-panel");panel.textContent="";
+    var sel=groups.filter(function(g){return g.name===MAP.group})[0];
+    if(!sel){panel.appendChild(h("p",{class:"empty"},"위 묶음 중 하나를 눌러 보세요."));return}
+    panel.appendChild(h("h2",null,sel.name+" · "+sel.cards.length+"장"));
+    var all=h("button",{type:"button",class:"primary",style:"margin-bottom:10px",
+      onclick:function(){begin(sel.cards,{subject:s})}}, "▶ 이 묶음 전체 학습");
+    panel.appendChild(all);
+    var list=h("div",{class:"mapcards"});
+    sel.cards.forEach(function(c){
+      var st=S.status[c.id];
+      list.appendChild(h("button",{type:"button",class:"mapcard",
+        onclick:function(){begin([c],{subject:s})}},
+        h("span",null,c.q),
+        h("em",null,st==="know"?"외움":st==="dont"?"모름":"안 봄")));
+    });
+    panel.appendChild(list);
+  }
+  $("#open-map").onclick=function(){
+    if(MAP_GROUPS[S.prefs.subject])MAP.deck=S.prefs.subject;
+    MAP.group=null;show("map");renderMap();
+  };
+  $("#map-back").onclick=function(){show("folder");renderHome()};
 
   renderHome();
   renderSplash();
