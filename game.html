@@ -19,7 +19,7 @@ body{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;background:#0b162
 .btn{pointer-events:auto;background:#1c6dd9;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer}
 .btn:active{transform:scale(.97)}
 #topBtns{position:fixed;top:108px;right:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
-#compass{position:fixed;top:118px;left:10px;z-index:6;background:rgba(5,15,25,.82);border:2px solid #f1c40f;border-radius:16px;padding:10px 14px;font-size:16px;font-weight:700;text-align:center;min-width:118px}
+#minimap{position:fixed;top:118px;right:10px;z-index:6;background:rgba(5,15,25,.9);border:3px solid #ffd400;border-radius:16px;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.4)}#minimap canvas{display:block;border-radius:10px}#minimap .mmTitle{font-size:12px;font-weight:800;text-align:center;color:#ffd400;margin-top:2px}@media(max-width:560px){#minimap{top:150px;transform:scale(.78);transform-origin:top right}}#compass{position:fixed;top:118px;left:10px;z-index:6;background:rgba(5,15,25,.9);border:3px solid #ffd400;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:800;text-align:center;min-width:128px;box-shadow:0 4px 18px rgba(0,0,0,.4)}#arrow{display:inline-block;font-size:34px;color:#ffd400;line-height:1}
 #arrow{display:inline-block;font-size:34px;line-height:1;color:#ffe600;transition:transform .12s linear}
 #nextAction{position:fixed;left:50%;transform:translateX(-50%);bottom:172px;z-index:6;background:rgba(5,15,25,.88);border:2px solid #2ecc71;color:#fff;border-radius:999px;padding:10px 18px;font-size:16px;font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 @media(min-width:900px){#nextAction{font-size:20px;bottom:36px}#compass{top:132px}}
@@ -42,7 +42,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
 table.cmp th,table.cmp td{border:1px solid #2e6da4;padding:7px 8px;text-align:left;vertical-align:top}
 table.cmp th{background:#1c6dd9;color:#fff;white-space:nowrap}
 table.cmp td:first-child{font-weight:800;white-space:nowrap;background:#16324a}
-.sceneNote{background:#2a2110;border-left:5px solid #f1c40f;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
+.cbtBox{background:#f7f9fb;color:#16222e;border:2px solid #b9c6d2;border-radius:14px;padding:16px;margin:10px 0;text-align:left}.cbtHead{display:flex;justify-content:space-between;font-size:13px;color:#5d6d7e;font-weight:700;border-bottom:1px solid #d5dde5;padding-bottom:8px;margin-bottom:10px}.cbtQ{font-size:18px;font-weight:800;line-height:1.55;margin:6px 0 14px}.cbtOpt{display:block;width:100%;text-align:left;background:#fff;color:#16222e;border:2px solid #c9d4de;border-radius:12px;padding:14px 16px;margin:8px 0;font-size:16px;line-height:1.5;cursor:pointer}.cbtOpt.sel{border-color:#2471a3;background:#eaf2f8;font-weight:800}.cbtOpt .num{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#eaf2f8;color:#2471a3;font-weight:900;margin-right:8px}.cbtOpt.sel .num{background:#2471a3;color:#fff}.modeRow{display:flex;gap:8px;margin:10px 0}.modeRow .btn{flex:1}.sceneNote{background:#2a2110;border-left:5px solid #f1c40f;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
 #teach{background:#0d3b2e;border-left:5px solid #2ecc71;border-radius:10px;padding:12px;font-size:15px;line-height:1.65;white-space:pre-wrap}
 .choice{display:block;width:100%;text-align:left;background:#1a3a56;color:#fff;border:2px solid #356;border-radius:12px;padding:13px;margin:9px 0;font-size:15px;line-height:1.5;cursor:pointer}
 .choice:active{background:#25639e}
@@ -131,8 +131,8 @@ body.emergency::after{content:'';position:fixed;inset:0;z-index:4;pointer-events
 </style></head><body>
 <div id="boot"><div id="bootBox"><h1>🏭 안전관리자 현장 대모험</h1><div class="spin" id="bootSpin"></div><div id="bootMsg">현장을 불러오는 중이에요…</div><button id="bootRetry" onclick="location.reload()">↻ 다시 불러오기</button> <button id="bootBack" onclick="location.href='./'" style="display:none;margin-top:16px;background:#5d6d7e;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800">🃏 단답카드로 돌아가기</button></div></div><div id="c"></div>
 <div id="hud"><div id="questTitle">안전관리자 현장 대모험</div><div id="questDesc"></div><div id="meta"></div><div id="bar"><div id="barFill"></div></div></div>
-<div id="compass"><span id="arrow">⬆</span><br><span id="dist"></span></div><div id="nextAction">① 스테이지를 골라 시작하세요</div>
-<div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
+<div id="compass"><span id="arrow">⬆</span><br><span id="dist"></span></div><div id="minimap"><canvas id="mmCanvas" width="168" height="168"></canvas><div class="mmTitle">🗺 미니맵 · 주황 점=점검대</div></div><div id="nextAction">① 스테이지를 골라 시작하세요</div>
+<div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><button class="btn" id="guideBtn" style="background:#e67e22">🧭 길안내 Q</button><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
 <div id="joy"><div id="stick"></div></div>
 <button id="runBtn">🏃<br>달리기</button>
 <button id="actBtn">점검하기</button>
@@ -196,7 +196,7 @@ const CALC=[
  {id:'e38',ch:'elec',q:'2027년 실기: 설계도서 작성에 새로 명시된 설비는?',a:['접지 및 피뢰설비'],teach:'2027~2029 출제기준 설계도서 작성하기에 접지 및 피뢰설비 설계도서 작성이 신설됐어요. 도면·시방서·공사비 내역서와 함께 챙기세요.',memo:'설계도서에 접지·피뢰!'},
  {id:'x1',ch:'gc4',q:'수소 충전시설: 2025~2028 가스기능사 출제기준에서 전면 추가된 가스는?',a:['수소'],teach:'현행 출제기준(2025.1.1~2028.12.31)은 가스법령 활용·가스사고 예방관리·가스시설 유지관리·가스특성 활용 4개 축이고, 수소 제조·충전시설 항목이 전면 추가됐어요.',memo:'새 기준은 수소까지!'},
  {id:'x2',ch:'gc1',q:'수소의 연소범위(폭발한계)는 약 몇 %?',type:'num',ans:75,unit:'% (상한)',formula:'수소 연소범위 약 4~75%로 매우 넓음',teach:'수소는 연소하한 약 4%, 상한 약 75%로 범위가 아주 넓어 누출 시 특히 위험해요. 가벼워 위로 모이니 환기는 위쪽이 중요해요.',memo:'수소는 4에서 75, 넓고 가볍다!'},
- {id:'e36',ch:'elec',q:'안전모 종류 A·B·E의 차이는?',a:['A 낙하·충격, B 낙하+감전, E 감전 전용(고압)'],teach:'A형은 물체 낙하·충격용, B형은 낙하에 감전 방지까지, E형은 고압 감전 방지 전용이에요. 전기 작업은 B나 E를 써요.',memo:'A충격 B둘다 E감전!'}
+ {id:'e36',ch:'elec',q:'안전모 종류 A·B·E의 차이는?',a:['A 낙하·비래, B 추락, E 감전'],teach:'A는 물체 낙하·비래용, B는 추락용, E는 감전용이에요. 조합형 AB(낙하·추락), AE(낙하·감전), ABE(모두)도 있어요. 전기 작업은 E나 AE·ABE를 써요.',memo:'A충격 B둘다 E감전!'}
 
 ];
 const ALL=cards.concat(CALC);
@@ -207,7 +207,7 @@ const PARTS={gas:{name:'🔥 가스기능사편',chs:['gc1','gc2','gc3','gc4'],c
  elec:{name:'⚡ 전기기사편',chs:['elec'],color:'#7d6608',desc:'전기 실기 계산·정전작업·수변전·기기 종류 38개'}};
 let modeLabel='',examMode=false,examEnd=0,timerInt=null,questStart=0;
 let store={};try{store=JSON.parse(safeStore.getItem('gasGameV2')||'{}')||{}}catch(e){store={}}
-store=Object.assign({score:0,streak:0,lastDay:'',wrongNote:{},srs:{},fav:[],badges:[],stats:{},sound:true,vibe:true,viewMode:'third',tts:false,timerMode:false,lastStage:'gc1',combo:0,bestCombo:0},store);
+store=Object.assign({score:0,streak:0,lastDay:'',wrongNote:{},srs:{},fav:[],badges:[],stats:{},sound:true,vibe:true,viewMode:'third',tts:false,timerMode:false,dim:false,lastStage:'gc1',combo:0,bestCombo:0},store);
 function saveStore(){try{safeStore.setItem('gasGameV2',JSON.stringify(store))}catch(e){}}
 function partOf(c){for(const k in PARTS)if(PARTS[k].chs.includes(c.ch))return k;return'gas';}
 function partCards(k){return ALL.filter(c=>PARTS[k].chs.includes(c.ch));}
@@ -281,7 +281,7 @@ function variant(c){c=Object.assign({},c);const r=(a,b)=>a+Math.floor(Math.rando
 function startQueue(list,label,exam){if(!list.length){alert('아직 해당 카드가 없어요. 먼저 퀘스트를 풀어 보세요.');return;}
  queue=list.map(variant);qi=0;modeLabel=label;examMode=!!exam;$('menu').style.display='none';
  if(exam){examEnd=Date.now()+10*60*1000;startTimer();}
- const st=stations[queue[0].ch];player.position.set(st.x,0,Math.min(54,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
+ const st=stations[queue[0].ch];player.position.set(st.x,0,Math.min(50,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
 function startPart(k){const list=partCards(k).filter(c=>!done.includes(c.id));startQueue(list.length?list:partCards(k),PARTS[k].name);}
 function startToday(){const t=todayStr();let seed=0;for(const ch of t)seed+=ch.charCodeAt(0);
  const pool=ALL.slice().sort((a,b)=>((seed+a.id.charCodeAt(1))%97)-((seed+b.id.charCodeAt(1))%97));
@@ -303,14 +303,14 @@ function startTimer(){clearInterval(timerInt);const b=$('timerBadge');b.style.di
 function stopTimer(){clearInterval(timerInt);$('timerBadge').style.display='none';}
 // ---------- 3D ----------
 if(!window.THREE){window.__bootFail('3D 엔진(Three.js)을 불러오지 못했어요.');throw new Error('THREE missing');}
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fc3e8);scene.fog=new THREE.Fog(0xbcd9ee,95,230);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x6ea3cc);scene.fog=new THREE.Fog(0x9dbfd8,95,230);
 const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,300);
 const PERF={level:0,pr:1,frame:0,ema:16,lastCheck:performance.now(),facAcc:0};
 function targetPixelRatio(){const px=Math.max(1,innerWidth*innerHeight);return Math.max(.8,Math.min(devicePixelRatio||1,1.6,Math.sqrt(1100000/px)));}
-const renderer=new THREE.WebGLRenderer({antialias:innerWidth*innerHeight<700000,powerPreference:'high-performance'});PERF.pr=targetPixelRatio();renderer.setPixelRatio(PERF.pr);renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const renderer=new THREE.WebGLRenderer({antialias:innerWidth*innerHeight<700000,powerPreference:'high-performance'});PERF.pr=targetPixelRatio();renderer.setPixelRatio(PERF.pr);renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=store.dim?0.72:0.88;
 document.getElementById('c').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xd8ecff,0x5a6b52,.85));scene.add(new THREE.AmbientLight(0xffffff,.18));
-const sun=new THREE.DirectionalLight(0xfff2d8,1.05);sun.position.set(45,65,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;sun.shadow.camera.far=180;sun.shadow.bias=-0.0005;scene.add(sun);scene.add(sun.target);
+scene.add(new THREE.HemisphereLight(0xc4dcee,0x4c5a46,.55));scene.add(new THREE.AmbientLight(0xffffff,.07));
+const sun=new THREE.DirectionalLight(0xffe9c4,.8);sun.position.set(45,65,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;sun.shadow.camera.far=180;sun.shadow.bias=-0.0005;scene.add(sun);scene.add(sun.target);
 function applyQuality(level){PERF.level=level;
  if(level===1){PERF.pr=Math.min(PERF.pr,.95);sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}window.__perfScale=.6;}
  if(level===2){PERF.pr=.8;sun.castShadow=false;window.__perfScale=.35;}
@@ -319,13 +319,13 @@ function applyQuality(level){PERF.level=level;
  if(typeof toast==='function')toast('⚙️ 부드럽게 돌아가도록 화질을 자동 조절했어요.',2200);}
 const colliders=[];
 const _matCache={},_geoCache={};
-function matC(color){return _matCache[color]||(_matCache[color]=new THREE.MeshLambertMaterial({color}));}
+function matC(color){if(_matCache[color])return _matCache[color];const c=new THREE.Color(color);const lum=.299*c.r+.587*c.g+.114*c.b;if(lum>.62)c.multiplyScalar(.78);else if(lum>.45)c.multiplyScalar(.9);return _matCache[color]=new THREE.MeshLambertMaterial({color:c});}
 function boxGeo(w,h,d){const k=w+'_'+h+'_'+d;return _geoCache[k]||(_geoCache[k]=new THREE.BoxGeometry(w,h,d));}
 function box(x,z,w,d,h,color,y){const m=new THREE.Mesh(boxGeo(w,h,d),matC(color));m.position.set(x,(y!==undefined?y:h/2),z);m.castShadow=h>.8;m.receiveShadow=h>2;scene.add(m);if(h>1)colliders.push({x1:x-w/2-.45,x2:x+w/2+.45,z1:z-d/2-.45,z2:z+d/2+.45});return m;}
 function cyl(x,z,r,h,color){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,14),matC(color));m.position.set(x,h/2,z);m.castShadow=true;scene.add(m);colliders.push({x1:x-r-.45,x2:x+r+.45,z1:z-r-.45,z2:z+r+.45});return m;}
 function label(text,x,y,z,scale){const cv=document.createElement('canvas');cv.width=384;cv.height=72;const g=cv.getContext('2d');g.fillStyle='rgba(5,20,35,.85)';g.beginPath();g.roundRect(5,10,374,52,14);g.fill();g.fillStyle='#fff';g.font='bold 26px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,192,38);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.position.set(x,y,z);sp.scale.set(11*(scale||1),2.06*(scale||1),1);scene.add(sp);return sp;}
-(function(){const cv=document.createElement('canvas');cv.width=64;cv.height=512;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#3d7dc4');gr.addColorStop(.55,'#8fc3e8');gr.addColorStop(1,'#e8f3fa');g.fillStyle=gr;g.fillRect(0,0,64,512);const sky=new THREE.Mesh(new THREE.SphereGeometry(260,24,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.BackSide,fog:false}));scene.add(sky);})();
-const ground=(function(){const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');g.fillStyle='#8d979c';g.fillRect(0,0,512,512);for(let i=0;i<9000;i++){g.fillStyle='rgba('+(90+Math.random()*70|0)+','+(100+Math.random()*70|0)+','+(105+Math.random()*70|0)+',.35)';g.fillRect(Math.random()*512,Math.random()*512,2,2);}g.strokeStyle='rgba(60,70,75,.55)';g.lineWidth=3;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,512);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(512,i*128);g.stroke();}const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(16,16);tx.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.MeshLambertMaterial({map:tx}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;scene.add(m);const grass=new THREE.Mesh(new THREE.PlaneGeometry(520,520),new THREE.MeshLambertMaterial({color:0x5d8a4e}));grass.rotation.x=-Math.PI/2;grass.position.y=-.05;grass.receiveShadow=true;scene.add(grass);return m;})();
+(function(){const cv=document.createElement('canvas');cv.width=64;cv.height=512;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2f639e');gr.addColorStop(.55,'#6ea3cc');gr.addColorStop(1,'#c3d9e8');g.fillStyle=gr;g.fillRect(0,0,64,512);const sky=new THREE.Mesh(new THREE.SphereGeometry(260,24,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.BackSide,fog:false}));scene.add(sky);})();
+const ground=(function(){const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');g.fillStyle='#6e787e';g.fillRect(0,0,512,512);for(let i=0;i<9000;i++){g.fillStyle='rgba('+(90+Math.random()*70|0)+','+(100+Math.random()*70|0)+','+(105+Math.random()*70|0)+',.35)';g.fillRect(Math.random()*512,Math.random()*512,2,2);}g.strokeStyle='rgba(60,70,75,.55)';g.lineWidth=3;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,512);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(512,i*128);g.stroke();}const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(16,16);tx.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.MeshLambertMaterial({map:tx}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;scene.add(m);const grass=new THREE.Mesh(new THREE.PlaneGeometry(520,520),new THREE.MeshLambertMaterial({color:0x5d8a4e}));grass.rotation.x=-Math.PI/2;grass.position.y=-.05;grass.receiveShadow=true;scene.add(grass);return m;})();
 // roads
 box(0,0,130,7,.06,0x555f66,.03);box(0,0,7,130,.06,0x555f66,.03);
 // zones + buildings/props
@@ -346,7 +346,7 @@ function mesh(geo,color,x,y,z,ry){const m=new THREE.Mesh(geo,matC(color));m.posi
 function pipe(x1,z1,x2,z2,y,r,color){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz);const m=mesh(new THREE.CylinderGeometry(r||.16,r||.16,len,12),color||0xb8c4cc,(x1+x2)/2,y||1.1,(z1+z2)/2);m.rotation.z=Math.PI/2;m.rotation.y=-Math.atan2(dz,dx);return m;}
 function valve(x,z,color){pipe(x,z,x,z+0.01,1.15,.12,0x8a979f);const t=mesh(new THREE.TorusGeometry(.34,.07,10,24),color||0xc0392b,x,1.55,z);t.rotation.x=Math.PI/2.4;return t;}
 function gasCyl(x,z,color){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,1.5,16),new THREE.MeshLambertMaterial({color}));b.position.y=.75;b.castShadow=true;g.add(b);const cap=new THREE.Mesh(new THREE.SphereGeometry(.34,16,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshLambertMaterial({color}));cap.position.y=1.5;g.add(cap);const v=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.28,10),new THREE.MeshLambertMaterial({color:0xd9b23a}));v.position.y=1.92;g.add(v);g.position.set(x,0,z);scene.add(g);return g;}
-function building(x,z,w,d,h,color,sign){box(x,z,w,d,h,color);box(x,z+d/2+.06,w*.92,.12,.9,0x2e4a5e,h-.7);for(let i=-1;i<=1;i++)box(x+i*w/3.4,z+d/2+.08,1.15,.1,1.25,0x9fd4ef,h/2+.4);box(x,z,w+.7,d+.7,.28,0x5d6d7e,h+.14);if(sign)label(sign,x,h+1.5,z,.72);}
+function building(x,z,w,d,h,color,sign){box(x,z,w,d,h,color);box(x,z+d/2+.06,w*.92,.12,.9,0x2e4a5e,h-.7);for(let i=-1;i<=1;i++)box(x+i*w/3.4,z+d/2+.08,1.15,.1,1.25,0x5f93b8,h/2+.4);box(x,z,w+.7,d+.7,.28,0x5d6d7e,h+.14);if(sign)label(sign,x,h+1.5,z,.72);}
 function hTank(x,z,color,sign){const t=mesh(new THREE.CylinderGeometry(1.9,1.9,8.5,24),color,x,2.35,z);t.rotation.z=Math.PI/2;[-3.4,3.4].forEach(o=>{const cap=mesh(new THREE.SphereGeometry(1.9,20,14),color,x+o*1.18,2.35,z);cap.scale.x=.45;box(x+o,z,1.1,2.8,1.1,0x7f8c8d);});colliders.push({x1:x-5.2,x2:x+5.2,z1:z-2.35,z2:z+2.35});pipe(x,z+1.9,x,z+5,1.0,.18,0xd9b23a);valve(x+1.6,z+3.4,0xc0392b);if(sign)label(sign,x,5.6,z,.8);}
 function truck(x,z,ry){const g=new THREE.Group();const bed=new THREE.Mesh(new THREE.BoxGeometry(7.6,.5,2.5),new THREE.MeshLambertMaterial({color:0x34495e}));bed.position.y=1.05;bed.castShadow=true;g.add(bed);const cab=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.1,2.4),new THREE.MeshLambertMaterial({color:0x2471a3}));cab.position.set(4.7,1.75,0);cab.castShadow=true;g.add(cab);const glass=new THREE.Mesh(new THREE.BoxGeometry(.14,1.0,2.0),new THREE.MeshLambertMaterial({color:0xaed6f1}));glass.position.set(5.78,2.15,0);g.add(glass);[[-2.7,-1.25],[-2.7,1.25],[2.6,-1.25],[2.6,1.25],[4.8,-1.25],[4.8,1.25]].forEach(w=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.34,18),new THREE.MeshLambertMaterial({color:0x1b1b1b}));wh.rotation.x=Math.PI/2;wh.position.set(w[0],.52,w[1]);g.add(wh);});const cols=[0x27ae60,0xf1c40f,0xe67e22,0xecf0f1,0x935116,0x2471a3];cols.forEach((c,i)=>{const cc=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,1.7,14),new THREE.MeshLambertMaterial({color:c}));cc.position.set(-3+i*1.05,2.15,i%2?.55:-.55);cc.castShadow=true;g.add(cc);});g.position.set(x,0,z);g.rotation.y=ry||0;scene.add(g);colliders.push({x1:x-5.8,x2:x+5.8,z1:z-1.9,z2:z+1.9});return g;}
 function transformer(x,z){box(x,z,5.4,3.6,3.6,0x3f6b5c);for(let i=0;i<7;i++)box(x-2.4+i*.8,z+1.95,.28,.16,3.0,0x2f5245,1.8);[-1.7,0,1.7].forEach(o=>{cyl(x+o,z,0.16,1.7,0x8e5b33).position.y=4.45;mesh(new THREE.SphereGeometry(.3,12,10),0xc0c8ce,x+o,5.45,z);});label('변압기',x,6.6,z,.72);}
@@ -544,10 +544,19 @@ const belt=new THREE.Mesh(new THREE.CylinderGeometry(.53,.53,.16,14),new THREE.M
 const headlamp=new THREE.Mesh(new THREE.BoxGeometry(.22,.16,.14),new THREE.MeshBasicMaterial({color:0xfff3b0}));headlamp.position.set(0,2.12,.36);player.add(headlamp);
 player.position.set(0,0,12);scene.add(player);
 // target marker
-const marker=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,9,18,1,true),new THREE.MeshBasicMaterial({color:0xffe600,transparent:true,opacity:.35,side:THREE.DoubleSide}));scene.add(marker);
+const marker=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,10,18,1,true),new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.5,side:THREE.DoubleSide}));scene.add(marker);
 const bang=label('❗',0,6,0,.45);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(1.7,.13,10,36),new THREE.MeshBasicMaterial({color:0xffe600}));ring.rotation.x=Math.PI/2;ring.position.y=.18;scene.add(ring);
-const guideDots=[];for(let i=0;i<9;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),new THREE.MeshBasicMaterial({color:0xffe600}));scene.add(d);guideDots.push(d);}
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.22,10,36),new THREE.MeshBasicMaterial({color:0xff8f00}));ring.rotation.x=Math.PI/2;ring.position.y=.18;scene.add(ring);
+const guideDots=[];for(let i=0;i<9;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),new THREE.MeshBasicMaterial({color:0xffd400}));scene.add(d);guideDots.push(d);}
+const guideChevrons=[];for(let i=0;i<5;i++){const cv=new THREE.Mesh(new THREE.ConeGeometry(.55,1.5,4),new THREE.MeshBasicMaterial({color:0xff8f00}));cv.rotation.x=Math.PI/2;scene.add(cv);guideChevrons.push(cv);}
+const guideBeam=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,1,8),new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.85}));scene.add(guideBeam);
+(function fence(){const B=54,postG=new THREE.CylinderGeometry(.09,.09,1.5,8),postM=matC(0xf7dc1f);
+ const pts=[];for(let i=-B;i<=B;i+=6){pts.push([i,-B],[i,B],[-B,i],[B,i]);}
+ const im=new THREE.InstancedMesh(postG,postM,pts.length);const m4=new THREE.Matrix4();
+ pts.forEach((pt,i)=>{m4.makeTranslation(pt[0],.75,pt[1]);im.setMatrixAt(i,m4);});scene.add(im);
+ [[0,-B,2*B+1,.14],[0,B,2*B+1,.14],[-B,0,.14,2*B+1],[B,0,.14,2*B+1]].forEach(r=>{box(r[0],r[1],r[2],r[3],.14,0xe67e22,1.35);box(r[0],r[1],r[2],r[3],.14,0xffffff,.75);});
+ label('🚧 현장 경계 — 이 밖은 나가지 않아요',0,3.4,-B,.9);label('🚧 현장 경계',0,3.4,B,.9);
+ label('🚧 현장 경계',-B,3.4,0,.9);label('🚧 현장 경계',B,3.4,0,.9);})();
 // ---------- movement / camera ----------
 let joyVec={x:0,y:0},keys={},camYaw=0,camPitch=.62,camDist=20,targetPos=null,walkT=0;
 let viewMode=store.viewMode==='first'?'first':'third',fpYaw=.6,fpPitch=0,fpFov=62,wasNear=false;
@@ -558,10 +567,18 @@ function toggleView(){viewMode=viewMode==='first'?'third':'first';store.viewMode
  if(viewMode==='first'){fpYaw=camYaw;fpPitch=0;}else{camYaw=fpYaw;}
  haptic('switch');applyView();}
 $('viewBtn').onclick=toggleView;
+let autoWalk=false;
+function toggleGuide(){if(!cur()){toast('먼저 스테이지를 골라 주세요.',2000);return;}
+ autoWalk=!autoWalk;$('guideBtn').textContent=autoWalk?'🧭 안내 중… Q 끄기':'🧭 길안내 Q';
+ if(autoWalk){const dx=curPoint.x-player.position.x,dz=curPoint.z-player.position.z;
+  camYaw=Math.atan2(-dx,-dz);fpYaw=camYaw;haptic('switch');
+  toast('🧭 안내선을 따라 점검대로 자동 이동해요. Q나 조이스틱으로 멈춰요.',2600);}}
+$('guideBtn').onclick=toggleGuide;
 function _typing(e){const t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);}
 addEventListener('keydown',e=>{if(_typing(e))return;const k=e.key.toLowerCase();
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(k==='v'||k==='f')toggleView();
+ if(k==='q'&&!e.repeat&&typeof toggleGuide==='function')toggleGuide();
  if((k==='enter'||k==='e')&&!e.repeat&&typeof openQuest==='function'&&$('panel').style.display!=='flex'&&$('menu').style.display!=='flex')openQuest();
  keys[k]=true;if(k==='shift')keys['shift']=true;});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
@@ -584,10 +601,12 @@ renderer.domElement.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)
 ['pointerup','pointercancel'].forEach(ev=>renderer.domElement.addEventListener(ev,e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinchD=0;if(e.pointerId===dragId)dragId=null;}));
 renderer.domElement.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 addEventListener('wheel',e=>{if(viewMode==='first'){fpFov=Math.max(42,Math.min(78,fpFov+e.deltaY*.03));camera.fov=fpFov;camera.updateProjectionMatrix();}else camDist=Math.max(10,Math.min(48,camDist+e.deltaY*.02));});
-function collide(nx,nz){for(const c of colliders){if(nx>c.x1&&nx<c.x2&&nz>c.z1&&nz<c.z2)return true;}return Math.abs(nx)>60||Math.abs(nz)>60;}
+const BOUND=54;let _boundWarn=0;
+function collide(nx,nz){for(const c of colliders){if(nx>c.x1&&nx<c.x2&&nz>c.z1&&nz<c.z2)return true;}return Math.abs(nx)>BOUND||Math.abs(nz)>BOUND;}
+function boundWarn(){const now=performance.now();if(now-_boundWarn<2600)return;_boundWarn=now;haptic('warn');toast('🚧 현장 경계예요. 안내선을 따라 점검대로 가세요.',2200);}
 // ---------- quest logic ----------
 function stageCards(ch){return ALL.filter(c=>c.ch===ch);}
-function startStage(ch){stage=ch;store.lastStage=ch;saveStore();modeLabel='';examMode=false;stopTimer();queue=stageCards(ch).filter(c=>!done.includes(c.id));if(!queue.length)queue=stageCards(ch).slice();queue=queue.map(variant);qi=0;$('menu').style.display='none';const st=stations[ch];player.position.set(st.x,0,Math.min(54,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
+function startStage(ch){stage=ch;store.lastStage=ch;saveStore();modeLabel='';examMode=false;stopTimer();queue=stageCards(ch).filter(c=>!done.includes(c.id));if(!queue.length)queue=stageCards(ch).slice();queue=queue.map(variant);qi=0;$('menu').style.display='none';const st=stations[ch];player.position.set(st.x,0,Math.min(50,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
 function cur(){return queue[qi];}
 let curPoint={x:0,z:0};
 const OFFSETS=[[0,0],[-5,3],[5,3],[-5,7],[5,7],[0,6],[-7,1],[7,1],[0,-2],[-3,4],[3,4],[-3,-2],[3,-2]];
@@ -595,7 +614,7 @@ function questPoint(c){const st=stations[c.ch];const o=OFFSETS[qi%OFFSETS.length
 function showQuest(){const c=cur();if(!c){stageClear();return;}hintLv=0;wrong=0;
  curPoint=questPoint(c);marker.position.set(curPoint.x,4.5,curPoint.z);bang.position.set(curPoint.x,6.2,curPoint.z);ring.position.set(curPoint.x,.18,curPoint.z);
  $('questTitle').textContent='🎯 '+CHAPTERS[c.ch][0]+'  ('+(qi+1)+'/'+queue.length+')';
- $('questDesc').textContent='① 노란 빛기둥 점검대로 이동하세요 ② 도착하면 [점검하기] ③ 먼저 배우고 맞히세요. 주제: '+c.q;
+ $('questDesc').textContent='🎯 외울 문제: '+examQ(c)+' ① 주황 안내 화살표를 따라 점검대로 가세요 ② 도착하면 [점검하기] ③ 정답을 배우고, 질문에 맞는 정답을 찾으세요.';
  $('meta').textContent=(modeLabel?modeLabel+' · ':'')+PARTS[partOf(c)].name+' · 연결 카드: '+c.q+' · 외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장 · ⭐'+store.score+'점 Lv.'+level()+' · 🔥'+store.streak+'일 연속';questStart=Date.now();comboHud();const isEm=/화재|누출|폭발|감전|응급/.test(c.q);document.body.classList.toggle('emergency',isEm);if(isEm){haptic('alarm');toast('🚨 응급상황! 순서를 떠올리며 침착하게 대응하세요.',2600);}if(store.timerMode&&!examMode)startTimer();
  $('barFill').style.width=(done.filter(id=>cards.some(x=>x.id===id)).length/160*100)+'%';saveSnapshot();
 }
@@ -612,18 +631,20 @@ function stageClear(){document.body.classList.remove('emergency');stopTimer();
 function openMenu(){stopTimer();examMode=false;touchStreak();
  let h='<h2 style="margin-top:0">🗺 안전관리자 현장 대모험</h2><p class="small">몰라도 괜찮아요. 먼저 쉽게 알려주고, 게임으로 맞히고, 결과에 암기법까지 덤으로 보여줘요.<br>'
  +'<span class="chip">⭐ '+store.score+'점</span><span class="chip">Lv.'+level()+'</span><span class="chip">🔥 '+store.streak+'일 연속</span><span class="chip">외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장</span><span class="chip">🏅 배지 '+store.badges.length+'개</span><span class="chip">🔥 최고 '+(store.bestCombo||0)+'콤보</span><br>'
- +'조작: 왼쪽 조이스틱 또는 방향키/WASD 이동 · Enter 점검 · Shift 달리기 · 화면 드래그 카메라 · 두 손가락 확대·축소 · 건물 통과 불가 · 수치 문제는 밸브·다이얼 직접 조작 · 수치는 요점 자료 기준이라 시험 전 Q-Net 대조 필요</p>';
+ +'조작: 왼쪽 조이스틱 또는 방향키/WASD 이동 · Q 자동이동 · Enter 점검 · Shift 달리기 · 미니맵 주황 점이 점검대 · 화면 드래그 카메라 · 두 손가락 확대·축소 · 건물 통과 불가 · 수치 문제는 밸브·다이얼 직접 조작 · 문항은 2026·2027 출제기준 핵심 개념을 기출 스타일로 재구성했어요(기출 원문 복제 아님). 수치는 시험 전 Q-Net 대조 필요</p>';
  Object.keys(PARTS).forEach(k=>{const list=partCards(k),d=list.filter(c=>done.includes(c.id)).length;
   const st=store.stats[k]||{try:0,ok:0},acc=st.try?Math.round(st.ok/st.try*100):0;
   h+='<button class="part" style="background:'+PARTS[k].color+'" onclick="startPart(\''+k+'\')">'+PARTS[k].name+'<br><small>'+PARTS[k].desc+'<br>진행 '+d+'/'+list.length+'장 ('+Math.round(d/list.length*100)+'%) · 정확도 '+acc+'% ('+st.ok+'/'+st.try+')</small></button>'
   +'<div class="row"><button class="btn" onclick="startExam(\''+k+'\')">📝 이 편 시험 모드</button></div>';});
+ const wrongList=ALL.filter(c=>store.wrongNote[c.id]);
+ h+='<h3>📕 틀린 문제 복습 구역</h3><button class="part" style="background:#922b21" onclick="startWrong()">📕 틀린 문제만 모은 복습 구역<br><small>지금까지 틀린 '+wrongList.length+'장만 모아서 다시 풀어요. 맞히면 오답 노트에서 빠져요.</small></button>';
  h+='<h3>구역별 스테이지</h3>';
  Object.keys(CHAPTERS).forEach(ch=>{const list=stageCards(ch),d=list.filter(c=>done.includes(c.id)).length;
   h+='<button class="stage" onclick="startStage(\''+ch+'\')">'+CHAPTERS[ch][0]+'<br><span class="small">'+d+'/'+list.length+' 완료'+(d===list.length?' ✅':'')+'</span></button>';});
  h+='<h3>학습 기능</h3><div class="featGrid">'
  +'<button class="feat" onclick="startToday()">📅 오늘의 퀘스트</button>'
  +'<button class="feat" onclick="startWrong()">📕 오답 노트 ('+Object.keys(store.wrongNote).length+')</button>'
- +'<button class="feat" onclick="startSrs()">🔁 간격 반복 복습</button>'
+ +'<button class="feat" onclick="startSrs()">🔁 간격 반복 복습 ('+ALL.filter(c=>store.srs[c.id]&&store.srs[c.id].due<=Date.now()).length+'장)</button>'
  +'<button class="feat" onclick="startFav()">⭐ 즐겨찾기 ('+store.fav.length+')</button>'
  +'<button class="feat" onclick="showStats()">📊 통계</button>'
  +'<button class="feat" onclick="showBadges()">🏅 배지</button>'
@@ -645,9 +666,10 @@ function openMenu(){stopTimer();examMode=false;touchStreak();
  +'<button class="feat" onclick="toggleSet(\'vibe\')">📳 진동 '+(store.vibe?'켜짐':'꺼짐')+'</button>'
  +'<button class="feat" onclick="toggleSet(\'tts\')">🗣 음성 읽기 '+(store.tts?'켜짐':'꺼짐')+'</button>'
  +'<button class="feat" onclick="toggleSet(\'timerMode\')">⏱ 타이머 모드 '+(store.timerMode?'켜짐':'꺼짐')+'</button>'
+ +'<button class="feat" onclick="toggleSet(\'dim\')">🌙 화면 밝기 '+(store.dim?'어둡게':'보통')+'</button>'
  +'</div><div class="row"><button class="btn" onclick="document.getElementById(\'menu\').style.display=\'none\'">닫기</button></div>';
  $('menuBox').innerHTML=h;$('menu').style.display='flex';}
-function toggleSet(k){store[k]=!store[k];saveStore();openMenu();}
+function toggleSet(k){store[k]=!store[k];saveStore();if(k==='dim'&&typeof renderer!=='undefined')renderer.toneMappingExposure=store.dim?0.72:0.88;openMenu();}
 function menuPage(title,body){$('menuBox').innerHTML='<h2 style="margin-top:0">'+title+'</h2>'+body+'<div class="row"><button class="btn" onclick="openMenu()">◀ 메뉴로</button></div>';$('menu').style.display='flex';}
 function showStats(){let h='<p class="small">⭐ '+store.score+'점 · Lv.'+level()+' · 🔥 '+store.streak+'일 연속 · 외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장</p>';
  Object.keys(PARTS).forEach(k=>{const list=partCards(k),d=list.filter(c=>done.includes(c.id)).length,st=store.stats[k]||{try:0,ok:0};
@@ -667,6 +689,14 @@ function showConceptMap(){let h='<p class="small">구역을 누르면 그 구역
  menuPage('🗺 개념 지도',h);}
 $('menuBtn').onclick=openMenu;
 function answerText(c){return c.type==='num'?c.ans+c.unit:c.a.join(' · ');}
+function examQ(c){const part=partOf(c);
+ const tag=part==='gas'?'[가스기능사 필기 핵심]':part==='safe'?'[산업안전산업기사 필기 핵심]':'[전기기사 실기 핵심]';
+ const q=c.q.replace(/\?$/,'');
+ if(c.type==='num')return tag+' 다음 계산·기준으로 옳은 값은? — '+q;
+ if(/순서/.test(q))return tag+' 다음 중 순서로 옳은 것은? — '+q;
+ if(/아닌 것|틀린 것/.test(q))return tag+' 다음 중 옳지 않은 것은? — '+q;
+ if(/종류|구분|차이|예|원칙|조건|기준|방법|대책|장치|역할|목적|정의|의미|공식/.test(q))return tag+' 다음 중 옳은 것은? — '+q;
+ return tag+' '+q+'에 대한 설명으로 옳은 것은?';}
 function teachText(c){let t=c.teach||('핵심은 이거예요: '+answerText(c));if(c.exp)t+='\n'+c.exp;if(c.memo)t+='\n💡 암기법: '+c.memo;if(c.tbl)t+='\n표: '+c.tbl.head.join(' | ')+'\n'+c.tbl.rows.map(r=>r.join(' | ')).join('\n');return t;}
 function distractors(c){const mine=answerText(c);
  const toks=t=>new Set(t.replace(/[^0-9a-zA-Z가-힣]/g,' ').split(/\s+/).filter(x=>x.length>=2));
@@ -677,7 +707,7 @@ function distractors(c){const mine=answerText(c);
   return common/Math.max(1,Math.min(mt.size,xt.size))<0.5;};
  let pool=stageCards(c.ch).filter(ok);
  if(pool.length<2)pool=pool.concat(ALL.filter(x=>x.ch!==c.ch&&ok(x)));
- const out=[];while(out.length<2&&pool.length){out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);}return out;}
+ const out=[];const need=arguments[1]||2;const seen=new Set([mine]);while(out.length<need&&pool.length){const cand=pool.splice(Math.floor(Math.random()*pool.length),1)[0];const t=answerText(cand);if(seen.has(t))continue;seen.add(t);out.push(cand);}return out;}
 function openQuest(){const c=cur();if(!c)return;
  if(Math.hypot(player.position.x-curPoint.x,player.position.z-curPoint.z)>4.2){haptic('warn');$('questDesc').textContent='아직 멀어요. 왼쪽 위 화살표 방향으로, 노란 점 길을 따라 빛기둥까지 가세요.';return;}
  haptic('switch');hintLv=0;renderQuest(false);}
@@ -722,25 +752,57 @@ function kindOf(c){const t=c.q+' '+answerText(c);
  if(/화재|소화|누출|폭발|감전|보호구|안전모|방진|방독|마스크|장갑|안전화/.test(t))return'equip';
  return'choice';}
 let miniState={};
-function challengeHtml(c){const k=kindOf(c);miniState={kind:k};
- const qBox='<div class="sceneNote">📌 문제: <b>'+esc(c.q)+'</b></div>';
+let challengeMode='game';
+function setChallengeMode(m){challengeMode=m;renderQuest(true);}
+function cbtOptions(c){const k=kindOf(c);
+ if(k==='dial'||c.type==='num'){const n=numFromCard(c);if(n){const ans=n.ans;
+   const vals=new Set([ans]);
+   [ans*0.5,ans*2,ans+ (Math.abs(ans)>=20?10:1),ans-(Math.abs(ans)>=20?10:1),ans*1.5,ans*0.8].forEach(v=>{
+     v=Math.round(v*10)/10;if(v!==ans&&vals.size<4)vals.add(v);});
+   return [...vals].sort(()=>Math.random()-.5).map(v=>({label:v+' '+n.unit,ok:v===ans}));}}
+ if(k==='seq'){const parts=answerText(c).split('→').map(x=>x.trim()).filter(Boolean);
+   const variants=new Set([parts.join(' → ')]);
+   for(let t=0;t<12&&variants.size<4;t++){const sh=parts.slice();
+     for(let i=sh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]];}
+     variants.add(sh.join(' → '));}
+   return [...variants].sort(()=>Math.random()-.5).map(v=>({label:v,ok:v===parts.join(' → ')}));}
+ const opts=[c].concat(distractors(c,3)).sort(()=>Math.random()-.5);
+ return opts.map(o=>({label:answerText(o),ok:o.id===c.id}));}
+function cbtHtml(c){const opts=cbtOptions(c);miniState={kind:'cbt',opts:opts,sel:-1};
+ const part=partOf(c);
+ const examName=part==='gas'?'가스기능사 필기 CBT':part==='safe'?'산업안전산업기사 필기 CBT':'전기기사 실기 CBT';
+ return '<div class="cbtBox"><div class="cbtHead"><span>📝 '+examName+'</span><span>문항 '+(qi+1)+' / '+queue.length+'</span></div>'
+ +'<div class="cbtQ">'+esc(examQ(c))+'</div>'
+ +opts.map((o,i)=>'<button class="cbtOpt" id="cbtOpt'+i+'" onclick="pickCbt('+i+')"><span class="num">'+(i+1)+'</span>'+esc(o.label)+'</button>').join('')
+ +'<p class="small" style="color:#5d6d7e">보기를 고른 뒤 제출하세요. 해설은 제출한 뒤에 보여줘요.</p>'
+ +'<div class="row"><button class="btn" id="cbtSubmit" style="background:#2471a3" onclick="submitCbt()">답안 제출</button></div></div>'
+ +'<div id="feedback"></div><div id="hintBox"></div><div class="row"><button class="btn" style="background:#b7950b" onclick="showHint()">💡 힌트</button>'+googleRow()+'</div>';}
+function pickCbt(i){miniState.sel=i;haptic('tap');
+ miniState.opts.forEach((o,j)=>{const el=$('cbtOpt'+j);if(el)el.classList.toggle('sel',j===i);});}
+function submitCbt(){if(miniState.sel<0){toast('보기를 먼저 골라 주세요.',2000);haptic('warn');return;}
+ const o=miniState.opts[miniState.sel];lastMyAns=o.label;
+ if(o.ok)success();else fail(lastMyAns);}
+function challengeHtml(c){const toggle='<div class="modeRow"><button class="btn" style="background:'+(challengeMode==='game'?'#16a085':'#555')+'" onclick="setChallengeMode(\'game\')">🎮 게임으로 맞히기</button><button class="btn" style="background:'+(challengeMode==='cbt'?'#2471a3':'#555')+'" onclick="setChallengeMode(\'cbt\')">📝 CBT 4지선다</button></div>';
+ if(challengeMode==='cbt')return toggle+cbtHtml(c);
+ const k=kindOf(c);miniState={kind:k};
+ const qBox='<div class="sceneNote">❓ 질문: <b>'+esc(examQ(c))+'</b><br><span class="small">이 질문의 정답을 아래에서 찾으세요. 다른 문제의 답을 고르면 오답이에요.</span></div>';
  const tail='<div id="feedback"></div><div id="hintBox"></div><div class="row"><button class="btn" style="background:#b7950b" onclick="showHint()">💡 힌트</button>'+googleRow()+'</div>';
  if(k==='dial'){const n=numFromCard(c);miniState.n=n;
   const theme=/역률/.test(c.q)?'⚡ 역률계 다이얼을 돌려 맞추세요':/온도|인화|연소점|발화|비점/.test(c.q)?'🌡 온도 다이얼을 드래그해 맞추세요':/통풍|밸브|압력|유량|정압/.test(c.q)?'🔧 밸브를 돌려 압력·유량을 맞추세요':'🎛 다이얼을 돌려 수치를 맞추세요';
-  return qBox+'<div class="mini"><p><b>'+theme+'</b><br><span class="small">빨간 밸브를 손가락으로 돌리거나 아래 슬라이더를 끌어요. '+(c.formula?'공식: <b>'+esc(c.formula)+'</b>':'위 문제의 정답 수치를 떠올려요.')+'</span></p><div class="gauge"><span id="dialVal">0</span> <small>'+esc(n.unit)+'</small></div><div class="dialWrap"><div class="dial" id="dial"><div class="dialHub"></div></div></div><input type="range" class="big" id="dialRange"><div class="row" style="justify-content:center"><button class="btn" onclick="checkDial()">🏭 설비 가동!</button></div></div>'+tail;}
- if(k==='cyl'){return qBox+'<div class="mini"><p><b>🧯 라벨 떨어진 용기를 색으로 분류하세요</b><br><span class="small">용기를 눌러 집고, 맞는 베이(가스 이름)를 눌러 넣어요. 암기법: 산녹·아황·수주·암백·염갈·이청</span></p><div id="cylPool"></div><div id="bayPool"></div><p id="cylMsg" class="small"></p></div>'+tail;}
+  return toggle+qBox+'<div class="mini"><p><b>'+theme+'</b><br><span class="small">빨간 밸브를 손가락으로 돌리거나 아래 슬라이더를 끌어요. '+(c.formula?'공식: <b>'+esc(c.formula)+'</b>':'위 문제의 정답 수치를 떠올려요.')+'</span></p><div class="gauge"><span id="dialVal">0</span> <small>'+esc(n.unit)+'</small></div><div class="dialWrap"><div class="dial" id="dial"><div class="dialHub"></div></div></div><input type="range" class="big" id="dialRange"><div class="row" style="justify-content:center"><button class="btn" onclick="checkDial()">🏭 설비 가동!</button></div></div>'+tail;}
+ if(k==='cyl'){return toggle+qBox+'<div class="mini"><p><b>🧯 라벨 떨어진 용기를 색으로 분류하세요</b><br><span class="small">용기를 눌러 집고, 맞는 베이(가스 이름)를 눌러 넣어요. 암기법: 산녹·아황·수주·암백·염갈·이청</span></p><div id="cylPool"></div><div id="bayPool"></div><p id="cylMsg" class="small"></p></div>'+tail;}
  if(k==='seq'){const parts=answerText(c).includes('→')?answerText(c).split('→').map(x=>x.trim()).filter(Boolean):c.a.slice();miniState.parts=parts;miniState.step=0;
   const sh=parts.slice().sort(()=>Math.random()-.5);
-  return qBox+'<div class="mini"><p><b>🕹 레버를 순서대로 조작하세요</b><br><span class="small">현장 설비가 순서대로 동작해요. 틀리면 처음부터 다시!</span></p>'+sh.map(x=>'<button class="seqBtn" data-part="'+esc(x)+'" onclick="tapSeq(this)">🔩 '+esc(x)+'</button>').join('')+'</div>'+tail;}
- if(k==='capacitor'){miniState.pf=62;return qBox+'<div class="mini"><p><b>⚡ 역률이 낮아요! 콘덴서 뱅크 스위치를 투입하세요</b></p><div class="gauge"><span id="pfVal">62</span> <small>% 역률</small></div><div class="equipGrid">'+[1,2,3].map(i=>'<button class="equip" id="cap'+i+'" onclick="toggleCap('+i+')">🔋 콘덴서 '+i+'<br><span class="small">눌러서 투입</span></button>').join('')+'</div><p class="small">역률 90% 이상으로 올리면 공장이 돌아가요.</p></div>'+tail;}
+  return toggle+qBox+'<div class="mini"><p><b>🕹 레버를 순서대로 조작하세요</b><br><span class="small">현장 설비가 순서대로 동작해요. 틀리면 처음부터 다시!</span></p>'+sh.map(x=>'<button class="seqBtn" data-part="'+esc(x)+'" onclick="tapSeq(this)">🔩 '+esc(x)+'</button>').join('')+'</div>'+tail;}
+ if(k==='capacitor'){miniState.pf=62;return toggle+qBox+'<div class="mini"><p><b>⚡ 역률이 낮아요! 콘덴서 뱅크 스위치를 투입하세요</b></p><div class="gauge"><span id="pfVal">62</span> <small>% 역률</small></div><div class="equipGrid">'+[1,2,3].map(i=>'<button class="equip" id="cap'+i+'" onclick="toggleCap('+i+')">🔋 콘덴서 '+i+'<br><span class="small">눌러서 투입</span></button>').join('')+'</div><p class="small">역률 90% 이상으로 올리면 공장이 돌아가요.</p></div>'+tail;}
  if(k==='risk'){const fac=[{n:'🏗 크레인 작업',p:3,s:4},{n:'🔥 용접 작업',p:2,s:3},{n:'🧹 정리정돈',p:1,s:2}].sort(()=>Math.random()-.5);miniState.fac=fac;miniState.step=0;
-  return qBox+'<div class="mini"><p><b>⚠ 위험도(가능성×중대성)가 큰 설비부터 수리하세요</b></p>'+fac.map((f,i)=>'<button class="seqBtn" data-risk="'+(f.p*f.s)+'" onclick="tapRisk(this)">'+f.n+' · 가능성 '+f.p+' × 중대성 '+f.s+'</button>').join('')+'</div>'+tail;}
+  return toggle+qBox+'<div class="mini"><p><b>⚠ 위험도(가능성×중대성)가 큰 설비부터 수리하세요</b></p>'+fac.map((f,i)=>'<button class="seqBtn" data-risk="'+(f.p*f.s)+'" onclick="tapRisk(this)">'+f.n+' · 가능성 '+f.p+' × 중대성 '+f.s+'</button>').join('')+'</div>'+tail;}
  if(k==='truck'){miniState.load=0;const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
-  return qBox+'<div class="mini"><p><b>🚚 트럭에 용기를 싣고, 운반 판단을 하세요</b></p><div style="font-size:54px">🚚 <span id="loadIcons"></span></div><button class="btn" onclick="loadTruck()">🧯 용기 싣기 (<span id="loadCnt">0</span>)</button><p class="small">다 실었으면 아래에서 위 문제의 정답과 정확히 같은 판단을 고르세요. 맞히면 트럭이 출발해요.</p>'+opts.map(o=>'<button class="choice" onclick="checkChoice(\''+o.id+'\')">'+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
+  return toggle+qBox+'<div class="mini"><p><b>🚚 트럭에 용기를 싣고, 운반 판단을 하세요</b></p><div style="font-size:54px">🚚 <span id="loadIcons"></span></div><button class="btn" onclick="loadTruck()">🧯 용기 싣기 (<span id="loadCnt">0</span>)</button><p class="small">다 실었으면 아래에서 위 문제의 정답과 정확히 같은 판단을 고르세요. 맞히면 트럭이 출발해요.</p>'+opts.map(o=>'<button class="choice" onclick="checkChoice(\''+o.id+'\')">'+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
  if(k==='equip'){const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
-  return qBox+'<div class="mini"><p><b>🦺 위 문제의 정답과 정확히 같은 것을 골라 착용하세요</b></p><div style="font-size:56px" id="equipAvatar">🧑‍🏭</div><div class="equipGrid">'+opts.map(o=>'<button class="equip" onclick="checkChoice(\''+o.id+'\')">🦺<br>'+esc(answerText(o))+'</button>').join('')+'</div></div>'+tail;}
+  return toggle+qBox+'<div class="mini"><p><b>🦺 위 문제의 정답과 정확히 같은 것을 골라 착용하세요</b></p><div style="font-size:56px" id="equipAvatar">🧑‍🏭</div><div class="equipGrid">'+opts.map(o=>'<button class="equip" onclick="checkChoice(\''+o.id+'\')">🦺<br>'+esc(answerText(o))+'</button>').join('')+'</div></div>'+tail;}
  const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
- return qBox+'<div class="mini"><p><b>🎚 설비 패널 스위치를 켜세요</b><br><span class="small">위 문제의 정답과 정확히 같은 스위치를 켜면 램프가 켜지고 설비가 동작해요. 틀리면 경보가 울려요.</span></p><div style="font-size:40px">🏭 <span id="panelLamp">🔴</span></div>'+opts.map(o=>'<button class="choice" onclick="flipSwitch(this,\''+o.id+'\')">🎚 OFF → '+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
+ return toggle+qBox+'<div class="mini"><p><b>🎚 설비 패널 스위치를 켜세요</b><br><span class="small">위 문제의 정답과 정확히 같은 스위치를 켜면 램프가 켜지고 설비가 동작해요. 틀리면 경보가 울려요.</span></p><div style="font-size:40px">🏭 <span id="panelLamp">🔴</span></div>'+opts.map(o=>'<button class="choice" onclick="flipSwitch(this,\''+o.id+'\')">🎚 OFF → '+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
 function initChallenge(c){if(miniState.kind!=='dial'&&miniState.kind!=='cyl')return;
  if(miniState.kind==='cyl'){const all=[['산소','#27ae60','녹색'],['아세틸렌','#f1c40f','황색'],['수소','#e67e22','주황색'],['암모니아','#ecf0f1','백색'],['염소','#935116','갈색'],['이산화탄소','#2471a3','청색']];
   const pick=all.slice(0,5).sort(()=>Math.random()-.5).slice(0,3);miniState.pick=pick;miniState.placed=0;miniState.sel=null;
@@ -870,7 +932,7 @@ function fieldTask(c){const t=c.q+' '+answerText(c);
  if(/위험성평가|재해|도수율|강도율/.test(t))return '현장 게시판 앞에서 가능성×중대성을 계산해 위험한 작업부터 조치하는 장면이에요.';
  return '점검대 앞에서 설비·표지·계측기를 눈으로 확인하고 기준과 대조하는 장면이에요.';}
 function renderQuest(challenge){panelChallenge=!!challenge;const c=cur();let h='<span class="tag">'+CHAPTERS[c.ch][0]+' · 연결 카드</span><h2>'+c.q+'</h2>';
- if(!challenge){h+='<div id="teach">📖 먼저 알려줄게요\n'+teachText(c)+'</div><div class="sceneNote">🧭 현장 체험: '+fieldTask(c)+' 1인칭 모드로 설비를 가까이서 보면 더 실감나요.</div>'+compareHtml(c)+'<p class="small">읽었으면 아래 버튼을 눌러 게임으로 맞혀 보세요. 틀려도 풀이를 보여주고 다시 할 수 있어요.</p><div class="row"><button class="btn" onclick="renderQuest(true)">🎮 이제 맞혀보기</button><button class="btn" style="background:#6c3483" onclick="recallHide()">🧠 답 가리고 떠올리기</button><button class="btn" style="background:#555" onclick="closePanel()">닫기</button>'+googleRow()+'<button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button><button class="btn" style="background:#555" onclick="speakNow(teachText(cur()))">🗣 읽어주기</button><button class="btn" style="background:#b7950b" onclick="toggleFav(\''+c.id+'\')">'+(store.fav.includes(c.id)?'⭐ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';}
+ if(!challenge){h+='<div class="sceneNote">🎯 외울 문제: <b>'+esc(examQ(c))+'</b><br>✅ 정답(외울 것): <b>'+esc(answerText(c))+'</b></div><div id="teach">📖 먼저 알려줄게요\n'+teachText(c)+'</div><div class="sceneNote">🧭 현장 체험: '+fieldTask(c)+' 1인칭 모드로 설비를 가까이서 보면 더 실감나요.</div>'+compareHtml(c)+'<p class="small">읽었으면 아래 버튼을 눌러 게임으로 맞혀 보세요. 틀려도 풀이를 보여주고 다시 할 수 있어요.</p><div class="row"><button class="btn" onclick="renderQuest(true)">🎮 이제 맞혀보기</button><button class="btn" style="background:#6c3483" onclick="recallHide()">🧠 답 가리고 떠올리기</button><button class="btn" style="background:#555" onclick="closePanel()">닫기</button>'+googleRow()+'<button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button><button class="btn" style="background:#555" onclick="speakNow(teachText(cur()))">🗣 읽어주기</button><button class="btn" style="background:#b7950b" onclick="toggleFav(\''+c.id+'\')">'+(store.fav.includes(c.id)?'⭐ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';}
  else{h+=challengeHtml(c);}
  $('card').innerHTML=h;$('panel').style.display='flex';saveSnapshot();if(challenge)initChallenge(c);else speak(c.q+'. '+teachText(c));}
 function closePanel(){$('panel').style.display='none';saveSnapshot();}
@@ -885,7 +947,7 @@ $('hintBtn').onclick=()=>{if($('panel').style.display==='flex')showHint();else o
 function success(){const c=cur();if(!done.includes(c.id)){done.push(c.id);safeStore.setItem('gasGameDone',JSON.stringify(done));}
  const gain=record(c,true);beep(true);haptic('success');factoryRun();speak('정답입니다. '+(c.memo||''));document.body.classList.remove('emergency');confetti(store.combo>=5?150:store.combo>=3?110:70);floatScore('+'+gain+'점');jumpUntil=performance.now()+750;if(store.combo>=3)spinUntil=performance.now()+750;if([3,5,7,10,15,20].includes(store.combo)){toast('🔥 '+store.combo+'콤보 달성! 이 흐름 그대로 가요!');fanfare();}
  $('card').innerHTML='<h2>✅ 정답! 점검 완료, 설비 가동! (+'+gain+'점)</h2>'+factoryHtml()
- +'<div class="resultBox">📌 문제: '+esc(c.q)+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'\n🔗 연결 카드: '+CHAPTERS[c.ch][0]+' · '+esc(c.q)+'</div>'
+ +'<div class="resultBox">📌 문제: '+esc(examQ(c))+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'\n🔗 연결 카드: '+CHAPTERS[c.ch][0]+' · '+esc(c.q)+'</div>'
  +compareHtml(c)+(c.memo?'<div class="mnemo">💡 덤! 암기법: '+esc(c.memo)+'</div>':'<div class="mnemo">💡 덤! 암기법: 정답을 소리 내어 세 번 읽어 보세요.</div>')
  +'<p>⭐ '+store.score+'점 · Lv.'+level()+' · 🔥 '+store.streak+'일 연속'+(store.combo>=2?' · 🔥 '+store.combo+'콤보':'')+'<br><span class="small">'+lastGainInfo+'</span></p>'+'<div class="confRow"><button class="btn" style="background:#27ae60" onclick="setConfidence(true)">💪 확실해요</button><button class="btn" style="background:#d35400" onclick="setConfidence(false)">🤔 헷갈려요 (내일 복습)</button></div>'
  +'<div class="row"><button class="btn" onclick="nextQuest()">다음 문제 ▶</button>'+googleRow()
@@ -893,7 +955,7 @@ function success(){const c=cur();if(!done.includes(c.id)){done.push(c.id);safeSt
  +'<button class="btn" style="background:#b7950b" onclick="toggleFav(\''+c.id+'\');successKeep()">'+(store.fav.includes(c.id)?'⭐ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';}
 function successKeep(){/* 즐겨찾기 토글 후 결과 화면 유지용: 점수 중복 없이 다시 그리지 않음 */}
 function fail(my){wrong++;const c=cur();if(my)lastMyAns=my;if(wrong===1){record(c,false);if(!examMode&&!c._requeue&&queue.length-qi>1){const again=Object.assign({},c,{_requeue:true});queue.splice(Math.min(qi+4,queue.length),0,again);setTimeout(()=>toast('🔁 이 문제는 조금 뒤에 다시 나와요. 그때 맞히면 진짜 외운 거예요!',2800),600);}}beep(false);screenShake();haptic(/화재|누출|폭발|감전/.test(c.q)?'alarm':'fail');
- const f=$('feedback');if(f)f.innerHTML='<div class="resultBox">❌ 오답이에요. 풀이를 볼게요.\n📌 문제: '+esc(c.q)+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'</div>'
+ const f=$('feedback');if(f)f.innerHTML='<div class="resultBox">❌ 오답이에요. 풀이를 볼게요.\n📌 문제: '+esc(examQ(c))+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'</div>'
  +(c.memo?'<div class="mnemo">💡 덤! 암기법: '+esc(c.memo)+'</div>':'')
  +'다시 해 보세요. 힌트나 구글 AI를 써도 돼요. <button class="btn googleBtn" onclick="askGoogle()">🔎 구글 AI에 묻기</button> <button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button>';}
 function checkChoice(id){const chosen=ALL.find(x=>x.id===id);lastMyAns=chosen?answerText(chosen):'';id===cur().id?success():fail(lastMyAns);}
@@ -903,19 +965,49 @@ $('actBtn').onclick=openQuest;
 // ---------- loop ----------
 let last=performance.now();
 const _el={arrow:$('arrow'),dist:$('dist'),act:$('actBtn'),next:$('nextAction'),cross:$('crosshair'),panel:$('panel')};
+function drawMinimap(){const cv=$('mmCanvas');if(!cv)return;const g=cv.getContext('2d');const W=168,B=56,sc=W/(B*2);
+ const X=x=>(x+B)*sc, Y=z=>(z+B)*sc;
+ g.fillStyle='#17301f';g.fillRect(0,0,W,W);
+ g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=5;
+ g.beginPath();g.moveTo(X(-B),Y(0));g.lineTo(X(B),Y(0));g.moveTo(X(0),Y(-B));g.lineTo(X(0),Y(B));g.stroke();
+ Object.keys(CHAPTERS).forEach(ch=>{const st=stations[ch];if(!st)return;
+  g.fillStyle=CHAPTERS[ch][3];g.globalAlpha=.75;
+  g.fillRect(X(st.x-13),Y(st.z-12),26*sc,24*sc);g.globalAlpha=1;});
+ g.strokeStyle='#ffd400';g.lineWidth=3;g.strokeRect(X(-54),Y(-54),108*sc,108*sc);
+ const c=cur();
+ if(c){g.strokeStyle='#ffd400';g.lineWidth=3;g.setLineDash([6,4]);
+  g.beginPath();g.moveTo(X(player.position.x),Y(player.position.z));g.lineTo(X(curPoint.x),Y(curPoint.z));g.stroke();g.setLineDash([]);
+  const pulse=6+Math.sin(performance.now()/250)*2.5;
+  g.fillStyle='#ff8f00';g.beginPath();g.arc(X(curPoint.x),Y(curPoint.z),pulse,0,7);g.fill();
+  g.strokeStyle='#fff';g.lineWidth=2;g.stroke();}
+ g.fillStyle='#fff';g.beginPath();g.arc(X(player.position.x),Y(player.position.z),5.5,0,7);g.fill();
+ g.strokeStyle='#2471a3';g.lineWidth=3;g.stroke();
+ const ay=viewMode==='first'?fpYaw:camYaw;
+ g.strokeStyle='#2471a3';g.lineWidth=3;g.beginPath();
+ g.moveTo(X(player.position.x),Y(player.position.z));
+ g.lineTo(X(player.position.x-Math.sin(ay)*7),Y(player.position.z-Math.cos(ay)*7));g.stroke();
+ g.fillStyle='#fff';g.font='bold 13px sans-serif';g.textAlign='center';g.fillText('N',W/2,15);}
 let _hud={d:-1,near:null,panel:null,ang:99};
 function tick(now){requestAnimationFrame(tick);const rawMs=now-last;const dt=Math.min(.05,rawMs/1000);last=now;
  PERF.frame++;if(rawMs>0&&rawMs<250)PERF.ema=PERF.ema*.95+rawMs*.05;
  if(now-PERF.lastCheck>2000){PERF.lastCheck=now;if(PERF.ema>23&&PERF.level<3)applyQuality(PERF.level+1);PERF.ema=16;}
  let mx=joyVec.x,mz=joyVec.y;
  if(keys['a']||keys['arrowleft'])mx-=1;if(keys['d']||keys['arrowright'])mx+=1;if(keys['w']||keys['arrowup'])mz-=1;if(keys['s']||keys['arrowdown'])mz+=1;
+ if(autoWalk&&(Math.abs(mx)>.12||Math.abs(mz)>.12)){autoWalk=false;$('guideBtn').textContent='🧭 길안내 Q';}
+ if(autoWalk&&cur()){const gdx=curPoint.x-player.position.x,gdz=curPoint.z-player.position.z,gd=Math.hypot(gdx,gdz);
+  if(gd<3.4){autoWalk=false;$('guideBtn').textContent='🧭 길안내 Q';}
+  else{const ay0=viewMode==='first'?fpYaw:camYaw,s0=Math.sin(ay0),c0=Math.cos(ay0);
+   const ux=gdx/gd,uz=gdz/gd;mx=ux*c0-uz*s0;mz=ux*s0+uz*c0;}}
  const len=Math.hypot(mx,mz);let moving=false;const isRun=running||keys['shift'];
  if(len>.12){mx/=Math.max(1,len);mz/=Math.max(1,len);
   const ay=viewMode==='first'?fpYaw:camYaw;const sin=Math.sin(ay),cos=Math.cos(ay);
   const wx=mx*cos+mz*sin,wz=-mx*sin+mz*cos; // camera-relative: stick up = screen up, stick right = screen right
   const sp=(isRun?19:11)*dt,nx=player.position.x+wx*sp,nz=player.position.z+wz*sp;
+  if(Math.abs(nx)>BOUND||Math.abs(nz)>BOUND)boundWarn();
   if(!collide(nx,player.position.z))player.position.x=nx;
   if(!collide(player.position.x,nz))player.position.z=nz;
+  player.position.x=Math.max(-BOUND,Math.min(BOUND,player.position.x));
+  player.position.z=Math.max(-BOUND,Math.min(BOUND,player.position.z));
   player.rotation.y=Math.atan2(wx,wz);moving=true;haptic('step');}
  walkT+=dt*(moving?(isRun?17:11):2);legL.rotation.x=Math.sin(walkT)*(moving?.7:.05);legR.rotation.x=-Math.sin(walkT)*(moving?.7:.05);armL.rotation.x=-Math.sin(walkT)*(moving?.65:.04);armR.rotation.x=Math.sin(walkT)*(moving?.65:.04);
  const jumping=performance.now()<jumpUntil;player.position.y=Math.abs(Math.sin(walkT))*(moving?.1:.03)+(jumping?Math.sin((jumpUntil-performance.now())/750*Math.PI)*.85:0);if(performance.now()<spinUntil)player.rotation.y+=dt*9;player.rotation.z=moving?Math.sin(walkT)*.06:Math.sin(now/900)*.015;player.scale.y=1+Math.sin(now/700)*.008;
@@ -924,7 +1016,7 @@ function tick(now){requestAnimationFrame(tick);const rawMs=now-last;const dt=Mat
   const fx=-Math.sin(fpYaw)*Math.cos(fpPitch),fz=-Math.cos(fpYaw)*Math.cos(fpPitch);
   camera.lookAt(player.position.x+fx,1.72+bob+Math.sin(fpPitch),player.position.z+fz);
   if(!moving)player.rotation.y=Math.atan2(fx,fz);
- }else{camera.position.set(Math.max(-64,Math.min(64,player.position.x+Math.sin(camYaw)*Math.cos(camPitch)*camDist)),Math.max(2.4,Math.sin(camPitch)*camDist+2),Math.max(-64,Math.min(64,player.position.z+Math.cos(camYaw)*Math.cos(camPitch)*camDist)));
+ }else{camera.position.set(Math.max(-58,Math.min(58,player.position.x+Math.sin(camYaw)*Math.cos(camPitch)*camDist)),Math.max(2.4,Math.sin(camPitch)*camDist+2),Math.max(-58,Math.min(58,player.position.z+Math.cos(camYaw)*Math.cos(camPitch)*camDist)));
   camera.lookAt(player.position.x,1.6,player.position.z);}
  const c=cur();
  if(c){const dx=curPoint.x-player.position.x,dz=curPoint.z-player.position.z;const d=Math.hypot(dx,dz);
@@ -939,10 +1031,13 @@ function tick(now){requestAnimationFrame(tick);const rawMs=now-last;const dt=Mat
    _el.dist.textContent=near?'도착!':rd+'m';
    _el.act.textContent=near?'🔍 점검하기':'점검하기\n'+rd+'m';
    _el.next.textContent=panelOn?'📖 배우고 맞혀 보세요. 막히면 💡 힌트!':(near?'② 도착했어요! 오른쪽 [점검하기]를 누르세요':'① 화살표 방향으로 노란 빛기둥까지 가세요 · '+rd+'m');}
-  guideDots.forEach((dot,i)=>{const t=(i+1)/(guideDots.length+1);dot.position.set(player.position.x+dx*t,.35+Math.sin(now/240+i)*.12,player.position.z+dz*t);dot.visible=!near;});
+  guideDots.forEach((dot,i)=>{const t=(i+1)/(guideDots.length+1);dot.position.set(player.position.x+dx*t,.45+Math.sin(now/240+i)*.15,player.position.z+dz*t);dot.visible=!near;const sc=1+Math.sin(now/200+i*1.3)*.35;dot.scale.set(sc,sc,sc);});
+  guideChevrons.forEach((cv,i)=>{const t=((now/1400)+i/guideChevrons.length)%1;cv.position.set(player.position.x+dx*t,.55,player.position.z+dz*t);cv.rotation.set(Math.PI/2,0,0);cv.rotateY(Math.atan2(dx,dz));cv.visible=!near&&d>6;});
+  guideBeam.visible=!near&&d>2;if(guideBeam.visible){guideBeam.position.set(player.position.x+dx/2,.4,player.position.z+dz/2);guideBeam.scale.set(1,d,1);guideBeam.rotation.set(Math.PI/2,0,0);guideBeam.rotateY(Math.atan2(dx,dz));}
   const pulse=1+Math.sin(now/300)*.16;ring.scale.set(pulse,pulse,1);
-  marker.material.opacity=.25+Math.abs(Math.sin(now/350))*.25;}
+  marker.material.opacity=.42+Math.abs(Math.sin(now/350))*.3;}
  PERF.facAcc+=dt;if(PERF.frame%2===0){updateFacilityAnim(now,PERF.facAcc);PERF.facAcc=0;}
+ if(PERF.frame%10===0)drawMinimap();
  if(PERF.frame%20===0){let vis=0;for(const c of _cull){const dx=c.x-player.position.x,dz=c.z-player.position.z;const lim=c.sprite?3025:5625;const v=dx*dx+dz*dz<lim;if(c.o.visible!==v)c.o.visible=v;if(v)vis++;}window.__cullVisible=vis;}
  const _overlay=_el.panel.style.display==='flex'||$('menu').style.display==='flex';
  if(now-(PERF.lastRender||0)<(_overlay?50:15))return;PERF.lastRender=now;
