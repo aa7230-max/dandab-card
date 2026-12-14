@@ -772,7 +772,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
 
     <div class="fix" id="fix">
       <div class="ask">
-        <a class="ghost sm" id="ask-google" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini에 묻기 (질문 복사) ↗</a>
+        <a class="ghost sm" id="ask-google" href="https://www.google.com/search?udm=50&hl=ko" target="_blank" rel="noopener">구글 AI에 묻기 ↗</a>
         <a class="ghost sm" id="ask-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude에 묻기 ↗</a>
         <button type="button" class="ghost sm" id="ask-here">여기서 바로 설명</button>
         <button type="button" class="ghost sm" id="ask-wrong" hidden="">☁️ 구름이에게 틀린 거 설명 듣기</button>
@@ -2599,7 +2599,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
     $("#b-memo").hidden=!c.memo;$("#b-memo-t").textContent=c.memo||"";
     $("#b-edited").hidden=!c.edited;
     var t=askText(c);
-    $("#ask-google").href="https://gemini.google.com/app";
+    $("#ask-google").href="https://www.google.com/search?udm=50&hl=ko&q="+encodeURIComponent(t);
     $("#ask-claude").href="https://claude.ai/new?q="+encodeURIComponent(t);
   }
 
@@ -2636,8 +2636,8 @@ label.srow{justify-content:flex-start;cursor:pointer}
   $("#ask-wrong").onclick=function(){askHere(true)};
   $("#ask-stop").onclick=function(){if(askCtl)askCtl.abort()};
   /* external AI buttons: build the question at click time (including my answer and missed items).
-     Google AI Mode ignores the q parameter and opens blank, so copy the question and open Gemini
-     for pasting; Claude accepts ?q=, and we copy as a fallback there too. */
+     Google AI Mode (udm=50) accepts the q parameter and answers directly (verified on device
+     2026-12-14); Claude accepts ?q= too. Copy the question as a fallback for both. */
   function askFullText(){
     var c=Q.byId[Q.queue[0]];if(!c)return "";
     var mine=$("#w-in").value.trim(),miss=[];
@@ -2651,11 +2651,11 @@ label.srow{justify-content:flex-start;cursor:pointer}
   $("#ask-google").addEventListener("click",function(ev){
     var t=askFullText();if(!t)return;
     ev.preventDefault();
-    var w=window.open("https://gemini.google.com/app","_blank","noopener");
-    copyAsk(t).then(function(ok){
-      toast(ok?"질문을 복사했어요. Gemini 창에 붙여넣어 주세요":"복사가 막혔어요. '여기서 바로 설명'을 써 주세요");
-      if(!w)location.href="https://gemini.google.com/app";
-    });
+    var url="https://www.google.com/search?udm=50&hl=ko&q="+encodeURIComponent(t);
+    this.href=url;
+    var w=window.open(url,"_blank","noopener");
+    copyAsk(t);
+    if(!w)location.href=url;
   });
   $("#ask-claude").addEventListener("click",function(){
     var t=askFullText();if(!t)return;
