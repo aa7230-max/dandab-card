@@ -428,6 +428,17 @@ label.srow{justify-content:flex-start;cursor:pointer}
 .mapcards{display:flex;flex-direction:column;gap:8px}
 .mapcard{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14.5px}
 .mapcard em{font-style:normal;color:var(--muted);font-size:12.5px;white-space:nowrap}
+
+.teachbars{display:flex;flex-direction:column;gap:6px}
+.teachbar{display:grid;grid-template-columns:92px 1fr 44px;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.teachbar i{display:block;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.teachbar i b{display:block;height:100%;width:0;background:var(--sage);border-radius:999px;transition:width .9s ease}
+.teachq{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.teachq .opts{display:grid;gap:8px}
+.teachq .opts button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px}
+.teachq .opts button.ok{border-color:var(--know);background:var(--sage-soft)}
+.teachq .opts button.bad{border-color:var(--dont)}
+.teachsrc{font-size:13px;color:var(--muted);line-height:1.6}
 </style></head><body><div class="wrap">
 
   <!-- SPLASH -->
@@ -474,6 +485,23 @@ label.srow{justify-content:flex-start;cursor:pointer}
 
     <a class="ghost" href="widget.html" style="min-height:50px;justify-content:center;font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;color:var(--fg)">🃏 오늘의 카드 한 장</a>
     <a class="ghost" href="game.html" style="min-height:56px;justify-content:center;font-weight:800;font-size:16px;text-decoration:none;display:flex;align-items:center;color:var(--fg)">🎮 3D 현장 공부 게임 (가스·산업안전·전기)</a>
+
+    <section class="panel" aria-label="teach 수업">
+      <h3>🎓 teach 수업 만들기</h3>
+      <p class="help">과목·범위·목표만 정하면 카드 자료에서 수업을 만들고, 바로 채점·복습 일정·게임 퀘스트까지 이어줘요. 틀린 부분부터 다시 가르쳐요.</p>
+      <div class="grid2">
+        <div class="field"><label for="teach-subject">과목</label><select id="teach-subject"></select></div>
+        <div class="field"><label for="teach-scope">범위 (예: 역률, 용기 도색, 재해율)</label><input type="text" id="teach-scope" placeholder="비우면 틀린 것·안 외운 것부터"></div>
+      </div>
+      <div class="field"><label for="teach-goal">목표</label><input type="text" id="teach-goal" placeholder="예: 2027 시험에서 계산 문제 안 틀리기"></div>
+      <div class="row">
+        <button type="button" class="primary" id="teach-make" style="flex:1">수업 만들기</button>
+        <button type="button" class="ghost" id="teach-sheet">공식 시트·용어집</button>
+        <button type="button" class="ghost" id="teach-review">복습 일정</button>
+      </div>
+      <div id="teach-out" class="optrows" style="gap:12px"></div>
+      <p class="teachsrc">수업 방식 참고: mattpocock/skills의 teach 개념(MIT) — 원문 복제 없이 단답카드 자료로 재구성했어요. 수치·법령은 시험 전 Q-Net 출제기준과 대조하세요.</p>
+    </section>
     <section class="panel" aria-label="모의고사">
       <h3>🏆 모의고사 30문제</h3>
       <p class="help">무작위 30문제를 한 번씩만 풀어요.</p>
@@ -4194,7 +4222,198 @@ label.srow{justify-content:flex-start;cursor:pointer}
   };
   $("#map-back").onclick=function(){show("folder");renderHome()};
 
+  /* ================= teach 수업 (개념 참고: mattpocock/skills teach, MIT) ================= */
+  var TEACH_KEY="dandab-teach-v1",TEACH_PACK="dandab-teach-quest-pack";
+  var TEACH_SRC={
+    gas:"출처: 단답카드 가스기능사 카드(사용자 요점 자료 정리) · Q-Net 가스기능사 출제기준 2025.1.1~2028.12.31(법령·사고예방·시설유지·특성 4축, 수소 추가). 오래된 요점 수치는 현행 법령과 다를 수 있어요.",
+    safe:"출처: 단답카드 산업안전산업기사 카드(공개 요약 정리) · Q-Net 출제기준 2027.1.1~2029.12.31(필기 4과목 80문항 120분, 기계·건설 통합). 법령 수치는 시험 전 원문 대조가 필요해요.",
+    elec:"출처: 단답카드 전기 실기 카드 · Q-Net 전기기사 출제기준 2027.1.1~2029.12.31(실기 필답 2시간30분, ESS·접지피뢰 신설) · KEC 일부 대조."
+  };
+  function teachEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function teachState(){var t=lsGet(TEACH_KEY);if(!t||typeof t!=="object")t={};t.lessons=t.lessons||[];t.wrong=t.wrong||{};t.reviews=t.reviews||{};t.log=t.log||[];return t}
+  function teachSave(t){lsSet(TEACH_KEY,t)}
+  function teachKind(c){
+    var t=c.q+" "+(c.a||[]).join(" ");
+    if(/순서|절차|단계/.test(t))return "sequence";
+    if(/공식|계산|률|율|역률|용량|전압강하/.test(t))return "formula";
+    if(/거리|높이|폭|두께|간격|깊이|경사|각도/.test(t))return "measure";
+    if(/%|농도|순도|충전/.test(t))return "percent";
+    if(/온도|℃/.test(t))return "temperature";
+    if(/압력|MPa|mmH/.test(t))return "pressure";
+    if(/도색|색상|표지/.test(t))return "paint";
+    if(/보호구|안전모|마스크/.test(t))return "ppe";
+    if(/종류|구분|예시|대책|구성|장치/.test(t))return "fetch";
+    return "subjective";
+  }
+  function teachPick(s,scope){
+    var toks=String(scope||"").split(/[\s,·/]+/).filter(Boolean);
+    var T=teachState();
+    var scored=s.cards.map(function(c){
+      var text=c.q+" "+(c.a||[]).join(" ")+" "+(c.exp||"");
+      var sc=0;
+      toks.forEach(function(k){if(text.indexOf(k)>=0)sc+=10});
+      if(T.wrong[c.id])sc+=6;
+      if(S.marks.wrong[c.id])sc+=5;
+      if(S.status[c.id]==="dont")sc+=4;
+      if(!S.status[c.id])sc+=2;
+      return {c:c,sc:sc};
+    }).sort(function(a,b){return b.sc-a.sc});
+    var hit=toks.length?scored.filter(function(x){return x.sc>=10}):scored;
+    return (hit.length?hit:scored).slice(0,8).map(function(x){return x.c});
+  }
+  function teachFormulas(cards){
+    var out=[];
+    cards.forEach(function(c){(c.a||[]).forEach(function(a){if(/=|공식/.test(a)&&out.indexOf(a)<0)out.push(a)})});
+    return out.slice(0,12);
+  }
+  function teachGlossary(cards){
+    var out=[],seen={};
+    cards.forEach(function(c){(c.a||[]).forEach(function(a){
+      var m=String(a).match(/^([^:：]{2,24})\s*[:：]\s*(.+)$/);
+      if(m&&!seen[m[1]]){seen[m[1]]=1;out.push([m[1],m[2]])}
+    })});
+    return out.slice(0,16);
+  }
+  function teachRecord(c,ok){
+    var T=teachState(),now=Date.now();
+    if(ok){delete T.wrong[c.id]}else{T.wrong[c.id]=(T.wrong[c.id]||0)+1}
+    var prev=T.reviews[c.id],iv=ok?Math.min(30,prev?prev.iv*2:1):1;
+    T.reviews[c.id]={iv:iv,due:now+iv*864e5,q:c.q};
+    T.log.push({at:now,id:c.id,ok:!!ok});if(T.log.length>300)T.log=T.log.slice(-300);
+    teachSave(T);
+  }
+  function teachQuestPack(s,cards,scope,goal){
+    return {app:"dandab-teach",ver:1,createdAt:new Date().toISOString(),subject:s.id,subjectName:s.name,scope:scope||"",goal:goal||"",
+      source:TEACH_SRC[s.id]||"출처: 단답카드 카드 자료. 시험 전 Q-Net 출제기준 대조 필요.",
+      quests:cards.map(function(c){return {id:c.id,ch:c.ch,q:c.q,a:c.a,exp:c.exp||"",kind:teachKind(c),
+        mission:"현장 점검대까지 이동해 "+teachKind(c)+" 방식으로 직접 해 보고 맞히기"}})};
+  }
+  function teachBars(s){
+    return s.chapters.map(function(ch){
+      var list=s.cards.filter(function(c){return c.ch===ch.id});
+      if(!list.length)return "";
+      var kn=list.filter(function(c){return S.status[c.id]==="know"}).length;
+      var pct=Math.round(kn/list.length*100);
+      return '<div class="teachbar"><span>'+teachEsc(ch.name.split("·")[1]||ch.name)+'</span><i><b data-w="'+pct+'"></b></i><span>'+pct+'%</span></div>';
+    }).join("");
+  }
+  function teachQuizHtml(s,cards){
+    return cards.slice(0,5).map(function(c,i){
+      var correct=(c.a||[])[0]||"";
+      var pool=s.cards.filter(function(x){return x.id!==c.id&&(x.a||[])[0]}).map(function(x){return x.a[0]});
+      var opts=shuffle(pool).slice(0,3);opts.push(correct);opts=shuffle(opts);
+      return '<div class="teachq" data-teach-q="'+teachEsc(c.id)+'"><b>퀴즈 '+(i+1)+'. '+teachEsc(c.q)+'</b><div class="opts">'
+        +opts.map(function(o){return '<button type="button" data-ok="'+(o===correct?1:0)+'">'+teachEsc(o)+'</button>'}).join("")
+        +'</div><p class="msg" role="status"></p></div>';
+    }).join("");
+  }
+  function teachCalcHtml(){
+    var a=2+Math.floor(Math.random()*8),b=[100000,200000,500000,1000000][Math.floor(Math.random()*4)];
+    var ans=a/b*1000000;
+    return '<div class="teachq" id="teach-calc"><b>무작위 계산 연습</b><span>재해 '+a+'건, 연근로시간 '+b.toLocaleString()+'시간이면 도수율은? (도수율 = 재해건수 ÷ 연근로시간 × 1,000,000)</span>'
+      +'<div class="row"><input type="text" inputmode="decimal" id="teach-calc-in" placeholder="숫자만" style="flex:1"><button type="button" class="ghost" id="teach-calc-btn">채점</button></div>'
+      +'<p class="msg" role="status"></p></div>'
+;
+  }
+  function teachBindQuiz(s,cards){
+    var byId={};cards.forEach(function(c){byId[c.id]=c});
+    document.querySelectorAll("[data-teach-q]").forEach(function(box){
+      var c=byId[box.getAttribute("data-teach-q")];if(!c)return;
+      box.querySelectorAll(".opts button").forEach(function(btn){
+        btn.onclick=function(){
+          var ok=btn.getAttribute("data-ok")==="1";
+          box.querySelectorAll(".opts button").forEach(function(x){x.classList.toggle("ok",x.getAttribute("data-ok")==="1");x.disabled=true});
+          if(!ok)btn.classList.add("bad");
+          teachRecord(c,ok);
+          box.querySelector(".msg").textContent=ok?"✅ 바로 채점: 정답이에요. 복습 간격을 늘렸어요.":"❌ 바로 채점: 정답은 「"+((c.a||[])[0]||"")+"」예요. 내일 복습에 넣고, 다음 수업은 이 부분부터 이어가요.";
+          box.querySelector(".msg").className="msg "+(ok?"ok":"err");
+        };
+      });
+    });
+    var cb=$("#teach-calc-btn");
+    if(cb)cb.onclick=function(){
+      var box=$("#teach-calc"),txt=box.textContent;
+      var m=txt.match(/재해 (\d+)건, 연근로시간 ([\d,]+)시간/);
+      var a=Number(m[1]),b=Number(m[2].replace(/,/g,"")),ans=a/b*1000000;
+      var v=parseFloat(String($("#teach-calc-in").value).replace(/,/g,""));
+      var ok=isFinite(v)&&Math.abs(v-ans)<0.01;
+      box.querySelector(".msg").textContent=ok?"✅ 정답 "+ans+"예요.":"❌ 정답은 "+ans+"예요. "+a+" ÷ "+b.toLocaleString()+" × 1,000,000을 계산해 보세요.";
+      box.querySelector(".msg").className="msg "+(ok?"ok":"err");
+    };
+  }
+  function teachRenderSheet(s,cards,title){
+    var f=teachFormulas(cards),g=teachGlossary(cards);
+    return '<div class="teachq"><b>'+teachEsc(title||"공식 시트 · 용어집")+'</b>'
+      +(f.length?'<span><b>공식</b><br>'+f.map(teachEsc).join("<br>")+'</span>':"")
+      +(g.length?'<span><b>용어</b><br>'+g.map(function(x){return teachEsc(x[0])+" — "+teachEsc(x[1])}).join("<br>")+'</span>':"")
+      +(!f.length&&!g.length?'<span>이 범위에서는 공식·용어 항목을 찾지 못했어요. 범위를 바꿔 보세요.</span>':"")
+      +'<span class="teachsrc">'+teachEsc(TEACH_SRC[s.id]||"출처: 단답카드 카드 자료.")+'</span></div>';
+  }
+  function teachMake(){
+    var s=subj($("#teach-subject").value)||cur();
+    var scope=$("#teach-scope").value.trim(),goal=$("#teach-goal").value.trim();
+    var cards=teachPick(s,scope);
+    var pack=teachQuestPack(s,cards,scope,goal);
+    lsSet(TEACH_PACK,pack);
+    var T=teachState();
+    T.lessons.unshift({at:Date.now(),subject:s.id,scope:scope,goal:goal,ids:cards.map(function(c){return c.id})});
+    T.lessons=T.lessons.slice(0,30);teachSave(T);
+    var wrongFirst=cards.filter(function(c){return T.wrong[c.id]||S.marks.wrong[c.id]});
+    $("#teach-out").innerHTML=
+      '<div class="teachq"><b>🎓 '+teachEsc(s.name)+(scope?" · "+teachEsc(scope):"")+' 수업</b>'
+      +(goal?'<span>목표: '+teachEsc(goal)+'</span>':"")
+      +(wrongFirst.length?'<span>틀린 부분부터 이어가요: '+wrongFirst.map(function(c){return teachEsc(c.q)}).join(" / ")+'</span>':"")
+      +'<span class="teachsrc">'+teachEsc(pack.source)+'</span>'
+      +'<div class="teachbars">'+teachBars(s)+'</div></div>'
+      +cards.map(function(c,i){
+          return '<div class="teachq"><b>'+(i+1)+'. '+teachEsc(c.q)+'</b><span>'+(c.a||[]).map(teachEsc).join("<br>")+'</span>'
+            +(c.exp?'<span class="teachsrc">'+teachEsc(c.exp)+'</span>':"")
+            +'<span class="teachsrc">게임 퀘스트 방식: '+teachEsc(teachKind(c))+' · 출처는 위 수업 출처와 같아요.</span></div>';
+        }).join("")
+      +teachRenderSheet(s,cards)
+      +'<h3>바로 채점 퀴즈</h3>'+teachQuizHtml(s,cards)
+      +teachCalcHtml()
+      +'<div class="teachq"><b>🎮 게임 생성에 도움</b><span>이 수업 '+cards.length+'장을 게임 퀘스트 팩으로 저장했어요. 게임 메뉴의 teach 수업 퀘스트에서 바로 현장 퀘스트로 풀 수 있어요.</span>'
+      +'<div class="row"><a class="ghost" href="game.html" style="font-weight:800;display:flex;align-items:center">🎮 게임에서 이 수업 풀기</a>'
+      +'<button type="button" class="ghost" id="teach-copy-pack">퀘스트 팩 복사</button></div>'
+      +'<textarea class="mono" readonly id="teach-pack-text">'+teachEsc(JSON.stringify(pack,null,2))+'</textarea></div>';
+    requestAnimationFrame(function(){document.querySelectorAll(".teachbar i b").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%"})});
+    teachBindQuiz(s,cards);
+    var cp=$("#teach-copy-pack");
+    if(cp)cp.onclick=function(){var t=$("#teach-pack-text");t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value).catch(function(){});cp.textContent="복사했어요"};
+  }
+  function teachShowSheet(){
+    var s=subj($("#teach-subject").value)||cur();
+    $("#teach-out").innerHTML=teachRenderSheet(s,s.cards,s.name+" 공식 시트 · 용어집");
+  }
+  function teachShowReview(){
+    var T=teachState(),now=Date.now();
+    var rows=Object.keys(T.reviews).map(function(id){return {id:id,r:T.reviews[id]}}).sort(function(a,b){return a.r.due-b.r.due});
+    var due=rows.filter(function(x){return x.r.due<=now});
+    var wrongIds=Object.keys(T.wrong);
+    $("#teach-out").innerHTML='<div class="teachq"><b>🗓 복습 일정</b>'
+      +'<span>오늘 복습할 것 '+due.length+'장 · 틀린 부분 '+wrongIds.length+'장 · 공부 기록 '+(T.log||[]).length+'회</span>'
+      +(rows.length?rows.slice(0,12).map(function(x){return '<span>'+new Date(x.r.due).toLocaleDateString("ko-KR")+' — '+teachEsc(x.r.q||x.id)+(T.wrong[x.id]?" (틀린 부분)":"")+'</span>'}).join(""):'<span>아직 기록이 없어요. 수업을 만들고 퀴즈를 풀면 복습 일정이 쌓여요.</span>')
+      +(wrongIds.length?'<button type="button" class="primary" id="teach-wrong-go">틀린 부분부터 이어서 풀기</button>':"")
+      +'</div>';
+    var b=$("#teach-wrong-go");
+    if(b)b.onclick=function(){
+      var all=[];subjects().forEach(function(s){s.cards.forEach(function(c){if(T.wrong[c.id])all.push(c)})});
+      if(all.length)begin(all);
+    };
+  }
+  function teachInit(){
+    var sel=$("#teach-subject");if(!sel)return;
+    sel.innerHTML=subjects().map(function(s){return '<option value="'+teachEsc(s.id)+'">'+teachEsc(s.name)+'</option>'}).join("");
+    if(subj(S.prefs.subject))sel.value=S.prefs.subject;
+    $("#teach-make").onclick=teachMake;
+    $("#teach-sheet").onclick=teachShowSheet;
+    $("#teach-review").onclick=teachShowReview;
+  }
+
+
   renderHome();
+  teachInit();
   renderSplash();
   initRemote();
 })();

@@ -782,6 +782,7 @@ function openMenu(){stopTimer();examMode=false;touchStreak();
  +'<button class="feat" onclick="startMnemoQuiz()">💡 암기법 퀴즈</button>'
  +'<button class="feat" onclick="showReport()">📋 학습 리포트</button>'
  +'<button class="feat" onclick="showVerify()">🔎 수치 검증 노트</button>'
+ +'<button class="feat" onclick="showTeach()">🎓 teach 수업 퀘스트</button>'
  +'<button class="feat" onclick="showCredits()">🎮 출처·라이선스</button>'
  +'<button class="feat" onclick="exportBackup()">💾 진행도 백업</button>'
  +'<button class="feat" onclick="document.getElementById(\'importFile\').click()">📥 백업 가져오기</button>'
@@ -1640,8 +1641,41 @@ function showReport(){const lines=['📋 학습 리포트 ('+todayStr()+')','점
  window._reportTxt=txt;}
 function copyReport(){if(navigator.clipboard&&window._reportTxt)navigator.clipboard.writeText(window._reportTxt).then(()=>alert('복사했어요.')).catch(()=>{});}
 
+// ---------- teach 수업 퀘스트 (개념 참고: mattpocock/skills teach, MIT) ----------
+function teachPack(){try{return JSON.parse(safeStore.getItem('dandab-teach-quest-pack')||'null')}catch(e){return null}}
+function teachMatch(pack){
+  if(!pack||!Array.isArray(pack.quests))return [];
+  const out=[];
+  pack.quests.forEach(q=>{
+    let c=ALL.find(x=>x.id===q.id)||ALL.find(x=>x.q===q.q)||ALL.find(x=>x.q&&q.q&&x.q.includes(q.q.slice(0,18)));
+    if(c&&!out.includes(c))out.push(c);
+    else if(q.q&&q.a)out.push({id:'teach-'+out.length,ch:q.ch||'gc1',q:q.q,a:q.a,exp:q.exp||'',memo:'teach 수업에서 만든 퀘스트예요.'});
+  });
+  return out;
+}
+function showTeach(){
+  const pack=teachPack(),list=teachMatch(pack);
+  let h='<p class="small">단답카드 홈의 🎓 teach 수업에서 과목·범위·목표를 정해 수업을 만들면, 그 수업이 이곳 현장 퀘스트로 이어져요. 틀린 부분부터 다시 풀고, 복습 일정은 단답카드에 기록돼요.</p>';
+  if(pack){
+    h+='<div class="resultBox">🎓 '+esc(pack.subjectName||pack.subject||'수업')+(pack.scope?' · '+esc(pack.scope):'')+'\n'
+      +(pack.goal?'목표: '+esc(pack.goal)+'\n':'')
+      +'퀘스트 '+list.length+'장 · 방식: '+esc([...new Set((pack.quests||[]).map(q=>q.kind))].join(', '))+'\n'
+      +'출처: '+esc(pack.source||'단답카드 카드 자료')+'</div>'
+      +'<div class="row"><button class="btn" onclick="startTeach()">🎮 이 수업 퀘스트 시작</button></div>'
+      +list.map((c,i)=>'<p class="small">'+(i+1)+'. '+esc(c.q)+' <b>('+esc(fieldKind(c))+')</b></p>').join('');
+  }else{
+    h+='<div class="resultBox">아직 만든 teach 수업이 없어요.\n단답카드 홈에서 🎓 teach 수업 만들기를 먼저 눌러 주세요. 수업마다 출처·공식 시트·용어집·바로 채점 퀴즈·복습 일정이 함께 만들어져요.</div>'
+      +'<div class="row"><a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">🃏 단답카드에서 수업 만들기</a></div>';
+  }
+  h+='<p class="small">수업 방식 참고: mattpocock/skills의 teach 개념(MIT). 원문 복제 없이 단답카드 자료로 재구성했어요.</p>';
+  menuPage('🎓 teach 수업 퀘스트',h);
+}
+function startTeach(){const list=teachMatch(teachPack());startQueue(list,'🎓 teach 수업 퀘스트 · 틀린 부분부터');}
+
+
 function showCredits(){const h='<div class="resultBox">🎮 게임 소스·에셋 출처 (라이선스 확인된 무료 공개 소스만 사용)\n'
  +'• Three.js — MIT 라이선스 (3D 엔진, CDN 로딩)\n'
+ +'• teach 수업 방식 — mattpocock/skills의 teach 개념 참고 (MIT). 과목·범위·목표로 수업·출처·퀴즈·복습·퀘스트를 잇는 구조만 참고, 원문 복제 없음\n'
  +'• Game-Anything (HKUDS) — MIT. "퀴즈가 아니라 규칙으로 이기는 게임" 원칙만 참고, 코드 복사 없음\n'
  +'• Kenney 게임 에셋 — CC0 (공개 도메인). 저폴리 색감·구성 참고, 파일 직접 사용 없음\n'
  +'• ambientCG / Poly Haven — CC0 텍스처·HDRI. 콘크리트·금속 질감 방향 참고, 텍스처는 코드로 직접 생성\n'
