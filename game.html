@@ -129,7 +129,7 @@ body.emergency::after{content:'';position:fixed;inset:0;z-index:4;pointer-events
 @keyframes clearPop{0%{transform:scale(.4) rotate(-8deg)}60%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1)}}
 .recallBlur{filter:blur(9px);user-select:none}
 </style></head><body>
-<div id="boot"><div id="bootBox"><h1>🏭 안전관리자 현장 대모험</h1><div class="spin" id="bootSpin"></div><div id="bootMsg">현장을 불러오는 중이에요…</div><button id="bootRetry" onclick="location.reload()">↻ 다시 불러오기</button></div></div><div id="c"></div>
+<div id="boot"><div id="bootBox"><h1>🏭 안전관리자 현장 대모험</h1><div class="spin" id="bootSpin"></div><div id="bootMsg">현장을 불러오는 중이에요…</div><button id="bootRetry" onclick="location.reload()">↻ 다시 불러오기</button> <button id="bootBack" onclick="location.href='./'" style="display:none;margin-top:16px;background:#5d6d7e;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800">🃏 단답카드로 돌아가기</button></div></div><div id="c"></div>
 <div id="hud"><div id="questTitle">안전관리자 현장 대모험</div><div id="questDesc"></div><div id="meta"></div><div id="bar"><div id="barFill"></div></div></div>
 <div id="compass"><span id="arrow">⬆</span><br><span id="dist"></span></div><div id="nextAction">① 스테이지를 골라 시작하세요</div>
 <div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
@@ -144,9 +144,9 @@ body.emergency::after{content:'';position:fixed;inset:0;z-index:4;pointer-events
  setItem:function(k,v){mem[k]=String(v);try{if(real)real.setItem(k,v)}catch(e){}},
  removeItem:function(k){delete mem[k];try{if(real)real.removeItem(k)}catch(e){}}};
  if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};}
- window.__bootFail=function(msg){var b=document.getElementById('boot');if(!b)return;b.style.display='flex';var m=document.getElementById('bootMsg');if(m)m.innerHTML='⚠ 게임을 불러오지 못했어요.<br>'+msg+'<br>인터넷 연결을 확인하고 다시 눌러 주세요.';var sp=document.getElementById('bootSpin');if(sp)sp.style.display='none';var r=document.getElementById('bootRetry');if(r)r.style.display='inline-block';};
+ window.__bootFail=function(msg){var b=document.getElementById('boot');if(!b)return;b.style.display='flex';var m=document.getElementById('bootMsg');if(m)m.innerHTML='⚠ 게임을 불러오지 못했어요.<br>'+msg+'<br>인터넷 연결을 확인하고 다시 눌러 주세요.';var sp=document.getElementById('bootSpin');if(sp)sp.style.display='none';var r=document.getElementById('bootRetry');if(r)r.style.display='inline-block';var bk=document.getElementById('bootBack');if(bk)bk.style.display='inline-block';};
  window.addEventListener('error',function(e){if(!window.__gameReady)window.__bootFail('오류: '+(e.message||'알 수 없는 오류'));});
- setTimeout(function(){if(!window.__gameReady)window.__bootFail('로딩이 오래 걸리고 있어요.');},12000);
+ var __t0=Date.now();var __tick=setInterval(function(){if(window.__gameReady){clearInterval(__tick);return;}var sec=Math.round((Date.now()-__t0)/1000);var m=document.getElementById('bootMsg');if(m)m.innerHTML='현장을 불러오는 중이에요… ('+sec+'초)'+(sec>=6?'<br>조금 느려요. 계속 기다리거나 아래 버튼을 눌러 주세요.':'');if(sec>=6){var r=document.getElementById('bootRetry');if(r)r.style.display='inline-block';var bk=document.getElementById('bootBack');if(bk)bk.style.display='inline-block';}},1000);setTimeout(function(){if(!window.__gameReady)window.__bootFail('로딩이 오래 걸리고 있어요.');},20000);
 })();
 </script>
 <script>
