@@ -11,7 +11,7 @@ body{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;background:#0b162
 #c{position:fixed;inset:0;touch-action:none}
 #c canvas{touch-action:none;display:block}
 #hud{position:fixed;top:0;left:0;right:0;padding:10px 12px;background:linear-gradient(rgba(5,15,25,.92),rgba(5,15,25,.55) 80%,transparent);z-index:5;pointer-events:none}
-#questTitle{font-size:19px;font-weight:800}
+#questTitle{font-size:clamp(22px,3.4vw,34px);font-weight:950;line-height:1.25}
 #questDesc{font-size:14px;opacity:.95;margin-top:2px;line-height:1.45}
 #meta{font-size:12px;opacity:.85;margin-top:3px}
 #bar{height:8px;background:#234;border-radius:5px;margin-top:6px;overflow:hidden}
@@ -42,7 +42,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
 table.cmp th,table.cmp td{border:1px solid #2e6da4;padding:7px 8px;text-align:left;vertical-align:top}
 table.cmp th{background:#1c6dd9;color:#fff;white-space:nowrap}
 table.cmp td:first-child{font-weight:800;white-space:nowrap;background:#16324a}
-.cbtBox{background:#f7f9fb;color:#16222e;border:2px solid #b9c6d2;border-radius:14px;padding:16px;margin:10px 0;text-align:left}.cbtHead{display:flex;justify-content:space-between;font-size:13px;color:#5d6d7e;font-weight:700;border-bottom:1px solid #d5dde5;padding-bottom:8px;margin-bottom:10px}.cbtQ{font-size:18px;font-weight:800;line-height:1.55;margin:6px 0 14px}.cbtOpt{display:block;width:100%;text-align:left;background:#fff;color:#16222e;border:2px solid #c9d4de;border-radius:12px;padding:14px 16px;margin:8px 0;font-size:16px;line-height:1.5;cursor:pointer}.cbtOpt.sel{border-color:#2471a3;background:#eaf2f8;font-weight:800}.cbtOpt .num{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#eaf2f8;color:#2471a3;font-weight:900;margin-right:8px}.cbtOpt.sel .num{background:#2471a3;color:#fff}.modeRow{display:flex;gap:8px;margin:10px 0}.modeRow .btn{flex:1}.sceneNote{background:#2a2110;border-left:5px solid #f1c40f;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
+.cbtBox{background:#f7f9fb;color:#16222e;border:2px solid #b9c6d2;border-radius:14px;padding:16px;margin:10px 0;text-align:left}.cbtHead{display:flex;justify-content:space-between;font-size:13px;color:#5d6d7e;font-weight:700;border-bottom:1px solid #d5dde5;padding-bottom:8px;margin-bottom:10px}.cbtQ{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.55;margin:6px 0 14px}.cbtOpt{display:block;width:100%;text-align:left;background:#fff;color:#16222e;border:2px solid #c9d4de;border-radius:12px;padding:14px 16px;margin:8px 0;font-size:16px;line-height:1.5;cursor:pointer}.cbtOpt.sel{border-color:#2471a3;background:#eaf2f8;font-weight:800}.cbtOpt .num{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#eaf2f8;color:#2471a3;font-weight:900;margin-right:8px}.cbtOpt.sel .num{background:#2471a3;color:#fff}.modeRow{display:flex;gap:8px;margin:10px 0}.modeRow .btn{flex:1}.sceneNote{background:#2a2110;border-left:5px solid #f1c40f;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
 #teach{background:#0d3b2e;border-left:5px solid #2ecc71;border-radius:10px;padding:12px;font-size:15px;line-height:1.65;white-space:pre-wrap}
 .choice{display:block;width:100%;text-align:left;background:#1a3a56;color:#fff;border:2px solid #356;border-radius:12px;padding:13px;margin:9px 0;font-size:15px;line-height:1.5;cursor:pointer}
 .choice:active{background:#25639e}
@@ -158,6 +158,32 @@ textarea.expInput{min-height:112px;line-height:1.55;resize:vertical}
 .smoke{position:absolute;width:54px;height:54px;border-radius:50%;background:#555;opacity:.55;animation:rise 1.8s ease-out infinite}
 .machineBox{font-size:64px;line-height:1.15}.hardNote{background:#3d0c11;border-left:5px solid #e74c3c;border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.6}
 @media(max-width:560px){.healthSign{font-size:23px}.explosion b{font-size:24px}}
+
+/* v38 question-first field actions */
+.bigQ{font-size:clamp(28px,4.6vw,44px);font-weight:950;line-height:1.28;letter-spacing:-.02em;margin:4px 0 14px;color:#fff}
+.actionTitle{font-size:clamp(20px,3vw,28px);font-weight:950;margin:0 0 10px;color:#ffe600}
+.fieldScene{background:linear-gradient(180deg,#bfe3f5 0 62%,#77858e 63%);border:3px solid #2e6da4;border-radius:16px;padding:8px;margin:8px 0;color:#123;overflow:hidden}
+.fieldScene svg{width:100%;height:auto;display:block}
+.measureRow{background:#f4f8fb;color:#123;border-radius:14px;padding:10px 14px;margin:8px 0;text-align:left}
+.measureRow b{font-size:19px}.measureVal{float:right;font-size:28px;font-weight:950;color:#145a32}
+.ruler{height:24px;border-radius:6px;margin:10px 0 4px;background:repeating-linear-gradient(90deg,#123 0 2px,transparent 2px 28px),linear-gradient(#ffe600,#f1c40f);border:2px solid #7d6608;position:relative}
+.ruler i{position:absolute;top:-7px;width:6px;height:36px;background:#c0392b;border-radius:3px;transform:translateX(-3px)}
+.tankWrap{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tank{width:150px;height:230px;border:7px solid #5d6d7e;border-radius:18px;position:relative;overflow:hidden;background:#eaf2f8}
+.tankFill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#7ed6df,#2471a3);transition:height .15s}
+.tankMark{position:absolute;left:0;right:0;border-top:4px dashed #c0392b;color:#c0392b;font-weight:950;text-align:right;padding-right:6px}
+.meterFace{width:min(430px,92%);margin:auto;background:#f7f9fb;color:#123;border:6px solid #34495e;border-radius:24px;padding:18px}
+.meterNeedle{height:10px;background:linear-gradient(90deg,#2ecc71,#f1c40f,#e74c3c);border-radius:99px;position:relative;margin:22px 4px 8px}
+.meterNeedle i{position:absolute;top:-13px;width:7px;height:36px;background:#123;border-radius:4px;transform:translateX(-3px)}
+.binGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.bin{border:4px dashed #ffe600;border-radius:16px;min-height:104px;padding:12px;background:#0006;cursor:pointer;color:#fff;font-size:18px;font-weight:900}
+.bin small{display:block;font-size:14px;font-weight:700;margin-top:8px;line-height:1.5}
+.sortItem{display:inline-block;margin:6px;padding:12px 16px;border-radius:999px;background:#fff;color:#123;border:3px solid #8aa4b8;font-size:17px;font-weight:850;cursor:pointer}
+.sortItem.sel{outline:5px solid #ffe600;background:#fff3a6}.sortItem.done{opacity:.28;pointer-events:none}
+.angleRamp{height:150px;position:relative;background:linear-gradient(180deg,#bfe3f5 62%,#77858e 63%);border-radius:14px;overflow:hidden;margin:10px 0}
+.angleBoard{position:absolute;left:8%;bottom:48px;width:78%;height:18px;background:#a66a2c;border-radius:8px;transform-origin:left center}
+.angleBoard:after{content:'🧑‍🏭';position:absolute;right:12px;top:-48px;font-size:42px}
+@media(max-width:560px){.bigQ{font-size:28px}.actionTitle{font-size:21px}}
 </style></head><body>
 <div id="boot"><div id="bootBox"><h1>🏭 안전관리자 현장 대모험</h1><div class="spin" id="bootSpin"></div><div id="bootMsg">현장을 불러오는 중이에요…</div><button id="bootRetry" onclick="location.reload()">↻ 다시 불러오기</button> <button id="bootBack" onclick="location.href='./'" style="display:none;margin-top:16px;background:#5d6d7e;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800">🃏 단답카드로 돌아가기</button></div></div><div id="c"></div>
 <div id="hud"><div id="questTitle">안전관리자 현장 대모험</div><div id="questDesc"></div><div id="meta"></div><div id="bar"><div id="barFill"></div></div></div>
@@ -645,9 +671,9 @@ const OFFSETS=[[0,0],[-5,3],[5,3],[-5,7],[5,7],[0,6],[-7,1],[7,1],[0,-2],[-3,4],
 function questPoint(c){const st=stations[c.ch];const o=OFFSETS[qi%OFFSETS.length];return{x:st.x+o[0],z:st.z+o[1]};}
 function showQuest(){const c=cur();if(!c){stageClear();return;}hintLv=0;wrong=0;
  curPoint=questPoint(c);marker.position.set(curPoint.x,4.5,curPoint.z);bang.position.set(curPoint.x,6.2,curPoint.z);ring.position.set(curPoint.x,.18,curPoint.z);
- $('questTitle').textContent='🎯 '+CHAPTERS[c.ch][0]+'  ('+(qi+1)+'/'+queue.length+')';
- $('questDesc').textContent='🎯 외울 문제: '+examQ(c)+' ① 주황 안내 화살표를 따라 점검대로 가세요 ② 도착하면 [점검하기] ③ 정답을 배우고, 질문에 맞는 정답을 찾으세요.';
- $('meta').textContent=(modeLabel?modeLabel+' · ':'')+PARTS[partOf(c)].name+' · 연결 카드: '+c.q+' · 외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장 · ⭐'+store.score+'점 Lv.'+level()+' · 🔥'+store.streak+'일 연속';questStart=Date.now();comboHud();const isEm=/화재|누출|폭발|감전|응급/.test(c.q);document.body.classList.toggle('emergency',isEm);if(isEm){haptic('alarm');toast('🚨 응급상황! 순서를 떠올리며 침착하게 대응하세요.',2600);}if(store.timerMode&&!examMode)startTimer();
+ $('questTitle').textContent=examQ(c);
+ $('questDesc').textContent='➡ '+fieldTitle(fieldKind(c))+' · '+(qi+1)+'/'+queue.length;
+ $('meta').textContent=CHAPTERS[c.ch][0]+' · ⭐'+store.score;questStart=Date.now();comboHud();const isEm=/화재|누출|폭발|감전|응급/.test(c.q);document.body.classList.toggle('emergency',isEm);if(isEm){haptic('alarm');toast('🚨 응급상황! 순서를 떠올리며 침착하게 대응하세요.',2600);}if(store.timerMode&&!examMode)startTimer();
  $('barFill').style.width=(done.filter(id=>cards.some(x=>x.id===id)).length/160*100)+'%';saveSnapshot();
 }
 function stageClear(){document.body.classList.remove('emergency');stopTimer();
@@ -816,13 +842,13 @@ function submitCbt(){if(miniState.sel<0){toast('보기를 먼저 골라 주세�
  if(o.ok)success();else fail(lastMyAns);}
 function challengeHtml(c){const toggle='<div class="modeRow"><button class="btn" style="background:'+(challengeMode==='game'?'#16a085':'#555')+'" onclick="setChallengeMode(\'game\')">🎮 게임으로 맞히기</button><button class="btn" style="background:'+(challengeMode==='cbt'?'#2471a3':'#555')+'" onclick="setChallengeMode(\'cbt\')">📝 CBT 4지선다</button></div>';
  if(challengeMode==='cbt')return toggle+cbtHtml(c);
- const ek=expKind(c);
- if(ek){const qBox2='<div class="sceneNote">❓ 질문: <b>'+esc(examQ(c))+'</b><br><span class="small">힌트 없이 먼저 체험으로 시도하세요. 틀리면 결과 연출 뒤 풀이를 보여줘요.</span></div>';
+ const ek=expKind(c); const fh=fieldHtml(c); if(fh){const k2=fieldKind(c); return toggle+'<div class="bigQ">'+esc(examQ(c))+'</div>'+sceneSvg(c,k2)+fh+'<div id="feedback"></div><div id="hintBox"></div><div class="row"><button class="btn" style="background:#b7950b" onclick="showHint()">💡 힌트</button>'+googleRow()+'</div>';}
+ if(ek){const qBox2='<div class="bigQ">'+esc(examQ(c))+'</div>'+sceneSvg(c,fieldKind(c));
   const tail2='<div id="feedback"></div><div id="hintBox"></div><div class="row"><button class="btn" style="background:#b7950b" onclick="showHint()">💡 힌트 (첫 시도 뒤)</button>'+googleRow()+'</div>';
   const body=ek==='fetch'?fetchHtml(c):ek==='formula'?formulaHtml(c):ek==='night'?nightHtml(c):subjectiveHtml(c);
   return toggle+qBox2+body+tail2;}
  const k=kindOf(c);miniState={kind:k};
- const qBox='<div class="sceneNote">❓ 질문: <b>'+esc(examQ(c))+'</b><br><span class="small">이 질문의 정답을 아래에서 찾으세요. 다른 문제의 답을 고르면 오답이에요.</span></div>';
+ const qBox='<div class="bigQ">'+esc(examQ(c))+'</div>'+sceneSvg(c,fieldKind(c));
  const tail='<div id="feedback"></div><div id="hintBox"></div><div class="row"><button class="btn" style="background:#b7950b" onclick="showHint()">💡 힌트</button>'+googleRow()+'</div>';
  if(k==='dial'){const n=numFromCard(c);miniState.n=n;
   const theme=/역률/.test(c.q)?'⚡ 역률계 다이얼을 돌려 맞추세요':/온도|인화|연소점|발화|비점/.test(c.q)?'🌡 온도 다이얼을 드래그해 맞추세요':/통풍|밸브|압력|유량|정압/.test(c.q)?'🔧 밸브를 돌려 압력·유량을 맞추세요':'🎛 다이얼을 돌려 수치를 맞추세요';
@@ -999,7 +1025,7 @@ function fetchItems(c){const correct=c.a.map(x=>({label:x,ok:true}));
  pool.sort(()=>Math.random()-.5);
  return correct.concat(pool.slice(0,Math.min(4,Math.max(2,correct.length)))).sort(()=>Math.random()-.5);}
 function fetchHtml(c){const items=fetchItems(c);miniState={kind:'fetch',items:items,sel:new Set()};
- return '<div class="mini"><p><b>🧺 바로 옆 자재 선반에서 필요한 것을 모두 찾아오세요</b><br><span class="small">작업에 구비해야 할 것만 골라 바구니에 담으세요. 필요 없는 것을 담거나 빠뜨리면 오답이에요. 개수는 알려주지 않아요.</span></p>'
+ return '<div class="mini"><div class="actionTitle">🧺 필요한 것만 모두 찾아오세요</div>'
  +'<div class="shelf">'+items.map((x,i)=>'<button class="shelfItem" id="shelf'+i+'" onclick="toggleFetch('+i+')">'+esc(x.label)+'</button>').join('')+'</div>'
  +'<div class="row" style="justify-content:center"><button class="btn" onclick="submitFetch()">🧺 찾아온 것 제출</button></div></div>';}
 function toggleFetch(i){haptic('tap');if(miniState.sel.has(i))miniState.sel.delete(i);else miniState.sel.add(i);
@@ -1059,10 +1085,208 @@ function consequenceHtml(c){const t=c.q+' '+answerText(c);
  if(partOf(c)==='elec'||c.type==='num')return '<div class="explosion"><span class="smoke" style="left:18%;top:8px"></span><span class="smoke" style="right:16%;top:4px;animation-delay:.5s"></span><div><div class="machineBox">💥🏭</div><b>기계가 폭발했어요!</b><span>계산값이 틀려 설비가 버티지 못했어요. 풀이를 보고 다시 계산하세요.</span></div></div>';
  if(/화재|누출|폭발|감전|가스|연소/.test(t))return '<div class="explosion"><div><div class="machineBox">🚨🔥</div><b>사고가 났어요!</b><span>현장 경보가 울리고 작업이 중단됐어요. 원인을 풀이로 확인하세요.</span></div></div>';
  return '<div class="explosion" style="background:linear-gradient(160deg,#5d1a1a,#240b12)"><div><div class="machineBox">⚠️🧑‍🏭</div><b>작업이 중단됐어요!</b><span>필요한 것을 갖추지 못해 안전하게 진행할 수 없어요.</span></div></div>';}
-function renderQuest(challenge){panelChallenge=!!challenge;if(challenge)challengeStart=Date.now();const c=cur();let h='<span class="tag">'+CHAPTERS[c.ch][0]+' · 연결 카드</span><h2>'+c.q+'</h2>';
- if(!challenge){h+='<div class="sceneNote">🎯 외울 문제: <b>'+esc(examQ(c))+'</b><br>🔒 정답은 체험 뒤에 공개해요. 그림 설명으로 원리를 먼저 잡으세요.</div>'+principleHtml(c)+'<p class="small">그림 설명을 봤으면 체험 퀘스트로 맞혀 보세요. 틀리면 사고 연출 뒤 풀이와 암기법을 보여줘요.</p><div class="row"><button class="btn" onclick="renderQuest(true)">🎮 체험 퀘스트 시작</button><button class="btn" style="background:#6c3483" onclick="revealTeach()">📖 원리 설명 보기</button><button class="btn" style="background:#555" onclick="closePanel()">닫기</button>'+googleRow()+'<button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button><button class="btn" style="background:#555" onclick="speakNow(teachText(cur()))">🗣 읽어주기</button><button class="btn" style="background:#b7950b" onclick="toggleFav(\''+c.id+'\')">'+(store.fav.includes(c.id)?'⭐ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';}
- else{h+=challengeHtml(c);}
- $('card').innerHTML=h;$('panel').style.display='flex';saveSnapshot();if(challenge)initChallenge(c);else speak(c.q);}
+
+// ---------- v38: read each question, match it to a field action ----------
+const FIELD_IDEAS=[
+ ['measure','줄자 재기','거리·높이·폭·두께 기준'],['percent','탱크 퍼센트 조절','농도·순도·충전율'],['pressure','압력 게이지·밸브','압력 기준'],['temperature','온도계·히터 조절','온도 기준'],['angle','경사판 각도 재기','경사 기준'],['light','조도·표지 밝기','조도·표지'],['noise','소음 측정·차음','소음 예방'],['oxygen','밀폐공간 산소 조절','산소농도 범위'],['resistance','저항 측정기','절연·접지·누전'],['flow','팬·개구부 유량 조절','통풍·유량'],['load','크레인·트럭 적재','하중·용량·운반'],['time','달력·타이머 점검','주기·시간 기준'],['formula','공식 대입 계산','계산 문제'],['sequence','레버 순서 조작','작업 순서'],['sort','분류함에 넣기','종류·구분·예시'],['fetch','자재 찾아오기','구비·대책·구성'],['paint','표지 색칠·색 맞추기','도색·표지 색'],['ppe','보호구 착용','안전모·마스크'],['emergency','차단·소화 행동','화재·누출·감전'],['pump','펌프 연결 운전','직렬·병렬·펌프 현상'],['logic','스위치·신뢰도 회로','AND/OR·직병렬'],['ergo','작업대·표시장치 조정','인간공학'],['soil','굴착 단면 조치','히빙·보일링·비계'],['identify','설비 실물 식별','변압기·차단기·기기'],['domino','도미노 끊기','재해 이론'],['risk','위험도 순서 수리','위험성평가'],['cylinder','용기 색 분류 운반','용기 도색'],['absorb','흡수병 순서 연결','가스 분석'],['subjective','주관식 설명','법칙·정의'],['capacitor','콘덴서 투입 역률 올리기','역률 개선']];
+function fieldKind(c){
+ const t=c.q+' '+answerText(c);
+ if(c.id==='s83')return'paint';
+ if(c.id==='e2'||c.id==='e14')return'capacitor';
+ if(c.id==='g1')return'percent';
+ if(c.id==='g2'||c.id==='g40'||c.id==='g41'||c.id==='s36'||c.id==='s49'||c.id==='s76'||c.id==='s79'||c.id==='s80')return'fetch';
+ if(c.id==='s54')return'angle';
+ if(c.id==='e19')return'identify';
+ if(c.id==='g29'||c.id==='g30')return'percent';
+ if(c.id==='g38')return'temperature';
+ if(c.id==='e7')return'formula';
+ if(c.id==='s35')return'light';
+ if(c.id==='s27'||c.id==='s28'||c.id==='s59')return'sequence';
+ if(c.id==='s6'||c.id==='s7'||c.id==='s43'||c.id==='s82')return'subjective';
+ if(c.id==='s68'||c.id==='s69'||c.id==='s75'||c.id==='s81')return'sort';
+ if(/검사 주기|점검 주기|검사주기|점검주기/.test(c.q))return'time';
+ if(/조도/.test(c.q))return'light';
+ if(/경사|각도/.test(c.q))return'angle';
+ if(/레빈|Lewin/.test(t))return'subjective';
+ if(/도미노|하인리히|버드|재해구성비율/.test(t))return'domino';
+ if(/위험성평가|위험성 감소|가능성.*중대성/.test(t))return'risk';
+ if(/공업용 용기 도색/.test(c.q))return'cylinder';
+ if(/오르사트|헴펠|흡수 순서|흡수제/.test(t))return'absorb';
+ if(/펌프 직렬|펌프의 종류|캐비테이션|서징|수격/.test(t))return'pump';
+ if(/FTA|신뢰도|AND 게이트|OR 게이트/.test(t))return'logic';
+ if(/인간공학|표시장치|조종장치|작업역|인체계측|VDT|조도|양립성/.test(t))return'ergo';
+ if(/히빙|보일링|전단강도|비계|거푸집|가설통로|사다리|작업발판|안전난간/.test(t))return'soil';
+ if(/변압기 종류|차단기 종류|정압기의 종류|온도계:|압력계:|유량계:|분석기기|방폭.*구조|보호시설|위험물 분류|연소 형태|폭발 형태|발생 방식/.test(t))return'sort';
+ if(c.type==='num'&&c.formula)return'formula';
+ if(answerText(c).includes('→'))return'sequence';
+ if(/안전모|방진마스크|방독마스크|보호구/.test(t))return'ppe';
+ if(/화재|소화|누출|감전|활선|긴급차단|안전밸브|파열판/.test(t)&&!/주기|기준|압력|설치|종류|구분|원인/.test(c.q))return'emergency';
+ if(/도색|표지 색|경계표시|가스명칭 색/.test(t))return'paint';
+ if(/밀폐공간.*산소|최소산소농도|폭발한계|연소범위/.test(t))return'oxygen';
+ if(/소음/.test(t))return'noise';
+ if(/조도|표지/.test(t))return'light';
+ if(/경사|각도/.test(t))return'angle';
+ if(/절연저항|접지저항|누전차단기|감도전류/.test(t))return'resistance';
+ if(/통풍|유량|환기/.test(t))return'flow';
+ if(/운반|동승|적재|하중|내용적|저장능력|차량 고정/.test(t))return'load';
+ if(/주기|점검.*회|일 전에|시간|분 이상|초 이내/.test(t)&&numFromCard(c))return'time';
+ if(/온도|비점|인화점|연소점|발화점|초저온/.test(t))return'temperature';
+ if(/압력|MPa|kPa|정압기|내압시험|기밀시험/.test(t))return'pressure';
+ if(/농도|순도|다공도|팽창률|과충전|충전용기와 잔가스/.test(t))return'percent';
+ if(/거리|이격|높이|폭|틈|돌출|깊이|두께|간격|안전거리/.test(t))return'measure';
+ if(c.a&&c.a.some(x=>x.includes(':')))return'sort';
+ if(c.a&&c.a.length>=2)return'fetch';
+ if(/법칙|정의|의미|목적|설명|원칙/.test(c.q))return'subjective';
+ return'identify';
+}
+function fieldTitle(k){const x=FIELD_IDEAS.find(y=>y[0]===k);return x?x[1]:'현장 점검';}
+function sceneSvg(c,k){
+ const label=esc(c.q.length>34?c.q.slice(0,34)+'…':c.q);
+ const common='<text x="270" y="28" text-anchor="middle" font-size="19" font-weight="950" fill="#123">'+label+'</text>';
+ const scenes={
+ measure:'<path d="M70 112 H470" stroke="#7d6608" stroke-width="22"/><path d="M90 96 v32 M150 96 v32 M210 96 v32 M270 96 v32 M330 96 v32 M390 96 v32 M450 96 v32" stroke="#123" stroke-width="4"/><rect x="58" y="58" width="42" height="92" fill="#5d6d7e"/><rect x="440" y="58" width="42" height="92" fill="#2471a3"/><text x="270" y="146" text-anchor="middle" font-size="17" font-weight="900">줄자를 펴서 규정값을 재세요</text>',
+ percent:'<rect x="205" y="42" width="130" height="104" rx="18" fill="#eaf2f8" stroke="#5d6d7e" stroke-width="7"/><rect x="212" y="92" width="116" height="47" fill="#5dade2"/><path d="M335 70 h72 M335 98 h72 M335 126 h72" stroke="#123" stroke-width="4"/><text x="270" y="84" text-anchor="middle" font-size="25" font-weight="950">%</text>',
+ pressure:'<circle cx="270" cy="92" r="54" fill="#fff" stroke="#34495e" stroke-width="8"/><path d="M270 92 L306 62" stroke="#c0392b" stroke-width="8"/><circle cx="270" cy="92" r="9" fill="#123"/><path d="M90 122 H450" stroke="#d9b23a" stroke-width="18"/><circle cx="150" cy="122" r="28" fill="none" stroke="#c0392b" stroke-width="10"/>',
+ temperature:'<rect x="252" y="34" width="36" height="88" rx="18" fill="#fff" stroke="#5d6d7e" stroke-width="6"/><rect x="261" y="70" width="18" height="46" fill="#e74c3c"/><circle cx="270" cy="128" r="24" fill="#e74c3c"/><path d="M120 126 q24-38 48 0 M372 126 q24-38 48 0" stroke="#f39c12" stroke-width="9" fill="none"/>',
+ angle:'<path d="M80 132 H480" stroke="#5d6d7e" stroke-width="10"/><path d="M90 132 L430 58" stroke="#a66a2c" stroke-width="18"/><path d="M150 132 A70 70 0 0 1 196 104" fill="none" stroke="#c0392b" stroke-width="6"/><text x="190" y="126" font-size="24" font-weight="950">∠</text>',
+ light:'<circle cx="270" cy="76" r="38" fill="#fff3b0" stroke="#f1c40f" stroke-width="7"/><path d="M270 18 v-8 M205 42 l-14-14 M335 42 l14-14 M190 82 H164 M350 82 h26" stroke="#f39c12" stroke-width="7"/><rect x="150" y="122" width="240" height="18" fill="#5d6d7e"/>',
+ noise:'<rect x="92" y="54" width="110" height="78" fill="#707b7c"/><circle cx="147" cy="93" r="27" fill="#34495e"/><path d="M230 70 q34 24 0 48 M268 56 q52 38 0 76" stroke="#e74c3c" stroke-width="8" fill="none"/>'+stickFig(420,104,'#2471a3'),
+ oxygen:'<rect x="118" y="42" width="304" height="104" rx="18" fill="#34495e"/><rect x="142" y="66" width="256" height="52" fill="#aed6f1"/><text x="270" y="101" text-anchor="middle" font-size="28" font-weight="950">O₂ %</text><path d="M150 146 q30-18 60 0 M330 146 q30-18 60 0" stroke="#27ae60" stroke-width="8" fill="none"/>',
+ resistance:'<rect x="190" y="42" width="160" height="92" rx="16" fill="#f7dc1f" stroke="#7d6608" stroke-width="6"/><circle cx="270" cy="82" r="27" fill="#fff" stroke="#123" stroke-width="4"/><path d="M270 82 L288 64" stroke="#c0392b" stroke-width="6"/><path d="M220 134 L150 150 M320 134 L390 150" stroke="#c0392b" stroke-width="6"/>',
+ flow:'<circle cx="270" cy="90" r="52" fill="#d6eaf8" stroke="#2471a3" stroke-width="7"/><path d="M270 48 v84 M228 90 h84 M240 60 l60 60 M300 60 l-60 60" stroke="#2471a3" stroke-width="9"/><path d="M70 70 h92 M378 70 h92" stroke="#27ae60" stroke-width="9"/>',
+ load:'<path d="M110 146 V42 H430" stroke="#f39c12" stroke-width="14"/><path d="M360 42 V86" stroke="#123" stroke-width="5"/><rect x="316" y="86" width="88" height="54" fill="#5d6d7e"/><text x="360" y="120" text-anchor="middle" fill="#fff" font-size="20" font-weight="950">하중</text>',
+ time:'<rect x="170" y="40" width="200" height="104" rx="14" fill="#fff" stroke="#5d6d7e" stroke-width="6"/><rect x="170" y="40" width="200" height="30" fill="#c0392b"/><circle cx="220" cy="102" r="13" fill="#f1c40f"/><circle cx="270" cy="102" r="13" fill="#dfe6ea"/><circle cx="320" cy="102" r="13" fill="#dfe6ea"/>',
+ formula:'<rect x="96" y="44" width="348" height="96" rx="14" fill="#145a32"/><text x="270" y="88" text-anchor="middle" font-size="30" font-weight="950" fill="#fff">숫자 → 공식 → 결과</text><text x="270" y="122" text-anchor="middle" font-size="18" fill="#d5f5e3">대입해서 기계에 입력</text>',
+ sequence:'<path d="M78 104 H462" stroke="#5d6d7e" stroke-width="12"/>'+[0,1,2,3].map(i=>'<circle cx="'+(110+i*106)+'" cy="104" r="30" fill="'+['#e74c3c','#f39c12','#f1c40f','#27ae60'][i]+'"/><text x="'+(110+i*106)+'" y="113" text-anchor="middle" font-size="24" font-weight="950" fill="#fff">'+(i+1)+'</text>').join(''),
+ sort:'<rect x="70" y="72" width="112" height="70" rx="12" fill="#2471a3"/><rect x="214" y="72" width="112" height="70" rx="12" fill="#27ae60"/><rect x="358" y="72" width="112" height="70" rx="12" fill="#b7950b"/><circle cx="126" cy="52" r="20" fill="#e74c3c"/><rect x="248" y="34" width="44" height="34" fill="#7d3c98"/><path d="M414 30 l24 40 h-48 z" fill="#e67e22"/>',
+ fetch:'<rect x="84" y="58" width="372" height="14" fill="#7a4a21"/><rect x="84" y="108" width="372" height="14" fill="#7a4a21"/>'+[0,1,2,3,4].map(i=>'<rect x="'+(112+i*72)+'" y="76" width="42" height="32" fill="'+['#e74c3c','#2471a3','#27ae60','#f1c40f','#7d3c98'][i]+'"/>').join('')+'<text x="270" y="148" text-anchor="middle" font-size="18" font-weight="900">선반에서 필요한 것만 가져오기</text>',
+ paint:'<rect x="150" y="42" width="240" height="92" rx="14" fill="#102a1d" stroke="#dfe6ea" stroke-width="6"/><text x="270" y="96" text-anchor="middle" font-size="31" font-weight="950" fill="#d8ffb0">안전표지</text><path d="M96 132 l58-58 M444 132 l-58-58" stroke="#f39c12" stroke-width="12"/>',
+ ppe:stickFig(270,104,'#e67e22')+'<path d="M228 48 a42 30 0 0 1 84 0 z" fill="#f7dc1f" stroke="#123" stroke-width="4"/><rect x="226" y="76" width="88" height="34" rx="16" fill="#aed6f1" stroke="#2471a3" stroke-width="4"/>',
+ emergency:'<path d="M270 38 q48 48 22 82 q-18 24-48 12 q-34-14-24-52 q6-24 28-40 q-2 22 12 30 q12-18 10-32z" fill="#e74c3c"/><rect x="392" y="76" width="42" height="68" rx="14" fill="#c0392b"/><path d="M413 76 q36-28 58 4" stroke="#123" stroke-width="7" fill="none"/>'+stickFig(128,106,'#2471a3'),
+ pump:'<circle cx="180" cy="94" r="42" fill="#aed6f1" stroke="#2471a3" stroke-width="7"/><circle cx="360" cy="94" r="42" fill="#aed6f1" stroke="#2471a3" stroke-width="7"/><path d="M222 94 H318 M70 94 h68 M402 94 h68" stroke="#d9b23a" stroke-width="16"/><path d="M180 62 v64 M148 94 h64 M360 62 v64 M328 94 h64" stroke="#2471a3" stroke-width="8"/>',
+ logic:'<circle cx="120" cy="92" r="28" fill="#f7dc1f"/><circle cx="420" cy="92" r="28" fill="#f7dc1f"/><rect x="226" y="58" width="88" height="68" rx="12" fill="#34495e"/><text x="270" y="103" text-anchor="middle" fill="#fff" font-size="24" font-weight="950">AND·OR</text><path d="M148 92 h78 M314 92 h78" stroke="#123" stroke-width="6"/>',
+ ergo:'<rect x="118" y="112" width="304" height="18" fill="#7a4a21"/><rect x="214" y="48" width="112" height="66" fill="#aed6f1" stroke="#34495e" stroke-width="6"/>'+stickFig(150,104,'#2471a3')+'<path d="M330 128 h82" stroke="#27ae60" stroke-width="10"/>',
+ soil:'<path d="M70 52 H470 V146 H70z" fill="#a66a2c"/><path d="M190 52 h160 l-24 62 H214z" fill="#d6eaf8"/><path d="M214 114 q56-28 112 0" stroke="#2471a3" stroke-width="9" fill="none"/><path d="M92 52 v94 M448 52 v94" stroke="#5d6d7e" stroke-width="10"/>',
+ identify:'<rect x="196" y="48" width="148" height="88" rx="12" fill="#3f6b5c"/>'+[214,238,262,286,310].map(x=>'<rect x="'+x+'" y="58" width="8" height="68" fill="#2f5245"/>').join('')+'<path d="M232 48 L240 22 M270 48 V18 M308 48 L300 22" stroke="#8e5b33" stroke-width="7"/>',
+ domino:[0,1,2,3,4].map(i=>'<rect x="'+(92+i*78)+'" y="42" width="34" height="96" rx="7" fill="'+['#5dade2','#82e0aa','#f7dc1f','#f39c12','#e74c3c'][i]+'" stroke="#123" stroke-width="3"/>').join(''),
+ risk:'<rect x="84" y="92" width="92" height="48" fill="#27ae60"/><rect x="224" y="70" width="92" height="70" fill="#f1c40f"/><rect x="364" y="42" width="92" height="98" fill="#e74c3c"/><text x="270" y="30" text-anchor="middle" font-size="20" font-weight="950">가능성 × 중대성</text>',
+ cylinder:'<rect x="96" y="48" width="54" height="94" rx="18" fill="#27ae60"/><rect x="190" y="48" width="54" height="94" rx="18" fill="#f1c40f"/><rect x="284" y="48" width="54" height="94" rx="18" fill="#e67e22"/><rect x="378" y="48" width="54" height="94" rx="18" fill="#ecf0f1" stroke="#95a5a6"/>',
+ absorb:'<path d="M70 112 H470" stroke="#5d6d7e" stroke-width="10"/>'+[0,1,2].map(i=>'<rect x="'+(118+i*128)+'" y="58" width="72" height="72" rx="16" fill="'+['#aed6f1','#f9e79f','#f5b7b1'][i]+'" stroke="#34495e" stroke-width="5"/><circle cx="'+(154+i*128)+'" cy="104" r="9" fill="#fff"/><circle cx="'+(138+i*128)+'" cy="84" r="6" fill="#fff"/>').join(''),
+ capacitor:'<rect x="92" y="58" width="110" height="72" rx="12" fill="#34495e"/><rect x="238" y="58" width="110" height="72" rx="12" fill="#2471a3"/><rect x="384" y="58" width="110" height="72" rx="12" fill="#27ae60"/><text x="270" y="42" text-anchor="middle" font-size="22" font-weight="950">역률 %</text>',
+ subjective:'<rect x="130" y="42" width="280" height="96" rx="14" fill="#fff" stroke="#5d6d7e" stroke-width="5"/><path d="M162 76 H378 M162 104 H330" stroke="#5dade2" stroke-width="8"/><path d="M392 126 l42-42 18 18-42 42-24 6z" fill="#f39c12"/>'
+ };
+ return '<div class="fieldScene"><svg viewBox="0 0 540 158" role="img">'+common+(scenes[k]||scenes.identify)+'</svg></div>';
+}
+function numericItems(c){
+ const out=[];
+ (c.a||[]).forEach(a=>{
+  let text=a.replace(/−/g,'-');
+  const million=text.match(/100만분의\s*([\d,]+)/);
+  if(million){out.push({label:'허용농도 기준',ans:parseFloat(million[1].replace(/,/g,'')),unit:'ppm'});return;}
+  const frac=text.match(/(\d+)\s*\/\s*(\d+)/);
+  if(frac&&/충전용기|잔가스/.test(text)){out.push({label:'충전용기 구분 기준',ans:parseFloat(frac[1])/parseFloat(frac[2])*100,unit:'%'});return;}
+  const clean=text.replace(/,/g,'');
+  const range=clean.match(/(-?\d+(?:\.\d+)?)\s*(℃|%|MPa|kPa|mm|cm|m|MΩ|Ω|ppm|L|t)?\s*(?:이상)?\s*[~–-]\s*(-?\d+(?:\.\d+)?)\s*(℃|%|MPa|kPa|mm|cm|m|MΩ|Ω|ppm|L|t)?/);
+  if(range&&/[~–-]/.test(clean)){out.push({label:clean.replace(range[0],'').replace(/[:：]\s*$/,'').trim()||c.q,ans:parseFloat(range[1]),ans2:parseFloat(range[3]),unit:range[4]||range[2]||'',range:true});return;}
+  const between=clean.match(/(-?\d+(?:\.\d+)?)\s*(%|℃|m|cm|mm)?\s*이상\s*(-?\d+(?:\.\d+)?)\s*(%|℃|m|cm|mm)?\s*미만/);
+  if(between){out.push({label:c.q,ans:parseFloat(between[1]),ans2:parseFloat(between[3]),unit:between[4]||between[2]||'',range:true});return;}
+  clean.split(/[·,]/).forEach(seg=>{
+   const nums=[...seg.matchAll(/(-?\d+(?:\.\d+)?)\s*(℃|%|MPa|kPa|kg|mm|cm|m³|m²|m|MΩ|Ω|ppm|L|t|시간|분|초|년|개|배)?/g)];
+   nums.forEach(m=>{
+    let label=seg.slice(0,m.index).replace(/[:：]\s*$/,'').trim();
+    if(!label)label=a.split(/[:：]/)[0].trim()||c.q;
+    out.push({label:label,ans:parseFloat(m[1]),unit:m[2]||''});
+   });
+  });
+ });
+ return out;
+}
+function sliderBounds(ans){if(ans<0)return{min:ans-80,max:ans+220,step:1};const a=Math.abs(ans);const max=a<10?Math.ceil(a*1.8*10)/10:Math.ceil(a*1.8);return{min:0,max:Math.max(1,max),step:a>=200?5:a>=20?1:a>=2?.1:.05};}
+function measureHtml(c,k){
+ let items=numericItems(c);
+ if(c.type==='num')items=[{label:c.q,ans:c.ans,unit:c.unit}];
+ if(!items.length)return null;
+ miniState={kind:'measure',field:k,items:items,vals:[]};
+ const verb={measure:'줄자로 재서 맞추세요',percent:'탱크 퍼센트를 조절하세요',pressure:'밸브를 돌려 압력을 맞추세요',temperature:'온도를 조절하세요',angle:'경사각을 맞추세요',oxygen:'산소농도를 조절하세요',resistance:'측정값을 맞추세요',flow:'팬·개구부를 조절하세요',load:'하중·용량을 맞추세요',time:'점검 주기를 맞추세요'}[k]||'수치를 맞추세요';
+ let h='<div class="mini"><div class="actionTitle">'+verb+'</div>';
+ items.forEach((it,i)=>{
+  const targets=it.range?[it.ans,it.ans2]:[it.ans];
+  targets.forEach((ans,j)=>{
+   const b=sliderBounds(ans);let start=b.min+(b.max-b.min)*.22;if(Math.abs(start-ans)<b.step*2)start=b.min+(b.max-b.min)*.75;
+   const val=Math.round(start/b.step)*b.step;miniState.vals.push(val);
+   const idx=miniState.vals.length-1;
+   const label=(it.range?(j===0?'최소 ':'최대 '):'')+it.label;
+   h+='<div class="measureRow"><b>'+esc(label)+'</b><span class="measureVal"><span id="mv'+idx+'">'+val+'</span> '+esc(it.unit)+'</span>'
+    +(k==='percent'||k==='oxygen'?'<div class="tankWrap"><div class="tank"><div class="tankFill" id="tank'+idx+'" style="height:'+Math.max(0,Math.min(100,val))+'%"></div></div></div>':'<div class="ruler"><i id="mark'+idx+'"></i></div>')
+    +'<input type="range" class="big" id="ms'+idx+'" min="'+b.min+'" max="'+b.max+'" step="'+b.step+'" value="'+val+'" oninput="moveMeasure('+idx+',this.value)"></div>';
+  });
+ });
+ h+='<div class="row" style="justify-content:center"><button class="btn" onclick="submitMeasure()">현장 조치 완료</button></div></div>';
+ return h;
+}
+function moveMeasure(i,v){miniState.vals[i]=parseFloat(v);haptic('valve');const el=$('mv'+i);if(el)el.textContent=Math.round(v*10)/10;
+ const tank=$('tank'+i);if(tank)tank.style.height=Math.max(0,Math.min(100,v))+'%';
+ const mark=$('mark'+i),range=$('ms'+i);if(mark&&range){const pct=(v-range.min)/(range.max-range.min)*100;mark.style.left=pct+'%';}}
+function submitMeasure(){const targets=[];miniState.items.forEach(it=>{targets.push(it);if(it.range)targets.push({label:it.label,ans:it.ans2,unit:it.unit});});
+ lastMyAns=miniState.vals.map((v,i)=>v+targets[i].unit).join(' · ');
+ const ok=targets.every((it,i)=>Math.abs(miniState.vals[i]-it.ans)<=Math.max(sliderBounds(it.ans).step,Math.abs(it.ans)*.02));
+ if(ok)success();else fail(lastMyAns);}
+function sortData(c){
+ const bins=[],items=[];
+ (c.a||[]).forEach(a=>{
+  const m=a.match(/^([^:：]{1,28})[:：]\s*(.+)$/);
+  if(m){const bin=m[1].trim();bins.push(bin);m[2].split(/[,·]/).map(x=>x.trim()).filter(Boolean).forEach(x=>items.push({label:x,bin:bin}));}
+ });
+ if(bins.length<2||items.length<3)return null;
+ return{bins:[...new Set(bins)],items:items};
+}
+function sortHtml(c){
+ const d=sortData(c);if(!d)return null;
+ miniState={kind:'sort',bins:d.bins,items:d.items.slice().sort(()=>Math.random()-.5),sel:null,done:0};
+ return '<div class="mini"><div class="actionTitle">물건을 맞는 분류함에 넣으세요</div><div id="sortPool">'
+ +miniState.items.map((x,i)=>'<button class="sortItem" id="sort'+i+'" onclick="pickSort('+i+')">'+esc(x.label)+'</button>').join('')
+ +'</div><div class="binGrid">'+d.bins.map(b=>'<button class="bin" onclick="dropSort(this)" data-bin="'+esc(b)+'">'+esc(b)+'<small id="bin-'+esc(b)+'"></small></button>').join('')+'</div><p id="sortMsg"></p></div>';
+}
+function pickSort(i){miniState.sel=i;haptic('tap');document.querySelectorAll('.sortItem').forEach(x=>x.classList.remove('sel'));const el=$('sort'+i);if(el)el.classList.add('sel');}
+function dropSort(btn){if(miniState.sel===null){toast('먼저 물건을 누르세요.',1800);return;}
+ const item=miniState.items[miniState.sel],bin=btn.dataset.bin;lastMyAns=item.label+' → '+bin;
+ if(item.bin!==bin){fail(lastMyAns);return;}
+ const el=$('sort'+miniState.sel);if(el){el.classList.add('done');el.classList.remove('sel');}
+ const small=btn.querySelector('small');if(small)small.innerHTML+=(small.innerHTML?' · ':'')+esc(item.label);
+ miniState.sel=null;miniState.done++;haptic('switch');
+ const msg=$('sortMsg');if(msg)msg.textContent=miniState.done+' / '+miniState.items.length+' 분류 완료';
+ if(miniState.done>=miniState.items.length)success();}
+function dominoHtml(c){
+ const stages=(c.a&&c.a.length>=4)?c.a.slice(0,5):['중상해 1','경상해 29','무상해 사고 300'];
+ miniState={kind:'domino',stages:stages};
+ const title=stages.length>=5?'넘어지는 도미노를 끊으세요':'재해 비율을 현장 게시판에 맞추세요';
+ return '<div class="mini"><div class="actionTitle">'+title+'</div><div class="equipGrid">'
+ +stages.map((x,i)=>'<button class="equip" onclick="tapDomino('+i+')">'+(i+1)+'<br>'+esc(x)+'</button>').join('')
+ +'</div></div>';
+}
+function tapDomino(i){const c=cur();lastMyAns=miniState.stages[i];
+ const ok=miniState.stages.length>=5?i===2:/무상해/.test(miniState.stages[i]);
+ if(ok)success();else fail(lastMyAns);}
+function fieldHtml(c){
+ const k=fieldKind(c);
+ if(k==='formula')return formulaHtml(c);
+ if(k==='night'||c.id==='s83')return nightHtml(c);
+ if(k==='subjective')return subjectiveHtml(c);
+ if(k==='cylinder'||k==='paint'&&/공업용 용기 도색/.test(c.q))return null;
+ if(['measure','percent','pressure','temperature','angle','oxygen','resistance','flow','load','time'].includes(k)){
+   const h=measureHtml(c,k);if(h)return h;
+ }
+ if(k==='domino')return dominoHtml(c);
+ if(['sort','identify','ergo','soil','pump','logic','risk','absorb','paint','ppe','emergency','noise','light','fetch'].includes(k)){
+   const h=sortHtml(c);if(h)return h;
+   if(c.a&&c.a.length)return fetchHtml(c);
+ }
+ return null;
+}
+
+function renderQuest(challenge){panelChallenge=true;challengeStart=Date.now();const c=cur();
+ let h='<span class="tag">'+CHAPTERS[c.ch][0]+'</span>'+challengeHtml(c);
+ $('card').innerHTML=h;$('panel').style.display='flex';saveSnapshot();initChallenge(c);speak(c.q);}
 function closePanel(){$('panel').style.display='none';saveSnapshot();}
 function showHint(){const c=cur();if(panelChallenge&&wrong===0&&Date.now()-challengeStart<25000){haptic('warn');toast('🔒 힌트는 첫 시도 뒤에 열려요. 먼저 체험으로 맞혀 보세요.',2600);return;}
  haptic('tap');hintLv=Math.min(3,hintLv+1);const box=$('hintBox');if(!box){openQuest();return;}box.style.display='block';
@@ -1079,8 +1303,8 @@ function showHint(){const c=cur();if(panelChallenge&&wrong===0&&Date.now()-chall
 $('hintBtn').onclick=()=>{if($('panel').style.display==='flex')showHint();else openQuest();};
 function success(){const c=cur();if(!done.includes(c.id)){done.push(c.id);safeStore.setItem('gasGameDone',JSON.stringify(done));}
  const gain=record(c,true);beep(true);haptic('success');factoryRun();speak('정답입니다. '+(c.memo||''));document.body.classList.remove('emergency');confetti(store.combo>=5?150:store.combo>=3?110:70);floatScore('+'+gain+'점');jumpUntil=performance.now()+750;if(store.combo>=3)spinUntil=performance.now()+750;if([3,5,7,10,15,20].includes(store.combo)){toast('🔥 '+store.combo+'콤보 달성! 이 흐름 그대로 가요!');fanfare();}
- $('card').innerHTML='<h2>✅ 정답! 점검 완료, 설비 가동! (+'+gain+'점)</h2>'+factoryHtml()
- +'<div class="resultBox">📌 문제: '+esc(examQ(c))+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'\n🔗 연결 카드: '+CHAPTERS[c.ch][0]+' · '+esc(c.q)+'</div>'
+ $('card').innerHTML='<div class="bigQ">✅ 정답 (+'+gain+'점)</div>'
+ +'<div class="resultBox">✅ '+esc(answerText(c))+(c.exp?'\n'+esc(c.exp):'')+(c.teach?'\n'+esc(c.teach):'')+'</div>'
  +compareHtml(c)+(c.memo?'<div class="mnemo">💡 덤! 암기법: '+esc(c.memo)+'</div>':'<div class="mnemo">💡 덤! 암기법: 정답을 소리 내어 세 번 읽어 보세요.</div>')
  +'<p>⭐ '+store.score+'점 · Lv.'+level()+' · 🔥 '+store.streak+'일 연속'+(store.combo>=2?' · 🔥 '+store.combo+'콤보':'')+'<br><span class="small">'+lastGainInfo+'</span></p>'+'<div class="confRow"><button class="btn" style="background:#27ae60" onclick="setConfidence(true)">💪 확실해요</button><button class="btn" style="background:#d35400" onclick="setConfidence(false)">🤔 헷갈려요 (내일 복습)</button></div>'
  +'<div class="row"><button class="btn" onclick="nextQuest()">다음 문제 ▶</button>'+googleRow()
@@ -1088,7 +1312,7 @@ function success(){const c=cur();if(!done.includes(c.id)){done.push(c.id);safeSt
  +'<button class="btn" style="background:#b7950b" onclick="toggleFav(\''+c.id+'\');successKeep()">'+(store.fav.includes(c.id)?'⭐ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';}
 function successKeep(){/* 즐겨찾기 토글 후 결과 화면 유지용: 점수 중복 없이 다시 그리지 않음 */}
 function fail(my){wrong++;const c=cur();if(my)lastMyAns=my;if(wrong===1){record(c,false);if(!examMode&&!c._requeue&&queue.length-qi>1){const again=Object.assign({},c,{_requeue:true});queue.splice(Math.min(qi+4,queue.length),0,again);setTimeout(()=>toast('🔁 이 문제는 조금 뒤에 다시 나와요. 그때 맞히면 진짜 외운 거예요!',2800),600);}}beep(false);screenShake();haptic(/화재|누출|폭발|감전/.test(c.q)?'alarm':'fail');
- const f=$('feedback');if(f)f.innerHTML=consequenceHtml(c)+'<div class="resultBox">❌ 오답이에요. 사고 원인과 풀이를 볼게요.\n📌 문제: '+esc(examQ(c))+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'</div>'
+ const f=$('feedback');if(f)f.innerHTML=consequenceHtml(c)+'<div class="resultBox">❌ 정답: '+esc(answerText(c))+(c.exp?'\n'+esc(c.exp):'')+(c.teach?'\n'+esc(c.teach):'')+'</div>'
  +(c.memo?'<div class="mnemo">💡 덤! 암기법: '+esc(c.memo)+'</div>':'')
  +'다시 해 보세요. 힌트나 구글 AI를 써도 돼요. <button class="btn googleBtn" onclick="askGoogle()">🔎 구글 AI에 묻기</button> <button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button>';}
 function checkChoice(id){const chosen=ALL.find(x=>x.id===id);lastMyAns=chosen?answerText(chosen):'';id===cur().id?success():fail(lastMyAns);}
