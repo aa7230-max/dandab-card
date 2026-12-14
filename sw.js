@@ -1,4 +1,4 @@
-const C="dandab-v43";
+const C="dandab-v44";
 const ASSETS=["./","index.html","widget.html","game.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.allSettled(ASSETS.map(a=>c.add(a)))));
