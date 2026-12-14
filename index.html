@@ -757,7 +757,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
 
     <div class="fix" id="fix">
       <div class="ask">
-        <a class="ghost sm" id="ask-google" href="https://www.google.com/" target="_blank" rel="noopener">Google AI에 묻기 ↗</a>
+        <a class="ghost sm" id="ask-google" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini에 묻기 (질문 복사) ↗</a>
         <a class="ghost sm" id="ask-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude에 묻기 ↗</a>
         <button type="button" class="ghost sm" id="ask-here">여기서 바로 설명</button>
         <button type="button" class="ghost sm" id="ask-wrong" hidden="">☁️ 구름이에게 틀린 거 설명 듣기</button>
@@ -1763,17 +1763,22 @@ label.srow{justify-content:flex-start;cursor:pointer}
 
   /* ================= 구름 server: free AI router + cross-device storage ================= */
   var GRUM=(function(){
-    var K="dandab-grum-v1",CK="dandab-grum-seen";
+    var K="dandab-grum-v1",BK="dandab-grum-v1-bak",CK="dandab-grum-seen";
     function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
     function put(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
-    function cfg(){try{return JSON.parse(get(K)||"null")}catch(e){return null}}
-    function setCfg(c){put(K,c?JSON.stringify(c):null);put(CK,null)}
-    /* the 구름 app opens this page with #grum=<base64 {u,t}>; keep it here and drop it from the address bar */
-    try{var m=/[#&]grum=([^&]+)/.exec(location.hash);if(m){
+    function parseCfg(s){try{var c=JSON.parse(s||"null");return c&&c.u&&c.t?c:null}catch(e){return null}}
+    /* keep a backup copy: if the main entry is lost or corrupted (storage cleanup, partial write),
+       restore from the backup instead of silently disconnecting */
+    function cfg(){var c=parseCfg(get(K));if(c)return c;var b=parseCfg(get(BK));if(b){put(K,JSON.stringify(b));return b}return null}
+    function setCfg(c){var s=c?JSON.stringify(c):null;put(K,s);put(BK,s);put(CK,null);
+      if(c&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}
+    /* the 구름 app opens this page with #grum=<base64 {u,t}> (or ?grum=); keep it here and drop it from the address bar */
+    try{var m=/[#&?]grum=([^&]+)/.exec(location.hash)||/[?&]grum=([^&]+)/.exec(location.search);if(m){
       var o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]).replace(/-/g,"+").replace(/_/g,"/")))));
       if(o&&o.u&&o.t)setCfg({u:String(o.u).replace(/\/+$/,""),t:String(o.t)});
-      history.replaceState(null,"",location.pathname+location.search);
+      history.replaceState(null,"",location.pathname);
     }}catch(e){}
+    if(cfg()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
     function on(){var c=cfg();return !!(c&&c.u&&c.t)}
     function call(path,opt){
       var c=cfg();opt=opt||{};if(!c)return Promise.reject({code:"grum_off"});
@@ -1841,7 +1846,12 @@ label.srow{justify-content:flex-start;cursor:pointer}
     })();
   }
   var wantToast=false,lastPull=Date.now();
-  document.addEventListener("visibilitychange",function(){if(!document.hidden&&R.ready&&Date.now()-lastPull>20000)syncNow(true)});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)return;
+    if(R.ready&&Date.now()-lastPull>20000)syncNow(true);
+    else if(!R.ready&&!R.initing&&GRUM.on()){initRemote();if(typeof aiInit==="function")aiInit()}});
+  /* if the first connection attempt failed (offline start, server hiccup), keep retrying quietly
+     instead of staying disconnected until the app is reopened */
+  setInterval(function(){if(!document.hidden&&!R.ready&&!R.initing&&GRUM.on()&&navigator.onLine!==false)initRemote()},60000);
   setInterval(function(){if(!document.hidden&&R.ready&&$("#study").hidden&&Date.now()-lastPull>60000)syncNow(true)},30000);
   function queue(key){
     if(SYNCOFF())return;
@@ -2560,7 +2570,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
     $("#b-memo").hidden=!c.memo;$("#b-memo-t").textContent=c.memo||"";
     $("#b-edited").hidden=!c.edited;
     var t=askText(c);
-    $("#ask-google").href="https://www.google.com/search?udm=50&q="+encodeURIComponent(t);
+    $("#ask-google").href="https://gemini.google.com/app";
     $("#ask-claude").href="https://claude.ai/new?q="+encodeURIComponent(t);
   }
 
@@ -2596,6 +2606,33 @@ label.srow{justify-content:flex-start;cursor:pointer}
   $("#ask-here").onclick=function(){askHere(false)};
   $("#ask-wrong").onclick=function(){askHere(true)};
   $("#ask-stop").onclick=function(){if(askCtl)askCtl.abort()};
+  /* external AI buttons: build the question at click time (including my answer and missed items).
+     Google AI Mode ignores the q parameter and opens blank, so copy the question and open Gemini
+     for pasting; Claude accepts ?q=, and we copy as a fallback there too. */
+  function askFullText(){
+    var c=Q.byId[Q.queue[0]];if(!c)return "";
+    var mine=$("#w-in").value.trim(),miss=[];
+    Array.prototype.forEach.call($("#b-a").children,function(li){if(li.classList.contains("miss"))miss.push(li.textContent.replace(/✗ 빠짐$/,""))});
+    return askText(c)+(mine?"\n내가 쓴 답: "+mine:"")+(miss.length?"\n빠진 항목: "+miss.join(", "):"");
+  }
+  function copyAsk(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true},function(){return false});
+    return Promise.resolve(false);
+  }
+  $("#ask-google").addEventListener("click",function(ev){
+    var t=askFullText();if(!t)return;
+    ev.preventDefault();
+    var w=window.open("https://gemini.google.com/app","_blank","noopener");
+    copyAsk(t).then(function(ok){
+      toast(ok?"질문을 복사했어요. Gemini 창에 붙여넣어 주세요":"복사가 막혔어요. '여기서 바로 설명'을 써 주세요");
+      if(!w)location.href="https://gemini.google.com/app";
+    });
+  });
+  $("#ask-claude").addEventListener("click",function(){
+    var t=askFullText();if(!t)return;
+    this.href="https://claude.ai/new?q="+encodeURIComponent(t);
+    copyAsk(t);
+  });
 
   /* ----- answer correction ----- */
   function openFix(){
@@ -3570,7 +3607,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
       shareMsg("자동 복사가 막혀 있어요. 선택된 내용을 직접 복사한 뒤 Claude 앱에 붙여넣어 주세요.","err");
     });
   };
-  window.addEventListener("online",function(){renderUnsent();syncNow()});
+  window.addEventListener("online",function(){renderUnsent();if(!R.ready&&GRUM.on())initRemote();else syncNow()});
   window.addEventListener("offline",renderUnsent);
   $("#sync-now").onclick=function(){syncNow()};
 
@@ -3830,13 +3867,16 @@ label.srow{justify-content:flex-start;cursor:pointer}
   $("#ai-grum-save").onclick=function(){
     var u=$("#ai-grum-u").value.trim().replace(/\/+$/,""),t=$("#ai-grum-t").value.trim();
     if(!/^https:\/\/\S+$/.test(u)||!t){aiMsg("주소(https://…)와 비밀번호를 모두 넣어 주세요.","err");return}
+    var prev=GRUM.cfg();
     GRUM.setCfg({u:u,t:t});aiMsg("확인하는 중…");
     GRUM.call("/v1/sync?since="+Date.now()).then(function(){
       aiMsg("구름 서버에 연결했어요. 이제 진도가 구름에 저장되고, 같은 서버를 연결한 패드·폰과 함께 써요.","ok");
       R.ready=false;R.initing=false;initRemote();aiInit();setTimeout(renderAI,1500);
     },function(e){
-      aiMsg(e&&e.code==="grum_auth"?"비밀번호가 맞지 않아요.":"서버에 닿지 않아요. 주소를 확인해 주세요. (Claude 앱 안에서는 막혀 있을 수 있어요 · 홈 화면 앱이나 크롬에서 열어 주세요)","err");
-      GRUM.setCfg(null);renderAI();
+      /* a failed check must not wipe a working connection: restore what was there before */
+      GRUM.setCfg(prev);
+      aiMsg((e&&e.code==="grum_auth"?"비밀번호가 맞지 않아요.":"서버에 닿지 않아요. 주소를 확인해 주세요. (Claude 앱 안에서는 막혀 있을 수 있어요 · 홈 화면 앱이나 크롬에서 열어 주세요)")+(prev?" 기존 연결은 그대로 뒀어요.":""),"err");
+      renderAI();
     });
   };
   $("#ai-grum-off").onclick=function(){GRUM.setCfg(null);R.grum=false;R.ready=false;R.initing=false;initRemote();aiInit();renderAI();aiMsg("구름 연결을 끊었어요. 기록은 이 기기에 그대로 있어요.")};
