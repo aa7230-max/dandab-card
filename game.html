@@ -866,7 +866,7 @@ function challengeHtml(c){const toggle='<div class="modeRow"><button class="btn"
   return toggle+qBox+'<div class="mini"><p><b>🦺 위 문제의 정답과 정확히 같은 것을 골라 착용하세요</b></p><div style="font-size:56px" id="equipAvatar">🧑‍🏭</div><div class="equipGrid">'+opts.map(o=>'<button class="equip" onclick="checkChoice(\''+o.id+'\')">🦺<br>'+esc(answerText(o))+'</button>').join('')+'</div></div>'+tail;}
  const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
  return toggle+qBox+'<div class="mini"><p><b>🎚 설비 패널 스위치를 켜세요</b><br><span class="small">위 문제의 정답과 정확히 같은 스위치를 켜면 램프가 켜지고 설비가 동작해요. 틀리면 경보가 울려요.</span></p><div style="font-size:40px">🏭 <span id="panelLamp">🔴</span></div>'+opts.map(o=>'<button class="choice" onclick="flipSwitch(this,\''+o.id+'\')">🎚 OFF → '+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
-function initChallenge(c){if(miniState.kind!=='dial'&&miniState.kind!=='cyl')return;
+function initChallenge(c){if(miniState.kind==='measure'){miniState.vals.forEach((v,i)=>moveMeasure(i,v));return;}if(miniState.kind!=='dial'&&miniState.kind!=='cyl')return;
  if(miniState.kind==='cyl'){const all=[['산소','#27ae60','녹색'],['아세틸렌','#f1c40f','황색'],['수소','#e67e22','주황색'],['암모니아','#ecf0f1','백색'],['염소','#935116','갈색'],['이산화탄소','#2471a3','청색']];
   const pick=all.slice(0,5).sort(()=>Math.random()-.5).slice(0,3);miniState.pick=pick;miniState.placed=0;miniState.sel=null;
   $('cylPool').innerHTML=pick.map((x,i)=>'<span class="cylItem" data-i="'+i+'" style="background:'+x[1]+'" onclick="pickCyl('+i+',this)">'+x[2]+'</span>').join('');
