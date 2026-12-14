@@ -32,6 +32,18 @@
      "type": "image/png"
     }
    ]
+  },
+  {
+   "name": "3D 현장 공부 게임",
+   "short_name": "현장 게임",
+   "url": "./game.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }

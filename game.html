@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>안전관리자 현장 대모험 — 가스·산업안전·전기</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(!window.THREE)document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');</script>
+<script>if(!window.THREE)document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;background:#0b1622;color:#fff;overflow:hidden}
+#c{position:fixed;inset:0;touch-action:none}
+#c canvas{touch-action:none;display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:10px 12px;background:linear-gradient(rgba(5,15,25,.92),rgba(5,15,25,.55) 80%,transparent);z-index:5;pointer-events:none}
+#questTitle{font-size:19px;font-weight:800}
+#questDesc{font-size:14px;opacity:.95;margin-top:2px;line-height:1.45}
+#meta{font-size:12px;opacity:.85;margin-top:3px}
+#bar{height:8px;background:#234;border-radius:5px;margin-top:6px;overflow:hidden}
+#barFill{height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#f1c40f);transition:width .4s}
+.btn{pointer-events:auto;background:#1c6dd9;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.97)}
+#topBtns{position:fixed;top:108px;right:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
+#compass{position:fixed;top:118px;left:10px;z-index:6;background:rgba(5,15,25,.82);border:2px solid #f1c40f;border-radius:16px;padding:10px 14px;font-size:16px;font-weight:700;text-align:center;min-width:118px}
+#arrow{display:inline-block;font-size:34px;line-height:1;color:#ffe600;transition:transform .12s linear}
+#nextAction{position:fixed;left:50%;transform:translateX(-50%);bottom:172px;z-index:6;background:rgba(5,15,25,.88);border:2px solid #2ecc71;color:#fff;border-radius:999px;padding:10px 18px;font-size:16px;font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+@media(min-width:900px){#nextAction{font-size:20px;bottom:36px}#compass{top:132px}}
+#joy{position:fixed;left:22px;bottom:26px;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);z-index:7;touch-action:none}
+#stick{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75)}
+#actBtn{position:fixed;right:24px;bottom:40px;width:104px;height:104px;border-radius:50%;background:#e67e22;color:#fff;border:3px solid #fff3;font-size:17px;font-weight:800;z-index:7}
+#panel{position:fixed;inset:0;background:rgba(3,10,18,.72);z-index:10;display:none;align-items:center;justify-content:center;padding:14px}
+#card{background:#12283d;border:2px solid #2e6da4;border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+#card h2{margin:0 0 6px;font-size:21px;line-height:1.4}
+.tag{display:inline-block;background:#1c6dd9;border-radius:20px;padding:3px 10px;font-size:12px;margin-bottom:8px}
+.cmpWrap{margin:12px 0;background:#0e2233;border:2px solid #2e6da4;border-radius:14px;padding:12px;overflow-x:auto}
+.cmpWrap h3{margin:2px 0 8px;font-size:17px}
+.cmpFigs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.cmpFig{background:#f4f8fb;border-radius:12px;padding:8px 6px 4px;text-align:center;color:#123;min-width:118px}
+.cmpFig b{display:block;font-size:14px;margin-top:2px}
+.cmpFig span{font-size:12px;color:#345}
+table.cmp{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+table.cmp th,table.cmp td{border:1px solid #2e6da4;padding:7px 8px;text-align:left;vertical-align:top}
+table.cmp th{background:#1c6dd9;color:#fff;white-space:nowrap}
+table.cmp td:first-child{font-weight:800;white-space:nowrap;background:#16324a}
+.sceneNote{background:#2a2110;border-left:5px solid #f1c40f;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
+#teach{background:#0d3b2e;border-left:5px solid #2ecc71;border-radius:10px;padding:12px;font-size:15px;line-height:1.65;white-space:pre-wrap}
+.choice{display:block;width:100%;text-align:left;background:#1a3a56;color:#fff;border:2px solid #356;border-radius:12px;padding:13px;margin:9px 0;font-size:15px;line-height:1.5;cursor:pointer}
+.choice:active{background:#25639e}
+#feedback{font-size:15px;line-height:1.65;white-space:pre-wrap;margin-top:10px}
+#hintBox{background:#4a3a08;border-left:5px solid #f1c40f;border-radius:10px;padding:11px;margin-top:10px;line-height:1.6;display:none;white-space:pre-wrap}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+input[type=number]{font-size:24px;width:170px;padding:10px;border-radius:12px;border:2px solid #356;text-align:center}
+#menu{position:fixed;inset:0;background:rgba(3,10,18,.88);z-index:11;display:flex;align-items:center;justify-content:center;padding:14px}
+#menuBox{background:#12283d;border-radius:18px;max-width:820px;width:100%;max-height:94vh;overflow:auto;padding:20px}
+.stage{display:block;width:100%;text-align:left;background:#1a3a56;color:#fff;border:2px solid #356;border-radius:13px;padding:14px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.small{font-size:13px;opacity:.85;line-height:1.6}
+@media(min-width:900px){#questTitle{font-size:24px}#questDesc{font-size:17px}#card h2{font-size:26px}.choice{font-size:17px}}
+
+/* manipulative mini-game UI */
+.mini{background:linear-gradient(160deg,#0e2a42,#123a2a);border:2px solid #2e8b6e;border-radius:16px;padding:16px;margin-top:10px;text-align:center}
+.gauge{font-size:44px;font-weight:900;color:#ffe600;text-shadow:0 2px 10px #0008}
+.gauge small{font-size:18px;color:#fff}
+.dialWrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0}
+.dial{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5f7fa,#9fb3c8 55%,#5d6d7e);border:8px solid #c0392b;position:relative;touch-action:none;cursor:grab;box-shadow:0 10px 24px #000a,inset 0 0 0 6px #0002}
+.dial:before,.dial:after{content:'';position:absolute;background:#c0392b;border-radius:8px;left:50%;top:8%;width:14px;height:84%;transform:translateX(-50%)}
+.dial:after{transform:translateX(-50%) rotate(90deg)}
+.dialHub{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;background:#7b241c;transform:translate(-50%,-50%);z-index:2;border:4px solid #f5b7b1}
+input[type=range].big{width:min(520px,92%);height:44px;accent-color:#2ecc71}
+.equipGrid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.equip{background:#1a3a56;border:3px solid #356;border-radius:14px;padding:14px;min-width:128px;max-width:220px;color:#fff;font-size:15px;cursor:pointer;line-height:1.45}
+.equip.sel{border-color:#ffe600;background:#25639e;transform:scale(1.04)}
+.cylItem{width:64px;height:104px;border-radius:18px 18px 10px 10px;border:3px solid #fff6;display:inline-flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:#10202f;cursor:pointer;margin:6px;box-shadow:inset -10px 0 16px #0004}
+.bay{display:inline-block;width:104px;min-height:74px;border:3px dashed #ffe600;border-radius:14px;margin:6px;padding:8px;vertical-align:top;background:#0005;cursor:pointer}
+.seqBtn{display:block;width:100%;text-align:left;background:#243b53;color:#fff;border:2px solid #486581;border-radius:12px;padding:13px;margin:8px 0;font-size:16px;cursor:pointer}
+.seqBtn.done{background:#14532d;border-color:#2ecc71}
+.factory{position:relative;height:150px;background:linear-gradient(#7ec8e3 55%,#5d6d7e 56%);border-radius:14px;overflow:hidden;margin:10px 0}
+.factory .bld{position:absolute;bottom:34px;background:#dfe6ea;border:3px solid #5d6d7e;border-radius:6px}
+.factory .win{position:absolute;width:16px;height:16px;background:#ffe600;box-shadow:0 0 14px #ffe600}
+.fanCss{position:absolute;width:64px;height:64px;border-radius:50%;border:5px solid #34495e;background:repeating-conic-gradient(#7fb3d5 0 28deg,#d6eaf8 28deg 60deg);animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steamCss{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;opacity:.85;animation:rise 1.6s ease-out infinite}
+@keyframes rise{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(-78px) scale(1.7);opacity:0}}
+.truckCss{position:absolute;bottom:8px;font-size:44px;animation:drive 3.2s ease-in-out infinite alternate}
+@keyframes drive{from{left:6%}to{left:72%}}
+.lampCss{position:absolute;width:20px;height:20px;border-radius:50%;background:#2ecc71;box-shadow:0 0 22px #2ecc71;animation:blink .8s infinite alternate}
+@keyframes blink{from{opacity:.45}to{opacity:1}}
+.googleBtn{background:#4285f4!important}
+.part{display:block;width:100%;text-align:left;color:#fff;border:3px solid #fff3;border-radius:16px;padding:16px;margin:10px 0;font-size:18px;font-weight:800;cursor:pointer;line-height:1.55}
+.part small{font-weight:600;opacity:.92}
+.featGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.feat{background:#1a3a56;color:#fff;border:2px solid #356;border-radius:12px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
+.mnemo{background:linear-gradient(135deg,#7d6608,#b7950b);border:2px solid #f9e79f;border-radius:14px;padding:14px;margin:12px 0;font-size:18px;font-weight:800;line-height:1.5}
+.resultBox{background:#0e2a1a;border:2px solid #2ecc71;border-radius:14px;padding:14px;margin:10px 0;line-height:1.6;white-space:pre-wrap}
+.chip{display:inline-block;background:#234;border-radius:999px;padding:4px 10px;margin:2px;font-size:13px}
+#timerBadge{position:fixed;top:108px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(5,15,25,.88);border:2px solid #e74c3c;border-radius:999px;padding:6px 14px;font-weight:800;display:none}
+@media(min-width:900px){.part{font-size:21px}}
+#joy{width:156px;height:156px}#stick{left:48px;top:48px;width:60px;height:60px}
+#actBtn{width:118px;height:118px;font-size:18px}
+.btn,.feat,.stage,.part,.seqBtn{min-height:52px}
+input.big{height:52px}
+#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;font-size:34px;color:#fff;text-shadow:0 0 6px #000,0 0 2px #000;pointer-events:none;display:none;line-height:1}
+#crosshair.near{color:#2ecc71}
+#fpVignette{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.38) 100%)}
+#viewBtn{background:#6c3483}
+@media(max-width:560px){#questTitle{font-size:17px}#nextAction{bottom:196px;font-size:14px;max-width:94vw;white-space:normal;text-align:center}}
+#boot{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#7fb2dd,#dcebf5);color:#123;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+#bootBox{background:rgba(255,255,255,.94);border-radius:20px;padding:26px;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+#bootBox h1{font-size:24px;margin:0 0 10px}#bootMsg{font-size:16px;line-height:1.6}
+#bootRetry{display:none;margin-top:16px;background:#1c6dd9;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800}
+.spin{width:46px;height:46px;margin:14px auto;border:6px solid #bcd6ee;border-top-color:#1c6dd9;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* v7 fun */
+#comboHud{position:fixed;top:108px;left:50%;transform:translateX(-50%) scale(.8);z-index:8;background:linear-gradient(135deg,#ff7b00,#e63946);color:#fff;font-weight:900;font-size:22px;padding:8px 20px;border-radius:999px;box-shadow:0 6px 24px rgba(230,57,70,.55);opacity:0;pointer-events:none;transition:all .18s}
+#comboHud.on{opacity:1;transform:translateX(-50%) scale(1)}
+#toast{position:fixed;left:50%;bottom:300px;transform:translateX(-50%) translateY(16px);z-index:30;background:rgba(8,20,34,.94);border:2px solid #f1c40f;color:#fff;font-weight:800;font-size:17px;padding:12px 20px;border-radius:16px;opacity:0;pointer-events:none;transition:all .25s;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;z-index:25;pointer-events:none}
+.floatScore{position:fixed;left:50%;top:38%;z-index:26;font-size:44px;font-weight:900;color:#ffe600;text-shadow:0 3px 0 #b7950b,0 6px 22px rgba(0,0,0,.5);pointer-events:none;animation:floatUp 1.4s ease-out forwards}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
+body.shake #c{animation:shakeX .45s}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+body.emergency::after{content:'';position:fixed;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 90px rgba(231,76,60,.85);animation:emPulse 1s infinite alternate}
+@keyframes emPulse{from{opacity:.25}to{opacity:.85}}
+#card{animation:cardIn .28s ease-out}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.btn{transition:transform .08s,filter .15s}.btn:hover{filter:brightness(1.12)}
+.confRow{display:flex;gap:8px;margin:10px 0}.confRow .btn{flex:1}
+.clearBig{font-size:52px;text-align:center;animation:clearPop .6s ease-out}
+@keyframes clearPop{0%{transform:scale(.4) rotate(-8deg)}60%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1)}}
+.recallBlur{filter:blur(9px);user-select:none}
+</style></head><body>
+<div id="boot"><div id="bootBox"><h1>🏭 안전관리자 현장 대모험</h1><div class="spin" id="bootSpin"></div><div id="bootMsg">현장을 불러오는 중이에요…</div><button id="bootRetry" onclick="location.reload()">↻ 다시 불러오기</button></div></div><div id="c"></div>
+<div id="hud"><div id="questTitle">안전관리자 현장 대모험</div><div id="questDesc"></div><div id="meta"></div><div id="bar"><div id="barFill"></div></div></div>
+<div id="compass"><span id="arrow">⬆</span><br><span id="dist"></span></div><div id="nextAction">① 스테이지를 골라 시작하세요</div>
+<div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><a class="btn" href="index.html" style="text-decoration:none;text-align:center">🃏 단답카드로</a><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
+<div id="joy"><div id="stick"></div></div>
+<button id="actBtn">점검하기</button>
+<div id="panel"><div id="card"></div></div>
+<div id="menu"><div id="menuBox"></div></div>
+<script>
+(function(){var mem={},real=null;try{localStorage.setItem('__t','1');localStorage.removeItem('__t');real=localStorage;}catch(e){real=null;}
+ window.safeStore={getItem:function(k){try{return real?real.getItem(k):(k in mem?mem[k]:null)}catch(e){return k in mem?mem[k]:null}},
+ setItem:function(k,v){mem[k]=String(v);try{if(real)real.setItem(k,v)}catch(e){}},
+ removeItem:function(k){delete mem[k];try{if(real)real.removeItem(k)}catch(e){}}};
+ if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};}
+ window.__bootFail=function(msg){var b=document.getElementById('boot');if(!b)return;b.style.display='flex';var m=document.getElementById('bootMsg');if(m)m.innerHTML='⚠ 게임을 불러오지 못했어요.<br>'+msg+'<br>인터넷 연결을 확인하고 다시 눌러 주세요.';var sp=document.getElementById('bootSpin');if(sp)sp.style.display='none';var r=document.getElementById('bootRetry');if(r)r.style.display='inline-block';};
+ window.addEventListener('error',function(e){if(!window.__gameReady)window.__bootFail('오류: '+(e.message||'알 수 없는 오류'));});
+ setTimeout(function(){if(!window.__gameReady)window.__bootFail('로딩이 오래 걸리고 있어요.');},12000);
+})();
+</script>
+<script>
+const DATA={"GAS":[["gc1","가연성 가스의 정의 2가지",["폭발한계 하한이 10 % 이하","폭발한계 상한과 하한의 차가 20 % 이상"],""],["gc1","가연성가스 전기설비의 원칙과 예외",["방폭설비로 한다","예외 : 암모니아(NH₃), 브롬화메탄(CH₃Br)"],""],["gc1","비점이 낮은 순서: 헬륨, 수소, 질소, 산소",["헬륨 −269 ℃","수소 −252 ℃","질소 −196 ℃","산소 −183 ℃"],"",{"head":["가스","비점"],"rows":[["헬륨","−269 ℃"],["수소","−252 ℃"],["질소","−196 ℃"],["산소","−183 ℃"]]}],["gc1","비점: 메탄, 프로판, 암모니아, 부탄",["메탄 −162 ℃","프로판 −42.1 ℃","암모니아 −33.3 ℃","부탄 −0.5 ℃"],"",{"head":["가스","비점"],"rows":[["메탄","−162 ℃"],["프로판","−42.1 ℃"],["암모니아","−33.3 ℃"],["부탄","−0.5 ℃"]]}],["gc1","독성가스의 허용농도 기준",["허용농도가 100만분의 5,000 이하인 가스"],"허용농도는 LC50(흰쥐 1시간 노출, 14일 이내 절반 사망 농도)으로 본다."],["gc1","허용농도가 가장 낮은 가스와 값",["포스겐","0.05 ppm"],"오존·브롬·불소는 0.1, 염소는 1, 암모니아는 25, 일산화탄소는 50.",{"head":["가스","허용농도"],"rows":[["포스겐","0.05 ppm"],["오존·브롬·불소","0.1 ppm"],["염소","1 ppm"],["암모니아","25 ppm"],["일산화탄소","50 ppm"]]}],["gc1","가연성이면서 독성인 가스의 예",["암모니아, 일산화탄소, 시안화수소","산화에틸렌, 황화수소, 벤젠","염화메탄, 브롬화메탄, 이황화탄소"],""],["gc1","불활성가스(희가스) 종류",["헬륨, 네온, 아르곤","크립톤, 크세논, 라돈"],"자료에는 라듐으로 적혀 있으나 희가스는 라돈이다."],["gc1","2중관 설치 대상 독성가스(허용농도 순)",["포스겐 → 염소 → 아황산가스","황화수소 → 시안화수소 → 암모니아","산화에틸렌 → 염화메틸"],""],["gc1","폭발등급과 안전간격",["3등급(0.4 mm 미만) : 수소, 수성가스, 아세틸렌, 이황화탄소","2등급(0.4~0.6 mm 미만) : 에틸렌, 석탄가스","1등급(0.6 mm 이상) : 대부분의 가연성가스"],"",{"head":["등급","안전간격","예시"],"rows":[["3등급","0.4 mm 미만","수소, 수성가스, 아세틸렌, 이황화탄소"],["2등급","0.4~0.6 mm 미만","에틸렌, 석탄가스"],["1등급","0.6 mm 이상","대부분의 가연성가스"]]}],["gc1","아세틸렌의 폭발 형태 3가지",["산화폭발","분해폭발","화합(치환)폭발"],""],["gc1","아세틸렌 발생 방식 3가지",["주수식","투입식","침지식"],""],["gc1","아세틸렌 용기 충전 기준",["다공도 75~92 % 다공물질에 침윤","온도와 관계없이 2.5 MPa 이하로 충전","15 ℃에서 1.5 MPa이 될 때까지 정치"],"침윤제는 아세톤 또는 DMF."],["gc1","아세틸렌 제조 순서(원료부터)",["석회석(CaCO₃) → 생석회(CaO)","→ 카바이드(CaC₂) → 아세틸렌(C₂H₂)"],""],["gc1","시안화수소(HCN) 취급 기준",["순도 98 % 이상","수분 2 %와 중합폭발 위험","충전 후 60일 전에 다른 용기로 옮겨 충전"],"안정제: 인, 인산, 황산, 아황산가스, 염화칼슘, 동 등."],["gc1","고압가스 품질검사(1일 1회 이상) 순도",["산소 99.5 % 이상","수소 98.5 % 이상","아세틸렌 98 % 이상"],"",{"head":["가스","순도"],"rows":[["산소","99.5 % 이상"],["수소","98.5 % 이상"],["아세틸렌","98 % 이상"]]}],["gc1","압축 금지 기준",["가연성가스 중 산소 4 % 이상","산소 중 수소·에틸렌·아세틸렌 합계 2 % 이상"],""],["gc1","특정고압가스 5가지",["산소, 수소, 아세틸렌","액화염소, 액화암모니아"],""],["gc1","연소 형태: 표면연소와 분해연소의 예",["표면연소 : 숯, 목탄, 코크스","분해연소 : 석탄, 목재, 종이, 중유"],""],["gc1","연소 형태: 증발연소와 확산연소의 예",["증발(기화)연소 : 알코올, 가솔린, 등유, 경유","확산연소 : 메탄, 프로판, 아세틸렌"],"예혼합연소는 연료와 공기를 미리 섞어 연소시키는 형태."],["gc1","가스 화재의 급수와 표시 색",["E급 화재","황색"],""],["gc2","운반책임자 동승 기준(압축가스)",["독성 100 m³","가연성 300 m³","조연성 600 m³"],"액화가스는 독성 1 t, 가연성 3 t, 조연성 6 t.",{"head":["구분","압축가스","액화가스"],"rows":[["독성","100 m³","1 t"],["가연성","300 m³","3 t"],["조연성","600 m³","6 t"]]}],["gc2","방류둑의 역할과 출입구 기준",["액화가스 유출 시 확산 방지","둘레 50 m마다 출입구 1개(50 m 미만은 2개)"],"저장능력 이상의 용적(액화산소는 60 %)."],["gc2","고압가스 운반 경계표시",["황색 바탕에 적색 글씨","'위험 고압가스'"],""],["gc2","차량 고정 저장탱크 내용적 제한",["가연성·산소 : 18,000 L 이하(LPG 제외)","독성 : 12,000 L 이하(암모니아 제외)"],"철도 차량은 제외."],["gc2","도시가스 유해성분 검사 기준(1 m³당)",["황화수소(H₂S) 0.02 g 이하","암모니아(NH₃) 0.2 g 이하","황(S) 0.5 g 초과 금지"],"0 ℃, 1 atm, 건조 도시가스 기준."],["gc2","가스계량기 설치 기준",["설치높이 1.6~2.0 m","화기와 2 m 이상 이격","전선과 15 cm, 개폐기·안정기와 60 cm"],"기밀시험 압력 1,000 mmH₂O."],["gc2","통풍능력 기준",["자연통풍 : 바닥면적 1 m²당 개구부 300 cm²(3 %)","강제통풍 : 0.5 m³/min·m²"],""],["gc2","신규용기 내압시험 합격 기준",["영구팽창률 10 % 이하"],"재검사 질량검사는 각인질량의 95 % 이상(영구팽창률 6 % 이하면 90 % 이상)."],["gc2","충전용기와 잔가스용기의 구분",["충전용기 : 충전질량·충전압력의 1/2 이상","잔가스용기 : 1/2 미만"],""],["gc2","공업용 용기 도색: 산소, 아세틸렌, 수소, 암모니아, 염소",["산소 녹색","아세틸렌 황색","수소 주황색","암모니아 백색","염소 갈색"],"이산화탄소 청색, 기타가스 회색.",{"head":["가스","도색"],"rows":[["산소","녹색"],["아세틸렌","황색"],["수소","주황색"],["암모니아","백색"],["염소","갈색"],["이산화탄소","청색"],["기타가스","회색"]]}],["gc2","의료용 용기 도색: 산소, 에틸렌, 질소, 헬륨",["산소 백색","에틸렌 자색","질소 흑색","헬륨 갈색"],"사이클로프로판 주황색, 이산화탄소 회색, 아산화질소 청색.",{"head":["가스","도색"],"rows":[["산소","백색"],["에틸렌","자색"],["질소","흑색"],["헬륨","갈색"],["사이클로프로판","주황색"],["이산화탄소","회색"],["아산화질소","청색"]]}],["gc2","제독제: 염소, 포스겐, 시안화수소",["염소 : 가성소다·탄산소다 수용액, 소석회","포스겐 : 가성소다 수용액, 소석회","시안화수소 : 가성소다 수용액"],"암모니아·산화에틸렌·염화메탄은 다량의 물.",{"head":["가스","제독제"],"rows":[["염소","가성소다·탄산소다 수용액, 소석회"],["포스겐","가성소다 수용액, 소석회"],["시안화수소","가성소다 수용액"],["암모니아·산화에틸렌·염화메탄","다량의 물"]]}],["gc2","온도 기준: 15 ℃, 35 ℃, 40 ℃",["15 ℃ : 아세틸렌 충전 시 최고온도","35 ℃ : 최고 충전압력 시 온도","40 ℃ : 용기 주위·도관·탱크 온도 한계"],"아세틸렌 가용전 용융온도는 105±5 ℃.",{"head":["온도","기준"],"rows":[["15 ℃","아세틸렌 충전 시 최고온도"],["35 ℃","최고 충전압력 시 온도"],["40 ℃","용기 주위·도관·탱크 온도 한계"],["105±5 ℃","아세틸렌 가용전 용융온도"]]}],["gc2","초저온용기의 정의",["−50 ℃ 이하 액화가스를 충전하는 용기","단열재 피복 또는 냉동설비로 냉각"],""],["gc2","접합용기·납붙임용기의 내용적 기준",["내용적 1 L 이하"],""],["gc2","액화가스 용기 과충전 방지 기준",["상용온도에서 용량의 90 % 초과 금지","독성가스는 과충전방지장치 설치"],""],["gc2","용기밸브·충전용 지관 가열 방법",["열습포 또는 40 ℃ 이하의 물"],""],["gc2","충전용 주관 압력계와 기타 압력계 검사 주기",["충전용 주관 : 매월 1회 이상","기타 압력계 : 3개월 1회 이상"],""],["gc3","역류방지장치 설치장소",["가연성가스 압축기와 충전용 주관 사이","아세틸렌 유분리기와 고압건조기 사이","암모니아·메탄올 합성탑·정제탑과 압축기 사이"],""],["gc3","역화방지장치 설치장소",["가연성가스 반응장치와 충전용 주관 사이","아세틸렌 충전용 지관","가연성가스 압축기와 오토클레이브 사이","수소·산소·아세틸렌 화염 사용시설"],""],["gc3","가스설비 수리 시 치환 순서",["가연성 → 불활성 → 공기 → 가스분석 → 수리","→ 불활성 → 가연성"],"산소 18~22 %, 가연성은 폭발범위 1/4 이하, 독성은 허용농도 이하."],["gc3","특정설비의 종류",["저장탱크, 안전밸브, 긴급차단장치","역류방지장치, 역화방지장치, 기화기","자동차용 연료주입기"],""],["gc3","방폭전기구조 기호: 내압, 압력, 유입, 안전증, 본질안전",["내압방폭구조 d","압력방폭구조 p","유입방폭구조 o","안전증방폭구조 e","본질안전방폭구조 ia, ib"],"특수방폭구조는 s.",{"head":["구조","기호"],"rows":[["내압방폭구조","d"],["압력방폭구조","p"],["유입방폭구조","o"],["안전증방폭구조","e"],["본질안전방폭구조","ia, ib"],["특수방폭구조","s"]]}],["gc3","펌프의 종류(터보식·용적식·특수식)",["터보식 : 원심식(볼류트·터빈), 사류식, 축류식","용적식 : 왕복식, 회전식","특수식 : 재생, 기포, 수격펌프"],""],["gc3","펌프 직렬·병렬 연결 효과",["직렬 : 양정 증가(2H), 유량 일정","병렬 : 유량 증가(2Q), 양정 일정"],""],["gc3","캐비테이션(공동현상) 방지법",["펌프 설치위치를 낮춘다","회전수를 줄인다","관경을 크게 한다","양흡입펌프를 사용한다"],"현상: 진동·소음, 양정·효율 저하, 날개 침식."],["gc3","서징(맥동)현상의 정의",["운전 중 유량과 압력이 주기적으로 변동하는 현상"],"배관 중 물탱크·공기탱크가 있거나 조절밸브가 탱크 뒤에 있을 때 생긴다."],["gc3","수격작용(워터해머) 방지법",["조압수조(서지탱크) 설치","관성차(플라이휠) 설치","유속을 느리게 하고 조절밸브를 제어"],""],["gc3","정압기 점검 주기",["분해점검 : 2년에 1회","작동상황점검 : 주 1회 이상","입구측 필터 : 3년에 1회"],"",{"head":["점검","주기"],"rows":[["분해점검","2년에 1회"],["작동상황점검","주 1회 이상"],["입구측 필터","3년에 1회"]]}],["gc3","정압기의 종류",["레이놀즈식","피셔식(로딩형)","엑셀플로우식"],""],["gc3","기화기 사용의 장점",["한냉 시 공급 가능","가스조성 일정","설치면적 감소","기화량 가감 가능"],""],["gc3","온도계: 접촉식과 비접촉식",["접촉식 : 열팽창식, 압력식, 저항식, 열전대식","비접촉식 : 광고, 광전관식, 방사, 색"],"열전대식은 제벡효과를 이용한다."],["gc3","압력계: 1차와 2차",["1차 : 액주식, 기준 분동식","2차 : 부르동관, 벨로우즈, 다이어프램, 전기식"],""],["gc3","유량계: 직접법과 간접법",["직접법 : 습식 가스미터","간접법(차압식) : 피토관, 오리피스, 벤투리, 로터미터"],""],["gc3","가스 분석기기: 화학적과 물리적",["화학적 : 흡수분석, 연소분석, 화학분석","물리적 : 열전도율법, 밀도법, 적외선흡수법, 자화율법"],""],["gc3","가스크로마토그래피 캐리어가스와 흡착제",["캐리어가스 : H₂, He, Ne, Ar, N₂","흡착제 : 활성탄, 활성알루미나, 실리카겔"],""],["gc3","오르사트법 흡수 순서와 흡수제",["순서 : CO₂ → O₂ → CO","CO₂ : 30 % KOH","O₂ : 알칼리성 피로갈롤 용액","CO : 암모니아성 염화제1구리 용액"],""],["gc3","헴펠법 흡수 순서",["CO₂ → CmHn → O₂ → CO"],"CmHn 흡수제는 발연황산."],["gc3","관이음: 방향 전환, 분기, 같은 지름, 다른 지름, 끝 막음",["방향 전환 : 엘보, 벤드","분기 : 티, 와이, 크로스","같은 지름 : 소켓, 유니온, 플랜지, 니플","다른 지름 : 이경소켓(레듀서), 부싱","끝 막음 : 플러그, 캡, 맹플랜지"],"",{"head":["용도","이음"],"rows":[["방향 전환","엘보, 벤드"],["분기","티, 와이, 크로스"],["같은 지름","소켓, 유니온, 플랜지, 니플"],["다른 지름","이경소켓(레듀서), 부싱"],["끝 막음","플러그, 캡, 맹플랜지"]]}],["gc3","압축기 윤활유: 산소, 염소, LP가스",["산소 : 물 또는 10 % 이하 묽은 글리세린수","염소 : 진한 황산","LP가스 : 식물성유"],"아세틸렌·수소·공기는 양질의 광유, 염화메탄·아황산가스는 화이트유."],["gc3","산소압축기 내부윤활유 금지 물질",["석유류, 유지류, 글리세린 사용 금지"],"폭발 위험 때문."],["gc4","제1종 보호시설의 예",["학교, 유치원, 학원, 병원, 도서관, 시장, 호텔","연면적 1,000 m² 이상 수용 건축물","수용능력 300인 이상 극장·교회 등"],""],["gc4","제2종 보호시설",["주택","연면적 100 m² 이상 1,000 m² 미만 건축물"],""],["gc4","방호벽 규격(철근콘크리트·블록·강판)",["철근콘크리트 : 높이 2 m 이상, 두께 12 cm 이상","콘크리트블록 : 높이 2 m 이상, 두께 15 cm 이상","박강판 : 두께 3.2 mm 이상 / 후강판 : 6 mm 이상"],"",{"head":["재료","규격"],"rows":[["철근콘크리트","높이 2 m 이상, 두께 12 cm 이상"],["콘크리트블록","높이 2 m 이상, 두께 15 cm 이상"],["박강판","두께 3.2 mm 이상"],["후강판","두께 6 mm 이상"]]}],["gc4","가연성가스 저장탱크 외부 도색과 가스명칭 색",["도색 : 은백색","가스명칭 : 적색"],""],["gc4","고압가스 설비시험 압력",["내압시험 : 상용압력 × 1.5배","기밀시험 : 상용압력 이상"],"기밀시험은 질소, 탄산가스, 공기 등으로 실시."],["gc4","안전밸브 작동 압력 기준",["내압시험압력의 8/10 이하에서 작동","산소탱크는 상용압력의 1.5배"],""],["gc4","방류둑 설치 대상 저장능력",["가연성(LPG 포함) : 1,000 t 이상","액화산소 저장탱크 : 1,000 t 이상","특정제조시설 가연성가스 : 500 t 이상","독성 액화가스 저장탱크 : 5 t 이상"],"",{"head":["대상","저장능력"],"rows":[["가연성(LPG 포함)","1,000 t 이상"],["액화산소 저장탱크","1,000 t 이상"],["특정제조시설 가연성가스","500 t 이상"],["독성 액화가스 저장탱크","5 t 이상"]]}],["gc4","긴급차단장치 설치 기준",["5 m³ 이상 가연성·독성 저장탱크의 충전 배관","조작위치 5 m 이상, 외면온도 110 ℃ 이상에서 자동작동"],""],["gc4","안전밸브 검사 주기",["냉동설비 압축기 최종단 : 6개월 1회","압축기 최종단 : 1년 1회 이상","기타 : 2년 1회 이상"],"",{"head":["대상","주기"],"rows":[["냉동설비 압축기 최종단","6개월 1회"],["압축기 최종단","1년 1회 이상"],["기타","2년 1회 이상"]]}],["gc4","배관 지하·수중 설치 기준",["지하 : 지면으로부터 1 m 깊이","배관은 40 ℃ 이하 유지","압축가스 배관 : 압력계 / 액화가스 배관 : 압력계·온도계"],""],["gc4","독성가스 배관 이격거리",["건축물 : 1.5 m","지하가·터널 : 10 m","수도시설 혼입 우려 장소 : 300 m"],"",{"head":["대상","거리"],"rows":[["건축물","1.5 m"],["지하가·터널","10 m"],["수도시설 혼입 우려 장소","300 m"]]}],["gc4","제조소 설비 사이 거리",["제조설비와 제조소 경계 : 20 m 이상","고압가스설비 상호 간 : 30 m 이상"],""],["gc4","고압가스 충전용기 운반 기준",["차량 전후 경계표시 : 적색 '위험고압가스'","자전거·오토바이 적재 금지","염소와 아세틸렌·암모니아·수소는 동일 차량 적재 금지"],""],["gc4","공기액화분리기 액화산소 운전 중지 기준",["액화산소 5 L 중 아세틸렌 5 mg 이상","탄화수소 500 mg 이상"],"운전 중지 후 액화산소를 방출한다."],["gc4","아세틸렌 제조설비 동합금 기준",["동, 수은, 은과 폭발성 물질 생성","62 % 이하 동합금 사용","발생기 표면온도 70 ℃ 이하"],""],["gc4","산화에틸렌 취급 기준",["질소·탄산가스로 치환","항상 5 ℃ 이하 유지"],""]],"SAFE":[["sc1","재해예방 4원칙",["손실우연의 원칙","원인계기의 원칙","예방가능의 원칙","대책선정의 원칙"],""],["sc1","하인리히 재해구성비율 1:29:300의 의미",["중상해 1","경상해 29","무상해 사고 300"],"버드는 1:10:30:600(중상:경상:물적손해:무상해·무손해)."],["sc1","하인리히 도미노 이론 5단계",["사회적 환경·유전적 요소","개인적 결함","불안전한 행동·상태","사고","상해"],"3단계 불안전한 행동·상태를 제거하는 것이 핵심."],["sc1","버드 신도미노 이론 5단계",["통제의 부족","기본원인","직접원인","사고","상해"],"관리(통제) 부족에서 출발한다."],["sc1","사고예방 5단계 순서",["안전관리 조직","사실의 발견","분석·평가","시정방법의 선정","시정책의 적용"],""],["sc1","도수율 공식",["도수율 = 재해건수 / 연근로시간 × 1,000,000"],"연근로시간 100만 시간당 재해건수."],["sc1","강도율 공식",["강도율 = 근로손실일수 / 연근로시간 × 1,000"],"연근로시간 1,000시간당 손실일수."],["sc1","연천인율과 종합재해지수",["연천인율 = 사상자수 / 연평균 근로자수 × 1,000","종합재해지수 = √(도수율 × 강도율)"],"연천인율 ≈ 도수율 × 2.4."],["sc1","안전관리 조직 3형태",["라인형: 소규모, 명령 빠름","스태프형: 중규모, 안전 전문 참모","라인·스태프형: 대규모"],"",{"head":["구분","내용"],"rows":[["라인형","소규모, 명령 빠름"],["스태프형","중규모, 안전 전문 참모"],["라인·스태프형","대규모"]]}],["sc1","안전점검의 종류",["정기점검","수시(일상)점검","특별점검","임시점검"],""],["sc1","무재해운동 3원칙",["무의 원칙","선취의 원칙","참가의 원칙"],""],["sc1","위험예지훈련 4라운드",["현상 파악","본질 추구","대책 수립","목표 설정"],""],["sc1","매슬로우 욕구 5단계",["생리적 욕구","안전 욕구","사회적 욕구","존경 욕구","자아실현 욕구"],""],["sc1","산업심리 5요소",["기질","동기","습관","습성","감정"],""],["sc1","안전보건표지 색상 의미",["빨강: 금지·경고","노랑: 주의","파랑: 지시","초록: 안내·비상구"],"",{"head":["구분","내용"],"rows":[["빨강","금지·경고"],["노랑","주의"],["파랑","지시"],["초록","안내·비상구"]]}],["sc1","안전모 종류 구분",["A: 낙하·비래","B: 추락","E: 감전"],"AB는 낙하·추락, AE는 낙하·감전, ABE는 모두.",{"head":["구분","내용"],"rows":[["A","낙하·비래"],["B","추락"],["E","감전"]]}],["sc1","방진마스크·방독마스크 구분",["방진: 분진·미스트 등 입자상 물질","방독: 가스·증기 등 가스상 물질"],"산소결핍 장소에서는 둘 다 사용 불가, 송기·공기호흡기 사용.",{"head":["구분","내용"],"rows":[["방진","분진·미스트 등 입자상 물질"],["방독","가스·증기 등 가스상 물질"]]}],["sc1","안전교육 단계별 과정",["안전지식교육","안전기능교육","안전태도교육"],"지식→기능→태도 순."],["sc1","재해조사 시 유의점",["사실 확인 위주, 책임 추궁 아님","목격자 진술 확보","현장 보존·사진 기록"],""],["sc1","교육방법: OJT와 Off-JT",["OJT: 직장 내 현장 교육","Off-JT: 직장 외 집합 교육"],"",{"head":["구분","내용"],"rows":[["OJT","직장 내 현장 교육"],["Off-JT","직장 외 집합 교육"]]}],["sc2","인간공학의 목적",["안전성","편리성","효율성"],"설비를 인간의 능력·한계에 맞추는 학문."],["sc2","인간-기계 시스템 4기능",["감지","정보 저장","정보 처리·의사결정","행동·통신"],""],["sc2","표시장치 설계 원칙",["읽기 쉽게","눈금·숫자 간격 적절히","동적 표시는 움직이는 쪽이 지침"],""],["sc2","조종장치 설계: 양립성",["공간 양립성","운동 양립성","개념 양립성"],"조작 방향과 표시 반응이 자연스럽게 일치해야 한다."],["sc2","작업역: 정상작업역과 최대작업역",["정상작업역: 팔꿈치 굽힌 채 닿는 범위","최대작업역: 팔을 뻗어 닿는 범위"],"자주 쓰는 것은 정상작업역 안에.",{"head":["구분","내용"],"rows":[["정상작업역","팔꿈치 굽힌 채 닿는 범위"],["최대작업역","팔을 뻗어 닿는 범위"]]}],["sc2","인체계측 설계 원칙",["극단치 설계","조절식 설계","평균치 설계"],""],["sc2","위험성평가 절차 6단계",["사전 준비","유해·위험요인 파악","위험성 결정","감소대책 수립·실행","근로자 공유","기록·보존"],""],["sc2","위험성 감소대책 우선순위",["제거·대체","공학적 대책","관리적 대책","개인보호구"],"보호구는 마지막 수단."],["sc2","PHA와 FMEA 구분",["PHA: 구상 초기 최초의 정성적 분석","FMEA: 고장 형태와 영향 분석"],"",{"head":["구분","내용"],"rows":[["PHA","구상 초기 최초의 정성적 분석"],["FMEA","고장 형태와 영향 분석"]]}],["sc2","FTA 기본 게이트",["AND 게이트: 모두 발생해야 상위사상","OR 게이트: 하나만 발생해도 상위사상"],"연역적(하향식) 분석.",{"head":["구분","내용"],"rows":[["AND 게이트","모두 발생해야 상위사상"],["OR 게이트","하나만 발생해도 상위사상"]]}],["sc2","직렬·병렬 신뢰도",["직렬: R = R1 × R2 × …","병렬: R = 1 − (1−R1)(1−R2)…"],"직렬은 낮아지고 병렬은 높아진다.",{"head":["구분","내용"],"rows":[["직렬","R = R1 × R2 × …"],["병렬","R = 1 − (1−R1)(1−R2)…"]]}],["sc2","휴먼에러 구분",["착오(mistake): 계획 자체가 잘못","실수(slip): 실행 단계의 오류"],"",{"head":["구분","내용"],"rows":[["착오(mistake)","계획 자체가 잘못"],["실수(slip)","실행 단계의 오류"]]}],["sc2","근골격계질환 예방",["작업 자세·반복 동작 개선","중량물 취급 보조기구","스트레칭·휴식"],""],["sc2","소음성 난청 예방",["소음원 격리·차음","귀마개·귀덮개 착용","청력검사 정기 실시"],""],["sc2","조도 관리 원칙",["작업면 균일한 밝기","눈부심(현휘) 방지","명암 대비 적절히"],""],["sc2","온열환경 지표 WBGT",["습구·흑구·건구 온도로 산출","고온 작업 휴식 기준에 활용"],""],["sc2","VDT 작업 관리",["화면 거리·높이 조절","주기적 휴식","조명·눈부심 관리"],""],["sc2","4M 분석 4측면",["Man(사람)","Machine(기계)","Media(작업매체)","Management(관리)"],""],["sc2","시스템 안전 프로그램 순서",["목표·성능 명세 결정","기본 설계","인터페이스 설계","지원물 설계","시험·평가"],""],["sc2","Fail Safe와 Fool Proof",["Fail Safe: 고장 나도 안전하게","Fool Proof: 실수해도 사고 안 나게"],"",{"head":["구분","내용"],"rows":[["Fail Safe","고장 나도 안전하게"],["Fool Proof","실수해도 사고 안 나게"]]}],["sc3","기계 위험점 종류",["협착점","끼임점","절단점","물림점","접선물림점","회전말림점"],""],["sc3","협착점·끼임점·물림점 구분",["협착점: 왕복운동부와 고정부 사이","끼임점: 회전부와 고정부 사이","물림점: 두 회전체 사이"],"",{"head":["구분","내용"],"rows":[["협착점","왕복운동부와 고정부 사이"],["끼임점","회전부와 고정부 사이"],["물림점","두 회전체 사이"]]}],["sc3","안전율 공식",["안전율 = 극한강도 / 최대설계응력"],""],["sc3","프레스 방호장치 종류",["양수조작식","광전자식","수인식","손쳐내기식"],""],["sc3","양수조작식 안전거리",["D[mm] = 1.6 × Tm[ms]","Tm: 손이 떨어진 뒤 슬라이드 정지까지 시간"],""],["sc3","연삭기 안전",["덮개 설치","작업 전 1분 이상 공회전","숫돌 측면 사용 금지"],""],["sc3","롤러기 방호장치",["급정지장치","덮개·울"],""],["sc3","크레인 안전장치",["과부하방지장치","권과방지장치","훅 해지장치"],""],["sc3","지게차 안전수칙",["정격하중 초과 금지","포크에 사람 탑승 금지","운전 시 포크 낮추고 주행"],""],["sc3","보일러 안전장치",["안전밸브","압력제한스위치","저수위 차단장치"],""],["sc3","작업발판 기준",["높이 2m 이상 작업장소","폭 40cm 이상","발판 틈 3cm 이하"],""],["sc3","안전난간 구성",["상부 난간대","중간 난간대","발끝막이판","난간기둥"],""],["sc3","추락·낙하 방호 구분",["사람(추락): 안전난간·덮개·추락방호망·안전대","물체(낙하): 낙하물 방지망·방호선반"],"",{"head":["구분","내용"],"rows":[["사람(추락)","안전난간·덮개·추락방호망·안전대"],["물체(낙하)","낙하물 방지망·방호선반"]]}],["sc3","가설통로 기준",["경사 30도 이하","15도 초과 시 미끄럼 방지 구조"],""],["sc3","사다리식 통로 기준",["윗부분은 걸쳐 놓은 지점에서 60cm 이상 돌출"],""],["sc3","히빙과 보일링 구분",["히빙: 연약 점토지반, 굴착 저면 부풀어 오름","보일링: 사질지반, 물·모래 솟아오름"],"",{"head":["구분","내용"],"rows":[["히빙","연약 점토지반, 굴착 저면 부풀어 오름"],["보일링","사질지반, 물·모래 솟아오름"]]}],["sc3","흙의 전단강도 공식",["τ = c + σ·tanφ","c: 점착력, σ: 수직응력, φ: 내부마찰각"],""],["sc3","밀폐공간 적정 산소농도",["18% 이상 23.5% 미만"],"작업 전 측정·환기 필수."],["sc3","비계 종류",["강관비계","시스템비계","달비계","이동식비계"],""],["sc3","거푸집·동바리 안전",["조립도 작성","수평연결재·가새 설치","콘크리트 타설 중 점검"],""],["sc4","감전 위험 결정 요인",["통전전류의 크기(1차 요인)","통전시간","통전경로","전원 종류·주파수"],""],["sc4","감전 방지대책",["접지","누전차단기 설치","절연·이중절연","안전전압 사용"],""],["sc4","누전차단기 핵심 수치",["정격감도전류 30mA 이하","동작시간 0.03초 이내"],"고감도·고속형 기준."],["sc4","접지의 목적",["감전 방지","기기 보호","전위 상승 억제"],""],["sc4","정전기 방지대책",["접지","습도 유지","대전방지제·도전성 재료","이온화(제전기)"],""],["sc4","방폭구조 종류",["내압방폭","압력방폭","유입방폭","안전증방폭","본질안전방폭"],""],["sc4","위험장소 구분 0·1·2종",["0종: 폭발성 분위기 상시 존재","1종: 정상 운전 중 존재 가능","2종: 이상 시에만 단시간 존재"],"",{"head":["구분","내용"],"rows":[["0종","폭발성 분위기 상시 존재"],["1종","정상 운전 중 존재 가능"],["2종","이상 시에만 단시간 존재"]]}],["sc4","폭발한계(연소범위)",["하한계(LEL) 미만: 너무 묽어 연소 불가","상한계(UEL) 초과: 너무 진해 연소 불가"],"범위가 넓을수록 위험.",{"head":["구분","내용"],"rows":[["하한계(LEL) 미만","너무 묽어 연소 불가"],["상한계(UEL) 초과","너무 진해 연소 불가"]]}],["sc4","폭연과 폭굉 구분",["폭연: 화염 전파속도 음속 이하","폭굉: 음속 초과, 충격파 동반"],"",{"head":["구분","내용"],"rows":[["폭연","화염 전파속도 음속 이하"],["폭굉","음속 초과, 충격파 동반"]]}],["sc4","분진폭발 특징",["2차 폭발 위험","폭발압력·연소속도 가스폭발보다 작음","불완전연소로 CO 발생"],""],["sc4","연소의 3요소와 소화",["가연물·산소·점화원","제거·질식·냉각·억제 소화"],""],["sc4","소화약제 작용",["물: 냉각","포: 질식·냉각","CO2: 질식","분말: 억제·질식"],"",{"head":["구분","내용"],"rows":[["물","냉각"],["포","질식·냉각"],["CO2","질식"],["분말","억제·질식"]]}],["sc4","위험물 분류 개요",["1류 산화성 고체","2류 가연성 고체","3류 자연발화성·금수성","4류 인화성 액체","5류 자기반응성","6류 산화성 액체"],""],["sc4","화학설비 안전장치",["안전밸브","파열판","긴급차단장치","역화방지장치"],""],["sc4","안전밸브와 파열판 구분",["안전밸브: 압력 낮아지면 재폐쇄","파열판: 한 번 파열되면 교체"],"",{"head":["구분","내용"],"rows":[["안전밸브","압력 낮아지면 재폐쇄"],["파열판","한 번 파열되면 교체"]]}],["sc4","MSDS 핵심 항목",["유해·위험성","취급·저장 방법","노출 방지·보호구","응급조치"],"물질안전보건자료."],["sc4","유해물질 노출기준",["TWA: 8시간 시간가중평균","STEL: 15분 단시간 노출","Ceiling: 절대 초과 금지"],"",{"head":["구분","내용"],"rows":[["TWA","8시간 시간가중평균"],["STEL","15분 단시간 노출"],["Ceiling","절대 초과 금지"]]}],["sc4","전기화재 원인",["단락(합선)","과부하","누전","접촉 불량·스파크"],""],["sc4","활선작업 안전",["절연용 보호구·방호구 사용","검전 후 작업","접근 한계거리 유지"],""],["sc4","화학설비 점검·보수 시 치환",["불활성가스로 치환 후 작업","잔류 산소농도 확인","작업허가서 발급"],""],["sc4","인화점·연소점·발화점 구분",["인화점: 점화원 있을 때 불붙는 최저온도","연소점: 연소가 지속되는 최저온도","발화점: 점화원 없이 스스로 불붙는 최저온도"],"인화점 < 연소점 < 발화점 순으로 높다.",{"head":["구분","내용"],"rows":[["인화점","점화원 있을 때 불붙는 최저온도"],["연소점","연소가 지속되는 최저온도"],["발화점","점화원 없이 스스로 불붙는 최저온도"]]}],["sc4","최소산소농도(MOC)",["MOC = 연소하한계 × 산소 몰수/연료 몰수","이 농도 미만이면 연소 불가"],"불활성화 설계의 기준."]],"MEMO":{"b0":"V진공 · A공기(기중) · G가스 · O오일(유입)","b2":"제한전압·충격방전개시전압은 낮게, 나머지(속류차단·방전내량·상용주파방전개시)는 크게","b6":"극 · 권 · 임 · 저리 · 상 (극성·권수비·%임피던스·저항/리액턴스 비·상회전)","b8":"손실↓ 전압강하↓ 여유↑ 요금↓","b15":"전 · 와이델 · 보상 · 리액터","h14":"일이주판 (일반 · 이송 · 주유 · 판매)","h17":"TNT = 벤4메니3, 피크르산 = 벤4수니3","h23":"칼카나마 알아철니 주납수 구수은백금","h25":"1 나트륨 · 2 칼륨 · 3 인산암모늄(ABC) · 4 칼륨+요소","h29":"특 −20 · 1석 21 · 2석 70 · 3석 200 · 4석 250","h40":"주거 10 · 가스 20 · 학교 30 · 문화재 50 / 전선 3·5","w4":"제주화물 : 바탕 백·황·적·청, 문자 흑·흑·백·백 (표지·주유·화기·물기)","w6":"금속은 물 조심(화물), 인화성고체만 엄금","w7":"자연발화 = 불·공기(화공), 금수성 = 물(물)","w8":"4류 화 · 5류 화충 · 6류 가","w9":"16 · 245 · 34 (= 423 · 524 · 61)","w10":"3 · 5 · 9 · 12 · 15","w23":"5~10 % 비우기","w48":"낄낄 (알킬알루미늄 · 알킬리튬)","w49":"특일이 (특수인화물 · 1석 · 2석) 접지","g1":"하한 10 아래, 차이 20 위","g2":"예외는 암브(암모니아·브롬화메탄)","g3":"헬수질산 · 269·252·196·183","g4":"메프암부 · 162·42·33·0.5","g5":"오천(5,000) 이하가 독성","g6":"포스겐 0.05, 제일 독하다","g7":"암일시 · 산황벤 · 염브이","g8":"헬네아 크크라(크립톤·크세논·라돈)","g9":"포염아 황시암 산염","g10":"수수아이 3등급, 에석 2등급","g11":"산분화(산화·분해·화합)","g12":"주투침(주수·투입·침지)","g13":"다공 75~92 · 충전 2.5 · 정치 1.5","g14":"석생카아(석회석→생석회→카바이드→아세틸렌)","g15":"순도 98, 두 달(60일) 안에 이사","g16":"산구구오 수구팔오 아구팔","g17":"가연 속 산소 넷(4%), 산소 속 합계 둘(2%)","g18":"산수아 · 액염 · 액암","g19":"숯목코는 표면, 석목종중은 분해","g20":"알가등경 증발, 메프아 확산","g22":"독백 가삼 조육 · 액화는 1·3·6톤","g23":"오십 미터마다 문 하나","g25":"가산 만팔천, 독성 만이천","g26":"황화 영점영이, 암모 영점이, 황 영점오","g27":"높이 1.6~2 · 화기 2m · 전선 15cm · 스위치 60cm","g28":"자연 3%(300cm²), 강제 0.5","g29":"열 퍼센트(10%) 이하 합격","g31":"산녹 아황 수주 암백 염갈","g32":"의료는 산백 에자 질흑 헬갈","g33":"염소는 셋, 포스겐 둘, 시안 하나 — 가성소다는 공통","g34":"15 아세 · 35 충전 · 40 한계","g37":"아홉 할(90%)까지만","g38":"마흔 도(40℃) 아래 따뜻한 물","g39":"주관은 매달, 기타는 석 달","g40":"가압주 · 아유고 · 암합압","g41":"가반주 · 아지 · 가압오 · 화염","g42":"가불공분수불가","g43":"저안긴 · 역역기 · 자","g44":"내d 압p 유o 안e 본i 특s","g45":"터보는 원사축, 용적은 왕회","g46":"직렬은 높이(양정), 병렬은 양(유량)","g47":"낮·줄·넓·양(낮추고 줄이고 넓히고 양흡입)","g49":"조관유(조압수조·관성차·유속)","g50":"분해 2년 · 작동 매주 · 필터 3년","g51":"레피엑(레이놀즈·피셔·엑셀플로우)","g52":"한조면가(한냉·조성·면적·가감)","g53":"접촉 열압저열, 비접촉 광고방색","g54":"1차는 액분, 2차는 부벨다전","g55":"직접은 습식, 차압은 피오벤로","g56":"화학 흡연화, 물리 열밀적자","g57":"캐리어는 수헬네아질, 흡착은 활활실","g58":"이산·산소·일산 순서, 흡수제는 가성·피로·구리","g59":"헴펠은 탄화수소가 둘째","g60":"방향 엘보, 분기 티와이, 끝은 플캡맹","g61":"산소는 물, 염소는 황산, LPG는 식물성","g63":"1종은 사람 많은 곳 · 천 제곱·삼백 명","g64":"2종은 주택 · 백에서 천","g65":"높이 2m · 철콘 12 · 블록 15 · 박판 3.2 · 후판 6","g66":"은백 탱크에 빨간 이름","g67":"내압은 1.5배, 기밀은 상용 이상","g68":"여덟 할(8/10) 이하에서 열리고, 산소는 1.5배","g69":"천·천·오백·다섯","g70":"다섯·다섯·백십(5m³·5m·110℃)","g71":"냉동 반년 · 압축 1년 · 기타 2년","g72":"땅속 1m, 마흔 도 이하","g73":"일점오 · 십 · 삼백","g74":"경계 스물(20m), 설비끼리 서른(30m)","g75":"염소는 아암수와 같은 차 금지","g76":"아세 다섯(5mg), 탄화 오백(500mg)","g77":"동은 62 이하, 표면 70 이하","g78":"산화에틸렌은 다섯 도 이하로 차갑게","s1":"손원예대","s2":"일·이구·삼백(1:29:300)","s3":"사개불사상, 셋째(불안전)를 끊어라","s4":"통기부직사상, 통제가 먼저","s5":"조발분선적","s6":"도수는 백만 시간","s7":"강도는 천 시간","s8":"연천인은 천 명, 종합은 도강 곱의 루트","s9":"소라인 · 중스태프 · 대라스","s10":"정수특임","s11":"무선참","s12":"현본대목","s13":"생안사존자","s14":"기동습습감","s15":"빨금 노주 파지 초안","s16":"A 떨어짐, B 넘어짐, E 전기","s17":"진은 먼지, 독은 가스","s18":"지기태(지식→기능→태도)","s20":"OJT는 안, Off는 밖","s22":"감저처행","s24":"공운개(공간·운동·개념)","s26":"극조평(극단·조절·평균)","s27":"준파결대공기","s28":"제거·공학·관리·보호구, 보호구는 마지막","s29":"PHA는 처음, FMEA는 고장","s30":"AND는 다, OR은 하나","s31":"직렬은 곱해서 줄고, 병렬은 빼서 는다","s32":"착오는 머리(계획), 실수는 손(실행)","s38":"사기매관, 전부 M","s39":"목기인지원","s40":"Fail은 고장, Fool은 실수","s41":"협끼절물접회","s42":"협은 왕복, 끼는 회전-고정, 물은 회전끼리","s43":"안전율은 극한 나누기 설계","s44":"양광수손","s45":"1.6 곱하기 시간","s46":"1분 돌리고, 옆면 금지","s48":"과권훅","s51":"2미터 · 40센티 · 3센티","s52":"상중발기","s53":"사람은 추락, 물건은 낙하","s54":"서른 이하, 열다섯 넘으면 미끄럼 방지","s55":"예순 센티(60cm) 삐죽","s56":"히빙은 점토가 부풀고, 보일링은 모래가 끓는다","s57":"타우는 씨 더하기 시그마 탄젠트 파이","s58":"열여덟에서 스물셋반(18~23.5%)","s59":"강시달이","s61":"크기가 1차, 시간·경로·전원","s63":"삼십 밀리(30mA), 영점영삼 초(0.03초)","s65":"접습대이","s66":"내압력유안본","s67":"영은 항상, 일은 평소, 이는 가끔","s69":"굉은 음속을 넘는다","s71":"가산점 · 제거·질식·냉각·억제","s72":"물냉 · 포질냉 · 탄질 · 분억","s73":"1산 2가 3자 4인 5자 6산","s74":"안파긴역","s75":"밸브는 다시 닫히고, 파열판은 갈아 끼운다","s77":"8시간 · 15분 · 절대금지","s78":"단과누접","s81":"인연발 순서로 뜨겁다","s82":"하한에 산소 나누기 연료"}};
+const CHAPTERS={gc1:['가스 1구역 · 성질·분류',-34,-26,'#27ae60'],gc2:['가스 2구역 · 용기·저장·운반',-34,4,'#16a085'],gc3:['가스 3구역 · 설비·장치·계측',-34,34,'#2980b9'],gc4:['가스 4구역 · 안전·시설 기준',0,-34,'#8e44ad'],sc1:['산업안전 1구역 · 재해예방·교육',34,-26,'#d35400'],sc2:['산업안전 2구역 · 인간공학·위험성평가',34,4,'#c0392b'],sc3:['산업안전 3구역 · 기계·건설 안전',34,34,'#b7950b'],sc4:['산업안전 4구역 · 전기·화학 안전',0,38,'#7d3c98'],elec:['전기 실기 구역 · 역률·수변전',0,0,'#f39c12']};
+let cards=[];
+DATA.GAS.forEach((r,i)=>cards.push({id:'g'+(i+1),ch:r[0],q:r[1],a:r[2],exp:r[3]||'',tbl:r[4]||null,memo:DATA.MEMO['g'+(i+1)]||''}));
+DATA.SAFE.forEach((r,i)=>cards.push({id:'s'+(i+1),ch:r[0],q:r[1],a:r[2],exp:r[3]||'',tbl:r[4]||null,memo:DATA.MEMO['s'+(i+1)]||''}));
+const CALC=[
+ {id:'e1',ch:'elec',q:'역률 계산: 유효전력 80kW, 피상전력 100kVA이면 역률은 몇 %?',type:'num',ans:80,unit:'%',formula:'역률 = 유효전력 ÷ 피상전력 × 100',teach:'역률은 전기 중 실제로 일하는 비율이에요. 80÷100×100=80%.',memo:'유효 나누기 피상, 백분율!'},
+ {id:'e2',ch:'elec',q:'역률 개선: 역률이 낮으면 무엇을 달아 개선하나요?',a:['전력용 콘덴서(커패시터)'],teach:'콘덴서가 무효전력을 보상해 역률을 올려요.',memo:'역률 낮으면 콘덴서!'},
+ {id:'e3',ch:'elec',q:'정전 작업 순서로 옳은 것은?',a:['차단기(CB) 개방 → 단로기(DS) 개방 → 검전 → 접지'],teach:'전류를 먼저 끊고(CB), 회로를 분리하고(DS), 전압 없음을 확인(검전), 접지로 잔류전하를 빼요.',memo:'차·단·검·접!'},
+ {id:'e4',ch:'elec',q:'저압 절연저항 판정 기준은 몇 MΩ 이상?',type:'num',ans:1,unit:'MΩ',formula:'저압 회로 절연저항 1MΩ 이상(KEC 기준, 회로 조건 확인)',teach:'측정값이 1MΩ 이상이면 양호로 판정해요.',memo:'절연은 1메가 이상!'},
+ {id:'e5',ch:'elec',q:'피상전력 계산: 유효 60kW, 무효 80kvar이면 피상전력은 몇 kVA?',type:'num',ans:100,unit:'kVA',formula:'피상 = √(유효² + 무효²) = √(60²+80²)',teach:'3-4-5 삼각형의 20배라 100kVA예요.',memo:'유효·무효 피타고라스!'},
+ {id:'e6',ch:'elec',q:'가스 통풍능력 계산: 바닥면적 40㎡이면 필요 통풍능력은 몇 ㎥/min? (면적×0.5)',type:'num',ans:20,unit:'㎥/min',formula:'통풍능력 = 바닥면적 × 0.5',teach:'40×0.5=20㎥/min이에요.',memo:'면적의 절반!'},
+ {id:'e7',ch:'elec',q:'위험성평가 계산: 가능성 3 × 중대성 4 = 위험도는?',type:'num',ans:12,unit:'점',formula:'위험도 = 가능성 × 중대성',teach:'3×4=12점, 큰 것부터 먼저 조치해요.',memo:'가능성 곱하기 중대성!'},
+ {id:'e8',ch:'elec',q:'도수율 계산: 재해 2건, 연근로시간 1,000,000시간이면 도수율은?',type:'num',ans:2,unit:'',formula:'도수율 = 재해건수 ÷ 연근로시간 × 1,000,000',teach:'2÷1,000,000×1,000,000=2예요.',memo:'재해 나누기 시간, 백만 곱하기!'},
+ {id:'e9',ch:'elec',q:'전력 계산: 전압 200V, 전류 10A, 역률 1이면 전력은 몇 W?',type:'num',ans:2000,unit:'W',formula:'P = V × I × 역률',teach:'200×10×1=2,000W예요.',memo:'전력은 전압 곱하기 전류!'},
+ {id:'e10',ch:'elec',q:'옴의 법칙: 전압 100V, 저항 20Ω이면 전류는 몇 A?',type:'num',ans:5,unit:'A',formula:'I = V ÷ R',teach:'100÷20=5A예요.',memo:'전류는 전압 나누기 저항!'},
+ {id:'e11',ch:'elec',q:'3상 전력: 선간전압 380V, 전류 10A, 역률 1이면 약 몇 kW? (√3≈1.73)',type:'num',ans:6.6,unit:'kW',formula:'P = √3 × V × I × 역률 ÷ 1000',teach:'1.73×380×10÷1000≈6.6kW예요.',memo:'3상은 루트3 곱하기!'},
+ {id:'e12',ch:'elec',q:'전압강하: 전류 20A, 선로저항 0.5Ω이면 전압강하는 몇 V?',type:'num',ans:10,unit:'V',formula:'전압강하 = I × R',teach:'20×0.5=10V예요.',memo:'강하는 전류 곱하기 저항!'},
+ {id:'e13',ch:'elec',q:'변압기 용량: 1차 6,600V, 2차 220V이면 권수비는 몇 배?',type:'num',ans:30,unit:'배',formula:'권수비 = 1차전압 ÷ 2차전압',teach:'6,600÷220=30배예요.',memo:'권수비는 전압 비율!'},
+ {id:'e14',ch:'elec',q:'콘덴서 역률 개선: 무효전력을 보상하는 기기는?',a:['전력용 콘덴서'],teach:'콘덴서가 진상 무효전력을 공급해 지상 무효전력을 상쇄해요.',memo:'역률 낮으면 콘덴서!'},
+ {id:'e15',ch:'elec',q:'접지저항 측정: 보조전극을 배치하는 측정법 이름은?',a:['전위강하법(3전극법)'],teach:'측정전극과 보조전극 2개를 일직선으로 배치해 전위강하로 저항을 재요.',memo:'접지는 전위강하 3전극!'},
+ {id:'e16',ch:'elec',q:'차단기 역할: 단락·과전류 시 회로를 자동으로 끊는 기기는?',a:['차단기(CB)'],teach:'CB는 부하전류와 고장전류를 모두 차단할 수 있어요. DS(단로기)는 무부하에서만 조작해요.',memo:'끊는 건 CB, 분리만 DS!'},
+ {id:'e17',ch:'elec',q:'허용전류: 전선 굵기가 굵어지면 허용전류는?',a:['커진다'],teach:'단면적이 클수록 저항이 작아 더 많은 전류를 흘릴 수 있어요.',memo:'굵으면 많이 흐른다!'},
+ {id:'e18',ch:'elec',q:'역률 80%, 유효전력 80kW이면 피상전력은 몇 kVA?',type:'num',ans:100,unit:'kVA',formula:'피상 = 유효 ÷ 역률',teach:'80÷0.8=100kVA예요.',memo:'피상은 유효 나누기 역률!'},
+ {id:'e19',ch:'elec',q:'누전차단기(ELB)가 감지하는 것은?',a:['누설전류(지락전류)'],teach:'왕복 전류의 차이를 감지해 누전이 있으면 빠르게 차단해요.',memo:'ELB는 누전 감지!'},
+ {id:'e20',ch:'elec',q:'정전 작업 순서로 옳은 것은?',a:['차단기(CB) 개방 → 단로기(DS) 개방 → 검전 → 접지'],teach:'차·단·검·접 순서예요.',memo:'차·단·검·접!'},
+ {id:'e21',ch:'elec',q:'수변전 기기 순서: 인입에서 부하 쪽으로 옳은 순서는?',a:['DS → VCB → MOF → TR → ACB'],teach:'단로기(DS)로 분리 확인, 진공차단기(VCB)로 차단, 계기용변성기(MOF)로 계량, 변압기(TR)로 강압, 기중차단기(ACB)로 저압 배전해요.',memo:'단·진·계·변·기!'},
+ {id:'e22',ch:'elec',q:'변압기 병렬운전 조건이 아닌 것은?',a:['용량이 반드시 같아야 한다'],teach:'극성·권수비(정격전압)·%임피던스강하·저항/누설리액턴스 비·상회전과 위상변위가 같아야 해요. 용량은 달라도 돼요.',memo:'극·권·임·비·상!'},
+ {id:'e23',ch:'elec',q:'%임피던스 계산: 기준용량 100MVA, 단락용량 500MVA이면 %Z는 몇 %?',type:'num',ans:20,unit:'%',formula:'%Z = 기준용량 ÷ 단락용량 × 100',teach:'100÷500×100=20%예요.',memo:'기준 나누기 단락!'},
+ {id:'e24',ch:'elec',q:'단락전류 계산: 정격전류 100A, %Z 5%이면 단락전류는 몇 A?',type:'num',ans:2000,unit:'A',formula:'단락전류 = 정격전류 × 100 ÷ %Z',teach:'100×100÷5=2,000A예요.',memo:'정격에 100 나누기 %Z!'},
+ {id:'e25',ch:'elec',q:'차단용량 계산: 정격전압 22.9kV, 차단전류 12.5kA, 3상이면 약 몇 MVA? (√3≈1.73)',type:'num',ans:496,unit:'MVA',formula:'차단용량 = √3 × 정격전압(kV) × 차단전류(kA)',teach:'1.73×22.9×12.5≈496MVA예요.',memo:'루트3·전압·차단전류!'},
+ {id:'e26',ch:'elec',q:'CT비 계산: 1차 200A, 2차 5A인 변류기의 변류비는 몇 배?',type:'num',ans:40,unit:'배',formula:'변류비 = 1차전류 ÷ 2차전류',teach:'200÷5=40배, 2차는 보통 5A로 맞춰요.',memo:'CT 2차는 5A!'},
+ {id:'e27',ch:'elec',q:'PT비 계산: 1차 6,600V, 2차 110V인 계기용변압기의 변압비는 몇 배?',type:'num',ans:60,unit:'배',formula:'변압비 = 1차전압 ÷ 2차전압',teach:'6,600÷110=60배, 2차는 보통 110V예요.',memo:'PT 2차는 110V!'},
+ {id:'e28',ch:'elec',q:'무효전력 계산: 피상 100kVA, 유효 80kW이면 무효전력은 몇 kvar?',type:'num',ans:60,unit:'kvar',formula:'무효 = √(피상² − 유효²) = √(100²−80²)',teach:'√(10000−6400)=60kvar예요.',memo:'피상·유효 피타고라스!'},
+ {id:'e29',ch:'elec',q:'콘덴서 용량: 유효 100kW, 역률을 80%에서 100%로 올리려면 약 몇 kvar? (tan차 0.75)',type:'num',ans:75,unit:'kvar',formula:'콘덴서 = 유효전력 × (tanθ1 − tanθ2)',teach:'100×0.75=75kvar예요. 역률 80%의 tan은 0.75, 100%는 0이에요.',memo:'유효 곱하기 탄젠트 차!'},
+ {id:'e30',ch:'elec',q:'누전차단기 인체감전보호형: 정격감도전류 기준은 몇 mA 이하?',type:'num',ans:30,unit:'mA',formula:'정격감도전류 30mA 이하, 동작시간 0.03초 이내',teach:'산업안전보건기준: 30mA 이하, 0.03초 이내에 끊어요.',memo:'삼십 미리, 영점영삼 초!'},
+ {id:'e31',ch:'elec',q:'피뢰기(LA)의 역할은?',a:['뇌전류·서지를 대지로 방전하고 속류를 차단'],teach:'피뢰기는 이상전압을 대지로 흘려 기기를 보호하고, 방전 뒤 속류는 차단해요.',memo:'피뢰기는 방전하고 속류 차단!'},
+ {id:'e32',ch:'elec',q:'절연저항 KEC 기준: FELV·500V 이하 전로는 몇 MΩ 이상?',type:'num',ans:1,unit:'MΩ',formula:'KEC 132: SELV·PELV 0.5MΩ, FELV·500V 이하 1.0MΩ, 500V 초과 1.0MΩ',teach:'500V 이하는 1.0MΩ 이상이에요. SELV·PELV만 0.5MΩ예요.',memo:'오백 이하 1메가, SELV는 0.5!'},
+ {id:'e33',ch:'elec',q:'변압기 종류: 절연·냉각 방식에 따른 대표 종류는?',a:['유입식·건식·몰드식·가스절연식'],teach:'유입식은 절연유로 식혀 대용량에 강하고, 건식은 공기로 식혀 화재 위험이 적어요. 몰드식은 에폭시 수지로 감싼 건식의 발전형, 가스절연식은 SF6 가스를 채운 밀폐형이에요.',memo:'유·건·몰·가! 기름·공기·수지·가스'},
+ {id:'e34',ch:'elec',q:'차단기 종류: 소호 매질에 따른 대표 종류는?',a:['VCB(진공)·ACB(기중)·OCB(유입)·GCB(SF6 가스)'],teach:'VCB는 진공에서 아크를 끄고, ACB는 공기 중에서, OCB는 절연유 속에서, GCB는 SF6 가스로 아크를 꺼요. 저압 배선용은 MCCB, 누전용은 ELB예요.',memo:'진·기·유·가! 진공·기중·유입·가스'},
+ {id:'e35',ch:'elec',q:'소화기·화재 종류: 전기 화재(E급)에 쓰면 안 되는 소화 방법은?',a:['물로 끄기(감전 위험)'],teach:'E급 전기 화재는 전원을 끊고 CO2·분말·할론 같은 비전도성 소화약제를 써요. 물은 전기가 통해 감전돼요. A급 일반, B급 유류, C급 가스 화재예요.',memo:'A일반 B유류 C가스 E전기, 전기에 물 금지!'},
+ {id:'e37',ch:'elec',q:'전기저장장치(ESS): 2027년 실기 출제기준에서 ESS가 들어간 항목은?',a:['예비전원설비 운용하기'],teach:'2027~2029 출제기준부터 예비전원설비 운용에 전기저장장치(ESS)의 특성 이해와 정상 작동 판단이 새로 들어갔어요. 발전기·UPS·축전지와 같은 묶음이에요.',memo:'예비전원에 ESS 추가!'},
+ {id:'e38',ch:'elec',q:'2027년 실기: 설계도서 작성에 새로 명시된 설비는?',a:['접지 및 피뢰설비'],teach:'2027~2029 출제기준 설계도서 작성하기에 접지 및 피뢰설비 설계도서 작성이 신설됐어요. 도면·시방서·공사비 내역서와 함께 챙기세요.',memo:'설계도서에 접지·피뢰!'},
+ {id:'x1',ch:'gc4',q:'수소 충전시설: 2025~2028 가스기능사 출제기준에서 전면 추가된 가스는?',a:['수소'],teach:'현행 출제기준(2025.1.1~2028.12.31)은 가스법령 활용·가스사고 예방관리·가스시설 유지관리·가스특성 활용 4개 축이고, 수소 제조·충전시설 항목이 전면 추가됐어요.',memo:'새 기준은 수소까지!'},
+ {id:'x2',ch:'gc1',q:'수소의 연소범위(폭발한계)는 약 몇 %?',type:'num',ans:75,unit:'% (상한)',formula:'수소 연소범위 약 4~75%로 매우 넓음',teach:'수소는 연소하한 약 4%, 상한 약 75%로 범위가 아주 넓어 누출 시 특히 위험해요. 가벼워 위로 모이니 환기는 위쪽이 중요해요.',memo:'수소는 4에서 75, 넓고 가볍다!'},
+ {id:'e36',ch:'elec',q:'안전모 종류 A·B·E의 차이는?',a:['A 낙하·충격, B 낙하+감전, E 감전 전용(고압)'],teach:'A형은 물체 낙하·충격용, B형은 낙하에 감전 방지까지, E형은 고압 감전 방지 전용이에요. 전기 작업은 B나 E를 써요.',memo:'A충격 B둘다 E감전!'}
+
+];
+const ALL=cards.concat(CALC);
+let done=[];try{done=JSON.parse(safeStore.getItem('gasGameDone')||'[]')||[]}catch(e){done=[]}
+let stage='gc1', queue=[], qi=0, hintLv=0, wrong=0;
+const PARTS={gas:{name:'🔥 가스기능사편',chs:['gc1','gc2','gc3','gc4'],color:'#145a32',desc:'가스 성질·용기·설비·안전 기준 80장'},
+ safe:{name:'🦺 산업안전산업기사편',chs:['sc1','sc2','sc3','sc4'],color:'#7b241c',desc:'재해예방·인간공학·기계건설·전기화학 82장'},
+ elec:{name:'⚡ 전기기사편',chs:['elec'],color:'#7d6608',desc:'전기 실기 계산·정전작업·수변전·기기 종류 38개'}};
+let modeLabel='',examMode=false,examEnd=0,timerInt=null,questStart=0;
+let store={};try{store=JSON.parse(safeStore.getItem('gasGameV2')||'{}')||{}}catch(e){store={}}
+store=Object.assign({score:0,streak:0,lastDay:'',wrongNote:{},srs:{},fav:[],badges:[],stats:{},sound:true,vibe:true,viewMode:'third',tts:false,timerMode:false,lastStage:'gc1',combo:0,bestCombo:0},store);
+function saveStore(){try{safeStore.setItem('gasGameV2',JSON.stringify(store))}catch(e){}}
+function partOf(c){for(const k in PARTS)if(PARTS[k].chs.includes(c.ch))return k;return'gas';}
+function partCards(k){return ALL.filter(c=>PARTS[k].chs.includes(c.ch));}
+function level(){return Math.floor(store.score/500)+1;}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function touchStreak(){const t=todayStr();if(store.lastDay===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);store.streak=(store.lastDay===y)?store.streak+1:1;store.lastDay=t;saveStore();}
+function beep(ok){if(!store.sound)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());if(ctx.state==='suspended')ctx.resume();
+ const tone=(f,t0,d,type,g0)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,ctx.currentTime+t0);g.gain.setValueAtTime(0,ctx.currentTime+t0);g.gain.linearRampToValueAtTime(g0||.09,ctx.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t0+d);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t0);o.stop(ctx.currentTime+t0+d+.05);};
+ if(ok==='click'){tone(660,0,.07,'triangle',.05);}
+ else if(ok){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28,'triangle',.09));tone(1319,.38,.4,'sine',.06);}
+ else{tone(220,0,.25,'sawtooth',.05);tone(165,.14,.35,'sawtooth',.05);}}catch(_){}}
+const HAPTIC={tap:12,step:8,switch:[18,30,18],valve:10,arrive:[25,45,25],success:[35,45,35,45,90],fail:[70,45,70],alarm:[90,60,90,60,140],warn:[45,40,45]};
+let lastHaptic=0;
+function haptic(kind){if(!store.vibe||!navigator.vibrate)return;const now=performance.now();if(kind==='step'&&now-lastHaptic<420)return;if(kind==='valve'&&now-lastHaptic<90)return;lastHaptic=now;try{navigator.vibrate(HAPTIC[kind]||kind);}catch(_){}}
+function buzz(p){haptic(p);}
+function speak(t){if(!store.tts||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.speak(u);}
+function speakNow(t){if(!window.speechSynthesis){alert('이 기기는 음성 읽기를 지원하지 않아요.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.speak(u);}
+
+// ---------- v7 fun engine: combo / confetti / toast / character reaction ----------
+let sessionOk=0,sessionTry=0,lastGainInfo='',jumpUntil=0,spinUntil=0;
+function toast(msg,ms){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms||2200);}
+function comboHud(){const el=$('comboHud');if(!el)return;if(store.combo>=2){el.textContent='🔥 '+store.combo+'콤보!'+(store.combo>=5?' 대단해요!':'');el.classList.add('on');}else el.classList.remove('on');}
+const confettiParts=[];let confettiRunning=false;
+function confetti(n){const cv=$('confetti');if(!cv)return;cv.width=innerWidth;cv.height=innerHeight;const ctx=cv.getContext('2d');
+ const colors=['#f1c40f','#2ecc71','#3498db','#e74c3c','#ff7b00','#9b59b6','#fff'];
+ for(let i=0;i<(n||70);i++)confettiParts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.5,y:innerHeight*.32,vx:(Math.random()-.5)*11,vy:-Math.random()*11-4,g:.32,s:5+Math.random()*7,c:colors[i%colors.length],r:Math.random()*Math.PI,vr:(Math.random()-.5)*.35,life:90+Math.random()*50});
+ if(confettiRunning)return;confettiRunning=true;
+ (function step(){ctx.clearRect(0,0,cv.width,cv.height);
+  for(let i=confettiParts.length-1;i>=0;i--){const q=confettiParts[i];q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;q.r+=q.vr;q.life--;
+   if(q.life<=0||q.y>innerHeight+20){confettiParts.splice(i,1);continue;}
+   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.r);ctx.fillStyle=q.c;ctx.fillRect(-q.s/2,-q.s/2,q.s,q.s*.62);ctx.restore();}
+  if(confettiParts.length)requestAnimationFrame(step);else{confettiRunning=false;ctx.clearRect(0,0,cv.width,cv.height);}})();}
+function floatScore(txt){const d=document.createElement('div');d.className='floatScore';d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),1450);}
+function screenShake(){document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),500);}
+function fanfare(){if(!store.sound)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());if(ctx.state==='suspended')ctx.resume();
+ const tone=(f,t0,d,type,g0)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,ctx.currentTime+t0);g.gain.setValueAtTime(0,ctx.currentTime+t0);g.gain.linearRampToValueAtTime(g0||.1,ctx.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t0+d);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t0);o.stop(ctx.currentTime+t0+d+.05);};
+ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.13,.34,'triangle',.1));tone(262,0,.9,'sine',.06);tone(392,.26,.7,'sine',.05);}catch(_){}}
+function setConfidence(sure){const c=cur();if(!c)return;const s=store.srs[c.id]||{iv:1};
+ if(sure){s.iv=Math.min(30,Math.max(3,(s.iv||1)*2));toast('💪 확실해요! 복습 간격을 '+s.iv+'일로 늘렸어요.');}
+ else{s.iv=1;store.wrongNote[c.id]=(store.wrongNote[c.id]||0)+1;toast('🤔 헷갈리는 건 내일 다시 복습하게 넣었어요.');}
+ s.due=Date.now()+s.iv*864e5;store.srs[c.id]=s;saveStore();haptic('tap');}
+function recallHide(){const t=$('teach');if(!t)return;const on=t.classList.toggle('recallBlur');
+ toast(on?'🧠 답을 가렸어요. 머릿속으로 떠올린 뒤 다시 눌러 확인하세요.':'👀 답을 다시 보여줘요.',2600);}
+
+function record(c,ok){store.chStats=store.chStats||{};const cs=store.chStats[c.ch]=store.chStats[c.ch]||{try:0,ok:0};cs.try++;if(ok)cs.ok++;const pk=partOf(c);store.stats[pk]=store.stats[pk]||{try:0,ok:0};store.stats[pk].try++;if(ok)store.stats[pk].ok++;
+ sessionTry++;
+ if(ok){sessionOk++;const firstTry=(wrong===0);
+  store.combo=firstTry?(store.combo||0)+1:0;store.bestCombo=Math.max(store.bestCombo||0,store.combo);
+  const base=Math.max(30,100-hintLv*15-wrong*10);
+  const comboBonus=Math.min(Math.max(store.combo-1,0),10)*10;
+  const secs=(Date.now()-questStart)/1000;const speedBonus=(firstTry&&secs<25)?20:(firstTry&&secs<45)?10:0;
+  const gain=base+comboBonus+speedBonus;store.score+=gain;delete store.wrongNote[c.id];
+  lastGainInfo='기본 '+base+'점'+(comboBonus?' + 🔥콤보 '+comboBonus+'점':'')+(speedBonus?' + ⚡빠른 판단 '+speedBonus+'점':'');
+  const s=store.srs[c.id]||{iv:0};s.iv=Math.min(30,(s.iv||0)*2+1);s.due=Date.now()+s.iv*864e5;store.srs[c.id]=s;
+  touchStreak();checkBadges();saveStore();comboHud();return gain;}
+ else{if(store.combo>=3)toast('💔 '+store.combo+'콤보가 끊겼어요. 다음 문제부터 다시 쌓아 봐요!');
+  store.combo=0;comboHud();store.wrongNote[c.id]=(store.wrongNote[c.id]||0)+1;store.srs[c.id]={iv:0,due:Date.now()};
+  touchStreak();checkBadges();saveStore();return 0;}}
+function checkBadges(){const add=(id,name)=>{if(!store.badges.includes(id)){store.badges.push(id);setTimeout(()=>alert('🏅 배지 획득! '+name),350);}};
+ if(done.length>=1)add('first','첫 점검 완료');if(done.length>=30)add('d30','30장 외움');if(done.length>=80)add('d80','80장 외움');
+ if(done.length>=160)add('d160','단답카드 160장 완주');if(store.streak>=3)add('s3','3일 연속 학습');if(store.streak>=7)add('s7','7일 연속 학습');
+ if(level()>=5)add('lv5','레벨 5 달성');if(store.score>=3000)add('sc3000','3,000점 달성');}
+function variant(c){c=Object.assign({},c);const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ if(c.id==='e1'){const p=r(40,95),s=100;c.q='역률 계산: 유효전력 '+p+'kW, 피상전력 100kVA이면 역률은 몇 %?';c.ans=p;c.teach='역률은 실제로 일하는 비율이에요. '+p+'÷100×100='+p+'%.';}
+ if(c.id==='e5'){const m=r(1,4),a=60*m/2,b=80*m/2;c.q='피상전력 계산: 유효 '+a+'kW, 무효 '+b+'kvar이면 피상전력은 몇 kVA?';c.ans=Math.hypot(a,b);c.teach='√('+a+'²+'+b+'²)='+c.ans+'kVA예요.';}
+ if(c.id==='e9'){const v=[100,200,220][r(0,2)],i=r(2,20);c.q='전력 계산: 전압 '+v+'V, 전류 '+i+'A, 역률 1이면 전력은 몇 W?';c.ans=v*i;c.teach=v+'×'+i+'×1='+(v*i)+'W예요.';}
+ if(c.id==='e10'){const rr=[10,20,25,50][r(0,3)],i=r(2,12);c.q='옴의 법칙: 전압 '+(rr*i)+'V, 저항 '+rr+'Ω이면 전류는 몇 A?';c.ans=i;c.teach=(rr*i)+'÷'+rr+'='+i+'A예요.';}
+ if(c.id==='e6'){const a=r(10,90);c.q='가스 통풍능력 계산: 바닥면적 '+a+'㎡이면 필요 통풍능력은 몇 ㎥/min? (면적×0.5)';c.ans=a*0.5;c.teach=a+'×0.5='+(a*0.5)+'㎥/min이에요.';}
+ if(c.id==='e7'){const p=r(1,5),sv=r(1,5);c.q='위험성평가 계산: 가능성 '+p+' × 중대성 '+sv+' = 위험도는?';c.ans=p*sv;c.teach=p+'×'+sv+'='+(p*sv)+'점, 큰 것부터 먼저 조치해요.';}
+ return c;}
+function startQueue(list,label,exam){if(!list.length){alert('아직 해당 카드가 없어요. 먼저 퀘스트를 풀어 보세요.');return;}
+ queue=list.map(variant);qi=0;modeLabel=label;examMode=!!exam;$('menu').style.display='none';
+ if(exam){examEnd=Date.now()+10*60*1000;startTimer();}
+ const st=stations[queue[0].ch];player.position.set(st.x,0,Math.min(54,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
+function startPart(k){const list=partCards(k).filter(c=>!done.includes(c.id));startQueue(list.length?list:partCards(k),PARTS[k].name);}
+function startToday(){const t=todayStr();let seed=0;for(const ch of t)seed+=ch.charCodeAt(0);
+ const pool=ALL.slice().sort((a,b)=>((seed+a.id.charCodeAt(1))%97)-((seed+b.id.charCodeAt(1))%97));
+ startQueue(pool.slice(0,5),'📅 오늘의 퀘스트 5장');}
+function startWrong(){startQueue(ALL.filter(c=>store.wrongNote[c.id]),'📕 오답 노트');}
+function startSrs(){const now=Date.now();startQueue(ALL.filter(c=>store.srs[c.id]&&store.srs[c.id].due<=now),'🔁 간격 반복 복습');}
+function startFav(){startQueue(ALL.filter(c=>store.fav.includes(c.id)),'⭐ 즐겨찾기');}
+function startExam(k){const pool=partCards(k).slice().sort(()=>Math.random()-.5).slice(0,20);startQueue(pool,'📝 시험 모드 · '+PARTS[k].name+' 20문항 10분',true);}
+function toggleFav(id,rerender){const i=store.fav.indexOf(id);i>=0?store.fav.splice(i,1):store.fav.push(id);saveStore();if(rerender)renderQuest(false);else alert(store.fav.includes(id)?'⭐ 즐겨찾기에 넣었어요.':'즐겨찾기에서 뺐어요.');}
+function askGrum(){const c=cur();if(!c)return;const t='구름아, 이 문제 쉽게 설명해줘. 문제: '+c.q+' 정답: '+answerText(c)+(c.memo?' 암기법: '+c.memo:'')+' 왜 그런지, 헷갈리는 점, 외우는 법까지 알려줘.';
+ const done2=()=>{const f=$('feedback');if(f)f.innerHTML='<div class="resultBox">☁️ 구름이에게 보낼 문장을 복사했어요. 구름 앱 대화창에 붙여넣으면 돼요.<br><textarea readonly style="width:100%;height:76px;margin-top:8px" onclick="this.select()">'+esc(t)+'</textarea></div>';};
+ if(navigator.share){navigator.share({text:t}).then(done2).catch(()=>{if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});done2();});}
+ else{if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});done2();}}
+
+function startTimer(){clearInterval(timerInt);const b=$('timerBadge');b.style.display='block';
+ timerInt=setInterval(()=>{const left=examMode?examEnd-Date.now():(questStart?60000-(Date.now()-questStart):0);
+  if(left<=0){b.textContent='⏰ 시간 종료!';clearInterval(timerInt);if(examMode){examMode=false;alert('시험 시간이 끝났어요. 메뉴에서 통계를 확인해 보세요.');openMenu();}return;}
+  const sec=Math.ceil(left/1000);b.textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');},500);}
+function stopTimer(){clearInterval(timerInt);$('timerBadge').style.display='none';}
+// ---------- 3D ----------
+if(!window.THREE){window.__bootFail('3D 엔진(Three.js)을 불러오지 못했어요.');throw new Error('THREE missing');}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fc3e8);scene.fog=new THREE.Fog(0xbcd9ee,95,230);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,300);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+document.getElementById('c').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd8ecff,0x5a6b52,.85));scene.add(new THREE.AmbientLight(0xffffff,.18));
+const sun=new THREE.DirectionalLight(0xfff2d8,1.05);sun.position.set(45,65,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;sun.shadow.camera.far=180;scene.add(sun);
+const colliders=[];
+function box(x,z,w,d,h,color,y){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color}));m.position.set(x,(y!==undefined?y:h/2),z);m.castShadow=m.receiveShadow=true;scene.add(m);if(h>1)colliders.push({x1:x-w/2-.45,x2:x+w/2+.45,z1:z-d/2-.45,z2:z+d/2+.45});return m;}
+function cyl(x,z,r,h,color){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),new THREE.MeshStandardMaterial({color}));m.position.set(x,h/2,z);m.castShadow=true;scene.add(m);colliders.push({x1:x-r-.45,x2:x+r+.45,z1:z-r-.45,z2:z+r+.45});return m;}
+function label(text,x,y,z,scale){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const g=cv.getContext('2d');g.fillStyle='rgba(5,20,35,.85)';g.beginPath();g.roundRect(6,14,500,68,18);g.fill();g.fillStyle='#fff';g.font='bold 34px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,50);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.position.set(x,y,z);sp.scale.set(11*(scale||1),2.06*(scale||1),1);scene.add(sp);return sp;}
+(function(){const cv=document.createElement('canvas');cv.width=64;cv.height=512;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#3d7dc4');gr.addColorStop(.55,'#8fc3e8');gr.addColorStop(1,'#e8f3fa');g.fillStyle=gr;g.fillRect(0,0,64,512);const sky=new THREE.Mesh(new THREE.SphereGeometry(260,24,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.BackSide,fog:false}));scene.add(sky);})();
+const ground=(function(){const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');g.fillStyle='#8d979c';g.fillRect(0,0,512,512);for(let i=0;i<9000;i++){g.fillStyle='rgba('+(90+Math.random()*70|0)+','+(100+Math.random()*70|0)+','+(105+Math.random()*70|0)+',.35)';g.fillRect(Math.random()*512,Math.random()*512,2,2);}g.strokeStyle='rgba(60,70,75,.55)';g.lineWidth=3;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,512);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(512,i*128);g.stroke();}const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(16,16);tx.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.MeshStandardMaterial({map:tx,roughness:.95,metalness:0}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;scene.add(m);const grass=new THREE.Mesh(new THREE.PlaneGeometry(520,520),new THREE.MeshStandardMaterial({color:0x5d8a4e,roughness:1}));grass.rotation.x=-Math.PI/2;grass.position.y=-.05;grass.receiveShadow=true;scene.add(grass);return m;})();
+// roads
+box(0,0,130,7,.06,0x555f66,.03);box(0,0,7,130,.06,0x555f66,.03);
+// zones + buildings/props
+const stations={};
+Object.keys(CHAPTERS).forEach(ch=>{const [name,x,z,col]=CHAPTERS[ch];
+ const pad=(function(){const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='#'+new THREE.Color(col).multiplyScalar(.5).getHexString();g.fillRect(0,0,256,256);for(let i=0;i<2600;i++){g.fillStyle='rgba(255,255,255,'+(Math.random()*.09)+')';g.fillRect(Math.random()*256,Math.random()*256,2,2);}g.save();g.beginPath();g.rect(0,0,256,256);g.clip();g.fillStyle='#f7dc1f';for(let x=-256;x<256;x+=36){g.save();g.translate(x,0);g.rotate(Math.PI/4);g.fillRect(0,-20,18,60);g.fillRect(0,216,18,60);g.restore();}g.restore();g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=10;g.strokeRect(5,5,246,246);const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;return new THREE.Mesh(new THREE.PlaneGeometry(26,24),new THREE.MeshStandardMaterial({map:tx,roughness:.92}));})();pad.rotation.x=-Math.PI/2;pad.position.set(x,.02,z);pad.receiveShadow=true;scene.add(pad);
+ label(name,x,7.5,z-10,.95);
+ box(x-8,z-6,7,6,5,0xdfe6ea);box(x+8,z-6,7,6,4,0xc9d4dc); // buildings (collide)
+ cyl(x-8,z+5,2.2,6,0xe8eef2);cyl(x+8,z+6,1.6,4.5,0xf0c040); // tanks
+ box(x,z+8,5,2.4,2.2,0x7f8c8d); // equipment
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.25,24),new THREE.MeshBasicMaterial({color:0xf1c40f}));st.position.set(x,.14,z);scene.add(st);
+ stations[ch]={x,z,pad:st};
+});
+label('🏭 가스 충전소',-34,10,-38,1.1);label('⚡ 수변전 설비',0,9,10,1.1);label('🏗 건설·공장',34,10,-38,1.1);
+
+// ---------- detailed site props (quality pass) ----------
+function mesh(geo,color,x,y,z,ry){const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.castShadow=m.receiveShadow=true;scene.add(m);return m;}
+function pipe(x1,z1,x2,z2,y,r,color){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz);const m=mesh(new THREE.CylinderGeometry(r||.16,r||.16,len,12),color||0xb8c4cc,(x1+x2)/2,y||1.1,(z1+z2)/2);m.rotation.z=Math.PI/2;m.rotation.y=-Math.atan2(dz,dx);return m;}
+function valve(x,z,color){pipe(x,z,x,z+0.01,1.15,.12,0x8a979f);const t=mesh(new THREE.TorusGeometry(.34,.07,10,24),color||0xc0392b,x,1.55,z);t.rotation.x=Math.PI/2.4;return t;}
+function gasCyl(x,z,color){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,1.5,16),new THREE.MeshStandardMaterial({color}));b.position.y=.75;b.castShadow=true;g.add(b);const cap=new THREE.Mesh(new THREE.SphereGeometry(.34,16,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color}));cap.position.y=1.5;g.add(cap);const v=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.28,10),new THREE.MeshStandardMaterial({color:0xd9b23a}));v.position.y=1.92;g.add(v);g.position.set(x,0,z);scene.add(g);return g;}
+function building(x,z,w,d,h,color,sign){box(x,z,w,d,h,color);box(x,z+d/2+.06,w*.92,.12,.9,0x2e4a5e,h-.7);for(let i=-1;i<=1;i++)box(x+i*w/3.4,z+d/2+.08,1.15,.1,1.25,0x9fd4ef,h/2+.4);box(x,z,w+.7,d+.7,.28,0x5d6d7e,h+.14);if(sign)label(sign,x,h+1.5,z,.72);}
+function hTank(x,z,color,sign){const t=mesh(new THREE.CylinderGeometry(1.9,1.9,8.5,24),color,x,2.35,z);t.rotation.z=Math.PI/2;[-3.4,3.4].forEach(o=>{const cap=mesh(new THREE.SphereGeometry(1.9,20,14),color,x+o*1.18,2.35,z);cap.scale.x=.45;box(x+o,z,1.1,2.8,1.1,0x7f8c8d);});colliders.push({x1:x-5.2,x2:x+5.2,z1:z-2.35,z2:z+2.35});pipe(x,z+1.9,x,z+5,1.0,.18,0xd9b23a);valve(x+1.6,z+3.4,0xc0392b);if(sign)label(sign,x,5.6,z,.8);}
+function truck(x,z,ry){const g=new THREE.Group();const bed=new THREE.Mesh(new THREE.BoxGeometry(7.6,.5,2.5),new THREE.MeshStandardMaterial({color:0x34495e}));bed.position.y=1.05;bed.castShadow=true;g.add(bed);const cab=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.1,2.4),new THREE.MeshStandardMaterial({color:0x2471a3}));cab.position.set(4.7,1.75,0);cab.castShadow=true;g.add(cab);const glass=new THREE.Mesh(new THREE.BoxGeometry(.14,1.0,2.0),new THREE.MeshStandardMaterial({color:0xaed6f1}));glass.position.set(5.78,2.15,0);g.add(glass);[[-2.7,-1.25],[-2.7,1.25],[2.6,-1.25],[2.6,1.25],[4.8,-1.25],[4.8,1.25]].forEach(w=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.34,18),new THREE.MeshStandardMaterial({color:0x1b1b1b}));wh.rotation.x=Math.PI/2;wh.position.set(w[0],.52,w[1]);g.add(wh);});const cols=[0x27ae60,0xf1c40f,0xe67e22,0xecf0f1,0x935116,0x2471a3];cols.forEach((c,i)=>{const cc=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,1.7,14),new THREE.MeshStandardMaterial({color:c}));cc.position.set(-3+i*1.05,2.15,i%2?.55:-.55);cc.castShadow=true;g.add(cc);});g.position.set(x,0,z);g.rotation.y=ry||0;scene.add(g);colliders.push({x1:x-5.8,x2:x+5.8,z1:z-1.9,z2:z+1.9});return g;}
+function transformer(x,z){box(x,z,5.4,3.6,3.6,0x3f6b5c);for(let i=0;i<7;i++)box(x-2.4+i*.8,z+1.95,.28,.16,3.0,0x2f5245,1.8);[-1.7,0,1.7].forEach(o=>{cyl(x+o,z,0.16,1.7,0x8e5b33).position.y=4.45;mesh(new THREE.SphereGeometry(.3,12,10),0xc0c8ce,x+o,5.45,z);});label('변압기',x,6.6,z,.72);}
+function breaker(x,z,sign){box(x,z,1.5,1.5,2.7,0x707b7c);cyl(x,z,.15,2.0,0x8e5b33).position.y=3.7;box(x,z,2.6,.22,.22,0xb03a2e,4.55);label(sign,x,5.9,z,.66);}
+function crane(x,z){box(x,z,.7,.7,13,0xf39c12,6.5);box(x+4.6,z,10,.55,.55,0xf39c12,12.6);mesh(new THREE.CylinderGeometry(.05,.05,4.6,8),0x333333,x+8.6,10.3,z);box(x+8.6,z,1.5,1.5,1.1,0x95a5a6,7.2);label('건설 현장',x+2,14.6,z,.8);}
+function scaffold(x,z){for(let i=0;i<4;i++){pipe(x-3+i*2,z,x-3+i*2,z,3.4,.07,0xbdc3c7);pipe(x-3,z,x+3,z,1.2+i*1.05,.06,0xbdc3c7);}box(x,z,6.6,1.5,.18,0xc9a06a,3.55);box(x,z,6.6,.16,.55,0xe67e22,4.35);}
+function tree(x,z){cyl(x,z,.24,1.8,0x7a4a21);mesh(new THREE.SphereGeometry(1.55,16,12),0x2e7d46,x,3.1,z);mesh(new THREE.SphereGeometry(1.05,14,10),0x3d9b5a,x+.9,3.9,z+.3);}
+function cone(x,z){mesh(new THREE.ConeGeometry(.42,.95,16),0xe65c1e,x,.48,z);box(x,z,.85,.85,.1,0xd35400,.05);}
+// roads markings + fences + trees + clouds
+for(let i=-58;i<=58;i+=6){box(i,0,3,.28,.05,0xf7dc1f,.07);box(0,i,.28,3,.05,0xf7dc1f,.07);}
+[[-52,-48],[-14,-48],[14,-48],[52,-48],[-52,48],[-14,48],[14,48],[52,48],[-58,0],[58,0]].forEach(t=>tree(t[0],t[1]));
+for(let i=0;i<9;i++){const cl=new THREE.Group();[0,1,2].forEach(j=>{const s=new THREE.Mesh(new THREE.SphereGeometry(2.4-j*.5,14,10),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.92}));s.position.set(j*2.2-2,j*.35,0);cl.add(s);});cl.position.set(-55+i*14,30+(i%3)*4,-45+(i%4)*22);scene.add(cl);}
+// distant hills + tree line for depth
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const hill=mesh(new THREE.ConeGeometry(26+((i*37)%18),13+((i*23)%9),7),i%2?0x6f9a63:0x5d8a58,Math.cos(a)*150,4,Math.sin(a)*150);hill.castShadow=false;hill.receiveShadow=false;}
+for(let i=0;i<36;i++){const a=i/36*Math.PI*2+.1;tree(Math.cos(a)*(74+(i%3)*5),Math.sin(a)*(74+(i%4)*5));}
+const sunDisc=new THREE.Mesh(new THREE.CircleGeometry(9,32),new THREE.MeshBasicMaterial({color:0xfff6c9,fog:false}));sunDisc.position.set(120,95,-170);sunDisc.lookAt(0,10,0);scene.add(sunDisc);
+// zone-specific dressing
+building(-42,-36,9,7,6,0xe8eef2,'가스 관리동');hTank(-25,-34,0xf4f6f7,'LPG 저장탱크');
+[0x27ae60,0xf1c40f,0xe67e22,0xecf0f1,0x935116,0x2471a3].forEach((c,i)=>gasCyl(-43+i*1.35,-17,c));
+label('용기 도색 베이',-39.6,3.4,-17,.78);truck(-30,-13,0);
+building(-42,-4,9,7,5.5,0xdfe9f2,'충전실');pipe(-37,-4,-27,-4,1.25,.2,0xd9b23a);valve(-32,-4,0xc0392b);hTank(-25,8,0xf9e79f,'저장탱크');
+building(-42,27,9,7,6,0xe6eef5,'압축기실');cyl(-27,27,1.7,5,0x85c1e9);cyl(-23.5,27,1.25,4,0xf5b041);pipe(-37,27,-25,27,1.4,.18,0xb8c4cc);label('정압기·계측',-30,6.8,27,.78);
+building(-9,-41,10,7,6,0xefe6f7,'안전관리동');box(8,-40,11,.5,2.3,0xb03a2e,1.15);label('방호벽',8,3.6,-40,.72);[[-6,-27],[6,-27]].forEach(c=>cone(c[0],c[1]));
+building(25,-36,10,7,6,0xfdebd0,'안전교육장');scaffold(43,-33);label('보호구·표지',34,4.2,-17,.78);
+[0xf1c40f,0xe67e22,0x2471a3].forEach((c,i)=>gasCyl(27+i*1.5,-15,c));
+building(25,-4,9,7,5.5,0xf9ebea,'위험성평가실');box(43,2,6,4,3.2,0xaab7b8);label('설비 점검',43,5.2,2,.72);
+crane(29,27);scaffold(45,34);building(24,40,9,7,5.5,0xfef9e7,'기계·건설');
+transformer(-8,38);breaker(6,34,'차단기 CB');breaker(10,38,'단로기 DS');building(11,45,9,6,5,0xe8daef,'화학설비실');
+transformer(-9,-8);breaker(7,-9,'차단기 CB');breaker(10,-4,'단로기 DS');building(9,8,9,6,5.2,0xfdf2e9,'수변전실');
+pipe(-6,-8,7,-8,4.6,.1,0x555555);pipe(7,-9,10,-4,4.6,.1,0x555555);
+[[-16,14],[16,14],[-16,-14],[16,-14]].forEach(c=>cone(c[0],c[1]));
+
+
+// ---------- animated facility props / quality detail ----------
+const animFans=[],animBeacons=[],steamPuffs=[];let factoryRunUntil=0;
+function fanUnit(x,y,z,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;
+ const ringM=new THREE.Mesh(new THREE.TorusGeometry(1.05,.12,10,28),new THREE.MeshStandardMaterial({color:0x34495e}));g.add(ringM);
+ const blades=new THREE.Group();for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.34,1.75,.08),new THREE.MeshStandardMaterial({color:0xaed6f1}));b.rotation.z=i*Math.PI*2/5;const holder=new THREE.Group();holder.rotation.z=i*Math.PI*2/5;b.position.y=.48;holder.add(b);blades.add(holder);}
+ const hub=new THREE.Mesh(new THREE.SphereGeometry(.3,14,10),new THREE.MeshStandardMaterial({color:0x2471a3}));blades.add(hub);g.add(blades);scene.add(g);animFans.push(blades);return g;}
+function beacon(x,y,z){const m=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10),new THREE.MeshBasicMaterial({color:0xe74c3c}));m.position.set(x,y,z);scene.add(m);animBeacons.push(m);return m;}
+function lampPost(x,z){cyl(x,z,.12,4.6,0x34495e);const s=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10),new THREE.MeshBasicMaterial({color:0xfff3b0}));s.position.set(x,4.85,z);scene.add(s);}
+function stripeBarrier(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(1.1,.55,.22),new THREE.MeshStandardMaterial({color:i%2?0xffffff:0xe67e22}));b.position.set(i*1.12-2.24,.75,0);b.castShadow=true;g.add(b);}scene.add(g);colliders.push({x1:x-2.9,x2:x+2.9,z1:z-.6,z2:z+.6});}
+// fans on zone buildings, beacons, lamps, barriers, solar panels
+Object.keys(CHAPTERS).forEach(ch=>{const [name,x,z]=CHAPTERS[ch];fanUnit(x-8,3.2,z-2.8,0);fanUnit(x+8,2.7,z-2.8,0);beacon(x,5.6,z+8);lampPost(x-11,z+9);lampPost(x+11,z+9);});
+[[-18,-18],[18,-18],[-18,18],[18,18],[0,-18],[0,18]].forEach(p=>stripeBarrier(p[0],p[1],0));
+[[-52,20],[52,-20],[-52,-20],[52,20]].forEach(p=>{const sp=box(p[0],p[1],7,4,.25,0x1a5276,2.2);sp.rotation.x=-.5;box(p[0],p[1],.35,.35,2.2,0x5d6d7e,1.1);label('태양광',p[0],4.6,p[1],.6);});
+
+// ---------- 현장 묘사 강화: 표지·게시판·계측기·배관 흐름·소품 ----------
+const flowArrows=[];
+function signBoard(lines,x,z,ry,w,h,bg,fg){const cv=document.createElement('canvas');cv.width=512;cv.height=320;const g=cv.getContext('2d');
+ g.fillStyle=bg||'#fdfefe';g.fillRect(0,0,512,320);g.strokeStyle=fg||'#b03a2e';g.lineWidth=18;g.strokeRect(9,9,494,302);
+ g.fillStyle=fg||'#b03a2e';g.textAlign='center';g.textBaseline='middle';
+ lines.forEach((ln,i)=>{g.font='bold '+(i===0?64:44)+'px sans-serif';g.fillText(ln,256,80+i*78);});
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w||4.4,h||2.75),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));
+ m.position.set(x,(h||2.75)/2+.9,z);m.rotation.y=ry||0;scene.add(m);
+ const post=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.1,8),new THREE.MeshStandardMaterial({color:0x5d6d7e}));
+ post.position.set(x,.55,z);scene.add(post);return m;}
+function gauge(x,y,z,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;
+ const face=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.12,24),new THREE.MeshBasicMaterial({color:0xfdfefe}));face.rotation.x=Math.PI/2;g.add(face);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.42,.06,8,28),new THREE.MeshStandardMaterial({color:0x2c3e50}));g.add(rim);
+ const needle=new THREE.Mesh(new THREE.BoxGeometry(.05,.34,.03),new THREE.MeshBasicMaterial({color:0xc0392b}));needle.position.set(.08,.1,.09);needle.rotation.z=-.7;g.add(needle);
+ scene.add(g);return g;}
+function flowPipe(x1,z1,x2,z2,y){pipe(x1,z1,x2,z2,y||1.05,.17,0xd9b23a);
+ const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),n=Math.max(2,Math.floor(len/3));
+ for(let i=0;i<n;i++){const a=new THREE.Mesh(new THREE.ConeGeometry(.3,.8,12),new THREE.MeshBasicMaterial({color:0x2ecc71}));
+  a.rotation.z=-Math.PI/2;a.rotation.y=-Math.atan2(dz,dx);
+  a.userData={x1,z1,dx:dx/len,dz:dz/len,len,off:i/n,y:(y||1.05)+.55};
+  scene.add(a);flowArrows.push(a);}}
+// 안전 표지판 (현장 곳곳)
+signBoard(['⚠ 고압주의','22,900V · 접근 금지'],-14,-8,Math.PI/2);
+signBoard(['🔥 화기엄금','가스 충전소'],-38,-22,0);
+signBoard(['⛑ 안전모 착용','보호구 없이 출입 금지'],28,-20,0);
+signBoard(['🚭 금연','흡연구역 외 금지'],-20,16,Math.PI/2);
+signBoard(['🟢 비상구','대피로 →'],16,20,-Math.PI/2,4.4,2.75,'#145a32','#ffffff');
+signBoard(['📋 작업 절차','차단→단로→검전→접지'],14,2,-Math.PI/2);
+signBoard(['🧯 소화기 위치','E급 화재는 CO2'],12,42,0);
+signBoard(['🏃 비상 집합장소','사고 시 이곳으로'],44,44,0,4.4,2.75,'#145a32','#ffffff');
+// 작업 절차 게시판 (구역 입구)
+Object.keys(CHAPTERS).forEach(ch=>{const [name,x,z]=CHAPTERS[ch];
+ signBoard(['📋 '+name.split('·')[1].trim(),'점검 전 보호구 확인','이상 시 즉시 보고'],x-11,z+11,0,4.8,3,'#fdfefe','#1a5276');});
+// 계측기 눈금 (탱크·설비 앞)
+gauge(-25,2.6,-29.6,0);gauge(-25,2.6,12.6,0);gauge(-32,1.9,-2.6,0);gauge(-30,2.2,24.6,0);
+gauge(6,2.2,31.6,0);gauge(7,2.2,-11.6,0);gauge(-8,2.4,35.6,0);gauge(-9,2.4,-10.6,0);
+label('압력계',-25,3.9,-29.6,.55);label('계측반',-30,3.5,24.6,.55);
+// 배관 흐름 화살표 (가스 흐름 방향)
+flowPipe(-37,-4,-27,-4,1.25);flowPipe(-37,27,-25,27,1.4);flowPipe(-25,-30,-25,-18,1.0);
+flowPipe(-6,-8,7,-8,4.6);flowPipe(7,-9,10,-4,4.6);
+// 현장 소품: 드럼통, 팔레트, 지게차, 소화전, 비상샤워, 콘덴서 뱅크
+[[-48,-26],[-46.6,-26],[-47.3,-24.6],[48,14],[49.4,14],[-48,36]].forEach(p=>{cyl(p[0],p[1],.55,1.35,0x2471a3);});
+label('드럼 보관소',-47.3,2.6,-25.3,.6);
+[[20,-30],[22.2,-30],[-20,44]].forEach(p=>{box(p[0],p[1],2,1.6,.18,0xc9a06a,.09);box(p[0],p[1],1.7,1.3,1.1,0xd5c6a0,.73);});
+(function forklift(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;
+ const bodyF=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.1,1.5),new THREE.MeshStandardMaterial({color:0xf39c12}));bodyF.position.y=.85;bodyF.castShadow=true;g.add(bodyF);
+ const cabF=new THREE.Mesh(new THREE.BoxGeometry(1.3,1.5,1.4),new THREE.MeshStandardMaterial({color:0x2c3e50}));cabF.position.set(-.3,2.1,0);g.add(cabF);
+ [-0.62,0.62].forEach(o=>{const mast=new THREE.Mesh(new THREE.BoxGeometry(.16,3.4,.16),new THREE.MeshStandardMaterial({color:0x5d6d7e}));mast.position.set(1.5,1.7,o);g.add(mast);
+  const fork=new THREE.Mesh(new THREE.BoxGeometry(1.6,.09,.24),new THREE.MeshStandardMaterial({color:0x95a5a6}));fork.position.set(2.3,.12,o);g.add(fork);});
+ [[-0.9,-0.78],[-0.9,0.78],[0.95,-0.78],[0.95,0.78]].forEach(w=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.3,16),new THREE.MeshStandardMaterial({color:0x1b1b1b}));wh.rotation.x=Math.PI/2;wh.position.set(w[0],.42,w[1]);g.add(wh);});
+ scene.add(g);colliders.push({x1:x-2.2,x2:x+2.2,z1:z-1.4,z2:z+1.4});label('지게차',x,4.4,z,.6);})(-18,-20,.5);
+cyl(14,44,.32,1.1,0xc0392b);label('소화전',14,2.2,44,.6);
+(function shower(x,z){cyl(x,z,.12,2.6,0x27ae60);const head=new THREE.Mesh(new THREE.CylinderGeometry(.45,.2,.3,14),new THREE.MeshStandardMaterial({color:0x27ae60}));head.position.set(x,2.75,z);scene.add(head);label('비상샤워',x,3.9,z,.6);})(-14,30);
+box(3,14,4.4,1.6,2.4,0x5d6d7e);[1.2,3,4.8].forEach(x=>cyl(x,14,.42,1.5,0x2471a3));label('콘덴서 뱅크',3,4.1,14,.68);
+box(-3,14,3.6,1.4,2.2,0x707b7c);label('계기용변성기 MOF',-3,3.8,14,.62);
+
+
+// ---------- 몰입 강화: 실제 현장 소품·색상·표지 ----------
+(function siteDetail(){
+ // 보행로(노란 안전선)와 위험구역 해칭
+ for(let i=-56;i<=56;i+=4){box(i,5.2,2.6,.32,.05,0xf7dc1f,.06);box(i,-5.2,2.6,.32,.05,0xf7dc1f,.06);box(5.2,i,.32,2.6,.05,0xf7dc1f,.06);box(-5.2,i,.32,2.6,.05,0xf7dc1f,.06);}
+ for(let i=0;i<10;i++){const hz=box(-46+i*2.1,-11,1.15,.5,.06,i%2?0x1b2631:0xf7dc1f,.06);hz.rotation.y=.6;}
+ label('보행로',0,1.2,6.4,.55);label('위험구역 경계',-37,1.6,-11,.6);
+ // 배관 색상 밴드 + 흐름 라벨 (가스 노랑, 물 파랑, 증기 빨강, 공기 하늘)
+ const pipeBand=(x,z,c)=>{const b=mesh(new THREE.CylinderGeometry(.24,.24,.5,14),c,x,1.25,z);b.rotation.z=Math.PI/2;};
+ [-35,-32,-29].forEach(x=>pipeBand(x,-4,0xf1c40f));label('도시가스 배관',-32,2.6,-4,.58);
+ pipe(-37,20,-27,20,.9,.15,0x2471a3);label('냉각수 배관',-32,2.1,20,.55);
+ pipe(20,14,30,14,1.5,.15,0xc0392b);label('증기 배관',25,2.7,14,.55);
+ pipe(20,-28,30,-28,1.2,.14,0x5dade2);label('압축공기',25,2.4,-28,.55);
+ // 밸브 스테이션: 핸드휠 여러 개 + 압력계
+ [-34,-32,-30].forEach((x,i)=>{valve(x,16,[0xc0392b,0x2471a3,0x27ae60][i]);gauge(x,2.15,15.4,0);});
+ label('밸브 스테이션',-32,3.6,16,.65);
+ // 가스검지기 + 비상정지 버튼 + 제어반 램프
+ box(-20,-24,.5,.5,2.6,0x5d6d7e,1.3);const gd=mesh(new THREE.SphereGeometry(.3,14,10),0x2ecc71,-20,2.85,-24);animBeacons.push(gd);label('가스검지기',-20,4,-24,.6);
+ box(18,24,1.6,.7,1.5,0xf7dc1f,.75);const es=mesh(new THREE.CylinderGeometry(.34,.4,.3,18),0xc0392b,18,1.65,24);label('비상정지',18,2.9,24,.6);
+ box(-18,38,4.6,1.1,2.5,0x2e4a5e,1.25);
+ [0x2ecc71,0xf1c40f,0xe74c3c,0x2ecc71,0x5dade2].forEach((c,i)=>{const l=mesh(new THREE.SphereGeometry(.17,12,10),c,-19.6+i*.8,2.15,38.62);animBeacons.push(l);});
+ label('제어반 · 운전 램프',-18,3.6,38,.65);
+ // 잠금·꼬리표(LOTO) 스테이션 + 검전기 거치대
+ box(14,-16,2.6,.6,2.2,0xc0392b,1.1);label('잠금·꼬리표 LOTO',14,3.1,-16,.62);
+ signBoard(['🔒 LOTO','작업 전 잠금·표시'],14,-13.8,0,4.2,2.6,'#fdfefe','#b03a2e');
+ box(16,-16,.4,.4,1.7,0xf39c12,.85);label('검전기',16,2.5,-16,.55);
+ // 접지봉·접지선, 케이블 트레이
+ cyl(12,30,.07,2.4,0xb87333);pipe(12,30,6,34,.25,.05,0x27ae60);label('접지봉',12,3.2,30,.58);
+ for(let i=0;i<6;i++)box(-14+i*3,44,2.8,.9,.16,0x95a5a6,3.4);
+ label('케이블 트레이',-6.5,4.5,44,.6);
+ // 소화기함·방재함·구급함·세안기
+ box(20,42,1.7,.8,1.5,0xc0392b,.75);label('소화기함',20,2.4,42,.58);
+ box(-44,14,2.2,1,1.4,0xe67e22,.7);label('방재함·흡착포',-44,2.3,14,.6);
+ box(38,-24,1.5,.7,1.2,0xecf0f1,.6);label('구급함',38,2,-24,.58);
+ cyl(-12,30,.11,1.15,0x27ae60);const ew=mesh(new THREE.CylinderGeometry(.5,.28,.25,16),0x27ae60,-12,1.28,30);label('세안기',-12,2.3,30,.58);
+ // 용기 캡·체인 고정, 빈 용기/충전 용기 구분 표지
+ signBoard(['충전용기','← 녹색 표지'],-45,-14.5,0,4,2.4,'#145a32','#ffffff');
+ signBoard(['잔가스용기','회색 표지 →'],-34,-14.5,0,4,2.4,'#5d6d7e','#ffffff');
+ // 변압기 방열핀·콘서베이터·호흡기 디테일
+ box(-8,41.2,3.6,1.1,1.1,0x3f6b5c,4.9);label('콘서베이터',-8,6.1,41.2,.58);
+ cyl(-5.6,40,.32,1.1,0x5dade2);label('호흡기(실리카겔)',-5.6,2.2,40,.55);
+ // 안전난간·계단·점검 발판
+ for(let i=0;i<5;i++)pipe(38+i*1.6,20,38+i*1.6,20,1.05,.05,0xf7dc1f);
+ pipe(38,20,44.4,20,1.05,.06,0xf7dc1f);label('안전난간',41,2.1,20,.58);
+ box(41,23,6,2.4,.22,0x95a5a6,1.05);
+ // 현장 게시: 무재해 기록판
+ signBoard(['무재해 기록','오늘도 안전제일'],0,-20,0,5,3,'#145a32','#ffffff');
+})();
+
+for(let i=0;i<36;i++){const puff=new THREE.Mesh(new THREE.SphereGeometry(.55,10,8),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0}));puff.visible=false;scene.add(puff);steamPuffs.push({m:puff,t:Math.random()});}
+function factoryRun(){factoryRunUntil=performance.now()+7000;animBeacons.forEach(b=>b.material.color.set(0x2ecc71));
+ steamPuffs.forEach((p,i)=>{p.m.visible=true;p.m.position.set(curPoint.x+(Math.random()*6-3),2+Math.random()*2,curPoint.z+(Math.random()*6-3));p.t=Math.random();});}
+function updateFacilityAnim(now,dt){const running=now<factoryRunUntil;
+ animFans.forEach((f,i)=>{f.rotation.z+=dt*(running?14:1.6);});
+ animBeacons.forEach((b,i)=>{if(!running)b.material.color.set(Math.sin(now/450+i)>0?0xe74c3c:0x7b241c);const sc=running?1+Math.sin(now/180+i)*.25:1;b.scale.set(sc,sc,sc);});
+ flowArrows.forEach(a=>{const u=a.userData;u.off=(u.off+dt*(running?.14:.05))%1;a.position.set(u.x1+u.dx*u.len*u.off,u.y,u.z1+u.dz*u.len*u.off);});
+ steamPuffs.forEach(p=>{if(!running){p.m.visible=false;return;}p.t+=dt*.45;if(p.t>1){p.t=0;p.m.position.set(curPoint.x+(Math.random()*7-3.5),1.8,curPoint.z+(Math.random()*7-3.5));}
+  p.m.position.y=1.8+p.t*6;p.m.material.opacity=.75*(1-p.t);const sc=.7+p.t*1.8;p.m.scale.set(sc,sc,sc);});}
+
+// player
+const player=new THREE.Group();
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.42,.5,1.05,14),new THREE.MeshStandardMaterial({color:0xe67e22}));body.position.y=.95;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),new THREE.MeshStandardMaterial({color:0xf2c49b}));head.position.y=1.85;player.add(head);
+const helmet=new THREE.Mesh(new THREE.SphereGeometry(.4,16,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xf7dc1f}));helmet.position.y=1.92;player.add(helmet);
+const legL=box(0,0,.22,.22,.75,0x2c3e50);scene.remove(legL);legL.position.set(-.2,.38,0);player.add(legL);
+const legR=legL.clone();legR.position.x=.2;player.add(legR);
+const vest=new THREE.Mesh(new THREE.CylinderGeometry(.46,.52,.34,14),new THREE.MeshStandardMaterial({color:0xf7dc1f}));vest.position.y=1.08;player.add(vest);
+const brim=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.07,18),new THREE.MeshStandardMaterial({color:0xf7dc1f}));brim.position.y=1.94;player.add(brim);
+function arm(side){const a=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.82,10),new THREE.MeshStandardMaterial({color:0xe67e22}));a.position.set(.55*side,1.12,0);a.rotation.z=.18*side;a.castShadow=true;player.add(a);return a;}
+const armL=arm(-1),armR=arm(1);
+// character detail: eyes, nose, gloves, boots, backpack, helmet lamp, belt
+[-.13,.13].forEach(x=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),new THREE.MeshBasicMaterial({color:0x1b2631}));eye.position.set(x,1.9,.31);player.add(eye);});
+const nose=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshStandardMaterial({color:0xe8a87c}));nose.position.set(0,1.8,.34);player.add(nose);
+[-.62,.62].forEach(x=>{const glove=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),new THREE.MeshStandardMaterial({color:0x2471a3}));glove.position.set(x,.72,0);player.add(glove);});
+[-.2,.2].forEach(x=>{const boot=new THREE.Mesh(new THREE.BoxGeometry(.3,.18,.52),new THREE.MeshStandardMaterial({color:0x1b2631}));boot.position.set(x,.09,.08);player.add(boot);});
+const pack=new THREE.Mesh(new THREE.BoxGeometry(.62,.8,.3),new THREE.MeshStandardMaterial({color:0x2471a3}));pack.position.set(0,1.15,-.48);pack.castShadow=true;player.add(pack);
+const belt=new THREE.Mesh(new THREE.CylinderGeometry(.53,.53,.16,14),new THREE.MeshStandardMaterial({color:0x5d4037}));belt.position.y=.62;player.add(belt);
+const headlamp=new THREE.Mesh(new THREE.BoxGeometry(.22,.16,.14),new THREE.MeshBasicMaterial({color:0xfff3b0}));headlamp.position.set(0,2.12,.36);player.add(headlamp);
+player.position.set(0,0,12);scene.add(player);
+// target marker
+const marker=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,9,18,1,true),new THREE.MeshBasicMaterial({color:0xffe600,transparent:true,opacity:.35,side:THREE.DoubleSide}));scene.add(marker);
+const bang=label('❗',0,6,0,.45);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.7,.13,10,36),new THREE.MeshBasicMaterial({color:0xffe600}));ring.rotation.x=Math.PI/2;ring.position.y=.18;scene.add(ring);
+const guideDots=[];for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),new THREE.MeshBasicMaterial({color:0xffe600}));scene.add(d);guideDots.push(d);}
+// ---------- movement / camera ----------
+let joyVec={x:0,y:0},keys={},camYaw=0,camPitch=.62,camDist=20,targetPos=null,walkT=0;
+let viewMode=store.viewMode==='first'?'first':'third',fpYaw=.6,fpPitch=0,fpFov=62,wasNear=false;
+function applyView(){const first=viewMode==='first';player.visible=!first;$('crosshair').style.display=first?'block':'none';$('fpVignette').style.display=first?'block':'none';
+ $('viewBtn').textContent=first?'👁 3인칭':'👁 1인칭';camera.fov=first?fpFov:55;camera.updateProjectionMatrix();
+ $('nextAction').textContent=first?'👁 1인칭: 화면을 드래그해 둘러보고, 조준점이 초록이면 점검하세요':'👁 3인칭으로 돌아왔어요';}
+function toggleView(){viewMode=viewMode==='first'?'third':'first';store.viewMode=viewMode;saveStore();
+ if(viewMode==='first'){fpYaw=camYaw;fpPitch=0;}else{camYaw=fpYaw;}
+ haptic('switch');applyView();}
+$('viewBtn').onclick=toggleView;
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='v'||e.key.toLowerCase()==='f')toggleView();});
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const joy=document.getElementById('joy'),stick=document.getElementById('stick');let joyId=null;
+joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(e.pointerId);moveJoy(e);});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)moveJoy(e);});
+['pointerup','pointercancel'].forEach(ev=>joy.addEventListener(ev,()=>{joyId=null;joyVec={x:0,y:0};stick.style.left='41px';stick.style.top='41px';}));
+function moveJoy(e){const r=joy.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=Math.min(50,Math.hypot(dx,dy));const a=Math.atan2(dy,dx);dx=Math.cos(a)*m;dy=Math.sin(a)*m;stick.style.left=(48+dx)+'px';stick.style.top=(48+dy)+'px';const dz=Math.hypot(dx,dy)<6?0:1;joyVec={x:dx/50*dz,y:dy/50*dz};targetPos=null;}
+let dragId=null,lastX=0,lastY=0;const ptrs=new Map();let pinchD=0;
+renderer.domElement.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===1){dragId=e.pointerId;lastX=e.clientX;lastY=e.clientY;}else{dragId=null;const a=[...ptrs.values()];pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});
+renderer.domElement.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinchD>0&&d>0){if(viewMode==='first'){fpFov=Math.max(42,Math.min(78,fpFov*pinchD/d));camera.fov=fpFov;camera.updateProjectionMatrix();}else camDist=Math.max(10,Math.min(48,camDist*pinchD/d));}pinchD=d;return;}
+ if(e.pointerId!==dragId)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(viewMode==='first'){fpYaw-=dx*.006;fpPitch=Math.max(-.95,Math.min(.95,fpPitch-dy*.005));}else{camYaw-=dx*.008;camPitch=Math.max(.3,Math.min(1.4,camPitch+dy*.006));}lastX=e.clientX;lastY=e.clientY;});
+['pointerup','pointercancel'].forEach(ev=>renderer.domElement.addEventListener(ev,e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinchD=0;if(e.pointerId===dragId)dragId=null;}));
+renderer.domElement.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+addEventListener('wheel',e=>{if(viewMode==='first'){fpFov=Math.max(42,Math.min(78,fpFov+e.deltaY*.03));camera.fov=fpFov;camera.updateProjectionMatrix();}else camDist=Math.max(10,Math.min(48,camDist+e.deltaY*.02));});
+function collide(nx,nz){for(const c of colliders){if(nx>c.x1&&nx<c.x2&&nz>c.z1&&nz<c.z2)return true;}return Math.abs(nx)>60||Math.abs(nz)>60;}
+// ---------- quest logic ----------
+const $=id=>document.getElementById(id);
+function stageCards(ch){return ALL.filter(c=>c.ch===ch);}
+function startStage(ch){stage=ch;store.lastStage=ch;saveStore();modeLabel='';examMode=false;stopTimer();queue=stageCards(ch).filter(c=>!done.includes(c.id));if(!queue.length)queue=stageCards(ch).slice();queue=queue.map(variant);qi=0;$('menu').style.display='none';const st=stations[ch];player.position.set(st.x,0,Math.min(54,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
+function cur(){return queue[qi];}
+let curPoint={x:0,z:0};
+const OFFSETS=[[0,0],[-5,3],[5,3],[-5,7],[5,7],[0,6],[-7,1],[7,1],[0,-2],[-3,4],[3,4],[-3,-2],[3,-2]];
+function questPoint(c){const st=stations[c.ch];const o=OFFSETS[qi%OFFSETS.length];return{x:st.x+o[0],z:st.z+o[1]};}
+function showQuest(){const c=cur();if(!c){stageClear();return;}hintLv=0;wrong=0;
+ curPoint=questPoint(c);marker.position.set(curPoint.x,4.5,curPoint.z);bang.position.set(curPoint.x,6.2,curPoint.z);ring.position.set(curPoint.x,.18,curPoint.z);
+ $('questTitle').textContent='🎯 '+CHAPTERS[c.ch][0]+'  ('+(qi+1)+'/'+queue.length+')';
+ $('questDesc').textContent='① 노란 빛기둥 점검대로 이동하세요 ② 도착하면 [점검하기] ③ 먼저 배우고 맞히세요. 주제: '+c.q;
+ $('meta').textContent=(modeLabel?modeLabel+' · ':'')+PARTS[partOf(c)].name+' · 연결 카드: '+c.q+' · 외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장 · ⭐'+store.score+'점 Lv.'+level()+' · 🔥'+store.streak+'일 연속';questStart=Date.now();comboHud();const isEm=/화재|누출|폭발|감전|응급/.test(c.q);document.body.classList.toggle('emergency',isEm);if(isEm){haptic('alarm');toast('🚨 응급상황! 순서를 떠올리며 침착하게 대응하세요.',2600);}if(store.timerMode&&!examMode)startTimer();
+ $('barFill').style.width=(done.filter(id=>cards.some(x=>x.id===id)).length/160*100)+'%';
+}
+function stageClear(){document.body.classList.remove('emergency');stopTimer();
+ $('questTitle').textContent='🎉 스테이지 완료!';$('questDesc').textContent='수고했어요. 다른 스테이지를 골라 계속 외워 보세요.';
+ const acc=sessionTry?Math.round(sessionOk/sessionTry*100):100;
+ confetti(220);setTimeout(()=>confetti(160),450);fanfare();haptic('success');jumpUntil=performance.now()+900;spinUntil=performance.now()+900;
+ $('card').innerHTML='<div class="clearBig">🏆</div><h2 style="text-align:center">스테이지 클리어! 현장이 안전해졌어요</h2>'
+ +'<div class="resultBox">🎯 이번 세션 정확도 '+acc+'% ('+sessionOk+'/'+sessionTry+')\n🔥 최고 콤보 '+(store.bestCombo||0)+'콤보\n⭐ 총점 '+store.score+'점 · Lv.'+level()+' · 🔥 '+store.streak+'일 연속\n📕 오답 노트 '+Object.keys(store.wrongNote).length+'장 — 틀린 건 조금 뒤 다시 나와서 외워지게 설계했어요.</div>'
+ +'<div class="row"><button class="btn" onclick="closePanel();openMenu()">🗺 스테이지 고르기</button>'
+ +(Object.keys(store.wrongNote).length?'<button class="btn" style="background:#c0392b" onclick="closePanel();startWrong()">📕 오답만 다시 풀기</button>':'')
+ +'<button class="btn" style="background:#16a085" onclick="closePanel();startToday()">📅 오늘의 퀘스트</button></div>';
+ $('panel').style.display='flex';sessionOk=0;sessionTry=0;}
+function openMenu(){stopTimer();examMode=false;touchStreak();
+ let h='<h2 style="margin-top:0">🗺 안전관리자 현장 대모험</h2><p class="small">몰라도 괜찮아요. 먼저 쉽게 알려주고, 게임으로 맞히고, 결과에 암기법까지 덤으로 보여줘요.<br>'
+ +'<span class="chip">⭐ '+store.score+'점</span><span class="chip">Lv.'+level()+'</span><span class="chip">🔥 '+store.streak+'일 연속</span><span class="chip">외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장</span><span class="chip">🏅 배지 '+store.badges.length+'개</span><span class="chip">🔥 최고 '+(store.bestCombo||0)+'콤보</span><br>'
+ +'조작: 왼쪽 조이스틱 이동 · 화면 드래그 카메라 · 두 손가락 확대·축소 · 건물 통과 불가 · 수치 문제는 밸브·다이얼 직접 조작 · 수치는 요점 자료 기준이라 시험 전 Q-Net 대조 필요</p>';
+ Object.keys(PARTS).forEach(k=>{const list=partCards(k),d=list.filter(c=>done.includes(c.id)).length;
+  const st=store.stats[k]||{try:0,ok:0},acc=st.try?Math.round(st.ok/st.try*100):0;
+  h+='<button class="part" style="background:'+PARTS[k].color+'" onclick="startPart(\''+k+'\')">'+PARTS[k].name+'<br><small>'+PARTS[k].desc+'<br>진행 '+d+'/'+list.length+'장 ('+Math.round(d/list.length*100)+'%) · 정확도 '+acc+'% ('+st.ok+'/'+st.try+')</small></button>'
+  +'<div class="row"><button class="btn" onclick="startExam(\''+k+'\')">📝 이 편 시험 모드</button></div>';});
+ h+='<h3>구역별 스테이지</h3>';
+ Object.keys(CHAPTERS).forEach(ch=>{const list=stageCards(ch),d=list.filter(c=>done.includes(c.id)).length;
+  h+='<button class="stage" onclick="startStage(\''+ch+'\')">'+CHAPTERS[ch][0]+'<br><span class="small">'+d+'/'+list.length+' 완료'+(d===list.length?' ✅':'')+'</span></button>';});
+ h+='<h3>학습 기능</h3><div class="featGrid">'
+ +'<button class="feat" onclick="startToday()">📅 오늘의 퀘스트</button>'
+ +'<button class="feat" onclick="startWrong()">📕 오답 노트 ('+Object.keys(store.wrongNote).length+')</button>'
+ +'<button class="feat" onclick="startSrs()">🔁 간격 반복 복습</button>'
+ +'<button class="feat" onclick="startFav()">⭐ 즐겨찾기 ('+store.fav.length+')</button>'
+ +'<button class="feat" onclick="showStats()">📊 통계</button>'
+ +'<button class="feat" onclick="showBadges()">🏅 배지</button>'
+ +'<button class="feat" onclick="showMnemos()">💡 암기법 수집</button>'
+ +'<button class="feat" onclick="showConceptMap()">🗺 개념 지도</button>'
+ +'<button class="feat" onclick="startStage(store.lastStage||\'gc1\')">▶ 이어하기</button>'
+ +'<button class="feat" onclick="showWeak()">🎯 약점 분석</button>'
+ +'<button class="feat" onclick="showSchedule()">🗓 복습 스케줄</button>'
+ +'<button class="feat" onclick="startMnemoQuiz()">💡 암기법 퀴즈</button>'
+ +'<button class="feat" onclick="showReport()">📋 학습 리포트</button>'
+ +'<button class="feat" onclick="showVerify()">🔎 수치 검증 노트</button>'
+ +'<button class="feat" onclick="showCredits()">🎮 출처·라이선스</button>'
+ +'<button class="feat" onclick="exportBackup()">💾 진행도 백업</button>'
+ +'<button class="feat" onclick="document.getElementById(\'importFile\').click()">📥 백업 가져오기</button>'
+ +'<button class="feat" onclick="cacheOffline()">📴 오프라인 저장</button>'
+ +'<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)">'
+ +'</div><h3>설정</h3><div class="featGrid">'
+ +'<button class="feat" onclick="toggleSet(\'sound\')">🔊 사운드 '+(store.sound?'켜짐':'꺼짐')+'</button>'
+ +'<button class="feat" onclick="toggleSet(\'vibe\')">📳 진동 '+(store.vibe?'켜짐':'꺼짐')+'</button>'
+ +'<button class="feat" onclick="toggleSet(\'tts\')">🗣 음성 읽기 '+(store.tts?'켜짐':'꺼짐')+'</button>'
+ +'<button class="feat" onclick="toggleSet(\'timerMode\')">⏱ 타이머 모드 '+(store.timerMode?'켜짐':'꺼짐')+'</button>'
+ +'</div><div class="row"><button class="btn" onclick="document.getElementById(\'menu\').style.display=\'none\'">닫기</button></div>';
+ $('menuBox').innerHTML=h;$('menu').style.display='flex';}
+function toggleSet(k){store[k]=!store[k];saveStore();openMenu();}
+function menuPage(title,body){$('menuBox').innerHTML='<h2 style="margin-top:0">'+title+'</h2>'+body+'<div class="row"><button class="btn" onclick="openMenu()">◀ 메뉴로</button></div>';$('menu').style.display='flex';}
+function showStats(){let h='<p class="small">⭐ '+store.score+'점 · Lv.'+level()+' · 🔥 '+store.streak+'일 연속 · 외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장</p>';
+ Object.keys(PARTS).forEach(k=>{const list=partCards(k),d=list.filter(c=>done.includes(c.id)).length,st=store.stats[k]||{try:0,ok:0};
+  h+='<button class="stage">'+PARTS[k].name+'<br><span class="small">진행 '+d+'/'+list.length+' · 정확도 '+(st.try?Math.round(st.ok/st.try*100):0)+'% ('+st.ok+'/'+st.try+')</span></button>';});
+ Object.keys(CHAPTERS).forEach(ch=>{const list=stageCards(ch),d=list.filter(c=>done.includes(c.id)).length;
+  h+='<p class="small">'+CHAPTERS[ch][0]+' — '+d+'/'+list.length+'</p>';});
+ menuPage('📊 통계',h);}
+function showBadges(){const names={first:'첫 점검 완료',d30:'30장 외움',d80:'80장 외움',d160:'단답카드 160장 완주',s3:'3일 연속 학습',s7:'7일 연속 학습',lv5:'레벨 5 달성',sc3000:'3,000점 달성'};
+ const h=Object.keys(names).map(id=>'<p>'+(store.badges.includes(id)?'🏅':'🔒')+' '+names[id]+'</p>').join('');
+ menuPage('🏅 배지',h);}
+function showMnemos(){const list=ALL.filter(c=>c.memo&&done.includes(c.id));
+ menuPage('💡 암기법 수집 ('+list.length+'개)',list.length?list.map(c=>'<div class="mnemo">'+esc(c.q)+'<br>💡 '+esc(c.memo)+'</div>').join(''):'<p>아직 수집한 암기법이 없어요. 퀘스트를 완료하면 모여요.</p>');}
+function showConceptMap(){let h='<p class="small">구역을 누르면 그 구역 퀘스트로 이동해요. ✅는 외운 카드예요.</p>';
+ Object.keys(CHAPTERS).forEach(ch=>{const list=stageCards(ch);
+  h+='<button class="stage" onclick="startStage(\''+ch+'\')">'+CHAPTERS[ch][0]+'<br><span class="small">'
+  +list.map(c=>(done.includes(c.id)?'✅':'⬜')+esc(c.q)).join('<br>')+'</span></button>';});
+ menuPage('🗺 개념 지도',h);}
+$('menuBtn').onclick=openMenu;
+function answerText(c){return c.type==='num'?c.ans+c.unit:c.a.join(' · ');}
+function teachText(c){let t=c.teach||('핵심은 이거예요: '+answerText(c));if(c.exp)t+='\n'+c.exp;if(c.memo)t+='\n💡 암기법: '+c.memo;if(c.tbl)t+='\n표: '+c.tbl.head.join(' | ')+'\n'+c.tbl.rows.map(r=>r.join(' | ')).join('\n');return t;}
+function distractors(c){const pool=stageCards(c.ch).filter(x=>x.id!==c.id&&x.type!=='num');const out=[];while(out.length<2&&pool.length){out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);}return out;}
+function openQuest(){const c=cur();if(!c)return;
+ if(Math.hypot(player.position.x-curPoint.x,player.position.z-curPoint.z)>4.2){haptic('warn');$('questDesc').textContent='아직 멀어요. 왼쪽 위 화살표 방향으로, 노란 점 길을 따라 빛기둥까지 가세요.';return;}
+ haptic('switch');hintLv=0;renderQuest(false);}
+
+// ---------- manipulative mini-games + Google AI ----------
+let lastMyAns='';
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function askGoogle(){const c=cur();let q;
+ if(c){q='가스기능사·산업안전산업기사·전기기사 실기 공부 중이야. 문제: '+c.q+' 정답: '+answerText(c)+(lastMyAns?' 내가 고른 답: '+lastMyAns:'')+' 왜 그런지 시험 기준으로 쉽게 설명해줘. 암기법도 알려줘.';}
+ else q='가스기능사 필기 핵심을 쉽게 설명해줘.';
+ const url='https://www.google.com/search?udm=50&hl=ko&q='+encodeURIComponent(q);
+ if(navigator.clipboard)navigator.clipboard.writeText(q).catch(()=>{});
+ window.open(url,'_blank');}
+$('googleBtn').onclick=askGoogle;
+function googleRow(){return '<button class="btn googleBtn" onclick="askGoogle()">🔎 구글 AI에 묻기</button>';}
+function factoryHtml(){return '<div class="factory"><div class="bld" style="left:8%;width:110px;height:74px"></div><div class="bld" style="left:42%;width:80px;height:96px"></div><div class="win" style="left:14%;bottom:74px"></div><div class="win" style="left:24%;bottom:74px"></div><div class="win" style="left:48%;bottom:96px"></div><div class="fanCss" style="right:12%;bottom:52px"></div><div class="lampCss" style="right:8%;top:12px"></div><div class="steamCss" style="left:46%;bottom:118px"></div><div class="steamCss" style="left:52%;bottom:118px;animation-delay:.5s"></div><div class="steamCss" style="left:58%;bottom:118px;animation-delay:1s"></div><div class="truckCss">🚚</div></div><p><b>🏭 공장이 돌아가기 시작했어요!</b> 팬이 돌고, 램프가 켜지고, 증기가 올라가요.</p>';}
+function numFromCard(c){if(c.type==='num')return{ans:c.ans,unit:c.unit};
+ const m=answerText(c).replace(/,/g,'').match(/-?\d+(\.\d+)?/);if(!m)return null;
+ const unit=(answerText(c).match(/(℃|%|MPa|kPa|kg|m|mm|MΩ|Ω|ppm|시간|분|초|년|개|t|톤)/)||[''])[0];
+ return{ans:parseFloat(m[0]),unit};}
+function kindOf(c){const t=c.q+' '+answerText(c);
+ if(/도색/.test(t))return'cyl';
+ if(c.id==='e7')return'risk';
+ if(c.type==='num')return'dial';
+ if(/역률/.test(t)&&/콘덴서|개선/.test(t))return'capacitor';
+ if(answerText(c).includes('→')&&answerText(c).split('→').length>=3)return'seq';
+ if(/순서|단계|절차|낮은 순|높은 순|허용농도 순/.test(c.q)&&c.a&&c.a.length>=3)return'seq';
+ if(/위험성평가/.test(t))return'risk';
+ if(/운반|동승/.test(t))return'truck';
+ if(/점검|검사|측정|확인/.test(c.q)&&numFromCard(c))return'dial';
+ if(c.a&&c.a.length>=4)return'seq';
+ if(/화재|소화|누출|폭발|감전/.test(t))return'equip';
+ if(/보호구|안전모|방진|방독|마스크|장갑|안전화/.test(t))return'equip';
+ if(/밸브|압력|유량|정압기|통풍|온도|인화점|연소점|발화점|비점|허용농도|폭발한계|연소범위|기준|순도|거리|간격|높이|농도|비율|등급|이하|이상/.test(t)&&numFromCard(c))return'dial';
+ return'choice';}
+let miniState={};
+function challengeHtml(c){const k=kindOf(c);miniState={kind:k};
+ const tail='<div id="feedback"></div><div id="hintBox"></div><div class="row"><button class="btn" style="background:#b7950b" onclick="showHint()">💡 힌트</button>'+googleRow()+'</div>';
+ if(k==='dial'){const n=numFromCard(c);miniState.n=n;
+  const theme=/역률/.test(c.q)?'⚡ 역률계 다이얼을 돌려 맞추세요':/온도|인화|연소점|발화|비점/.test(c.q)?'🌡 온도 다이얼을 드래그해 맞추세요':/통풍|밸브|압력|유량|정압/.test(c.q)?'🔧 밸브를 돌려 압력·유량을 맞추세요':'🎛 다이얼을 돌려 수치를 맞추세요';
+  return '<div class="mini"><p><b>'+theme+'</b><br><span class="small">빨간 밸브를 손가락으로 돌리거나 아래 슬라이더를 끌어요. '+(c.formula?'공식: <b>'+esc(c.formula)+'</b>':'방금 배운 수치를 떠올려요.')+'</span></p><div class="gauge"><span id="dialVal">0</span> <small>'+esc(n.unit)+'</small></div><div class="dialWrap"><div class="dial" id="dial"><div class="dialHub"></div></div></div><input type="range" class="big" id="dialRange"><div class="row" style="justify-content:center"><button class="btn" onclick="checkDial()">🏭 설비 가동!</button></div></div>'+tail;}
+ if(k==='cyl'){return '<div class="mini"><p><b>🧯 라벨 떨어진 용기를 색으로 분류하세요</b><br><span class="small">용기를 눌러 집고, 맞는 베이(가스 이름)를 눌러 넣어요. 암기법: 산녹·아황·수주·암백·염갈·이청</span></p><div id="cylPool"></div><div id="bayPool"></div><p id="cylMsg" class="small"></p></div>'+tail;}
+ if(k==='seq'){const parts=answerText(c).includes('→')?answerText(c).split('→').map(x=>x.trim()).filter(Boolean):c.a.slice();miniState.parts=parts;miniState.step=0;
+  const sh=parts.slice().sort(()=>Math.random()-.5);
+  return '<div class="mini"><p><b>🕹 레버를 순서대로 조작하세요</b><br><span class="small">현장 설비가 순서대로 동작해요. 틀리면 처음부터 다시!</span></p>'+sh.map(x=>'<button class="seqBtn" data-part="'+esc(x)+'" onclick="tapSeq(this)">🔩 '+esc(x)+'</button>').join('')+'</div>'+tail;}
+ if(k==='capacitor'){miniState.pf=62;return '<div class="mini"><p><b>⚡ 역률이 낮아요! 콘덴서 뱅크 스위치를 투입하세요</b></p><div class="gauge"><span id="pfVal">62</span> <small>% 역률</small></div><div class="equipGrid">'+[1,2,3].map(i=>'<button class="equip" id="cap'+i+'" onclick="toggleCap('+i+')">🔋 콘덴서 '+i+'<br><span class="small">눌러서 투입</span></button>').join('')+'</div><p class="small">역률 90% 이상으로 올리면 공장이 돌아가요.</p></div>'+tail;}
+ if(k==='risk'){const fac=[{n:'🏗 크레인 작업',p:3,s:4},{n:'🔥 용접 작업',p:2,s:3},{n:'🧹 정리정돈',p:1,s:2}].sort(()=>Math.random()-.5);miniState.fac=fac;miniState.step=0;
+  return '<div class="mini"><p><b>⚠ 위험도(가능성×중대성)가 큰 설비부터 수리하세요</b></p>'+fac.map((f,i)=>'<button class="seqBtn" data-risk="'+(f.p*f.s)+'" onclick="tapRisk(this)">'+f.n+' · 가능성 '+f.p+' × 중대성 '+f.s+'</button>').join('')+'</div>'+tail;}
+ if(k==='truck'){miniState.load=0;const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
+  return '<div class="mini"><p><b>🚚 트럭에 용기를 싣고, 운반 판단을 하세요</b></p><div style="font-size:54px">🚚 <span id="loadIcons"></span></div><button class="btn" onclick="loadTruck()">🧯 용기 싣기 (<span id="loadCnt">0</span>)</button><p class="small">다 실었으면 아래에서 맞는 판단을 고르세요. 맞히면 트럭이 출발해요.</p>'+opts.map(o=>'<button class="choice" onclick="checkChoice(\''+o.id+'\')">'+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
+ if(k==='equip'){const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
+  return '<div class="mini"><p><b>🦺 맞는 보호구를 골라 착용하세요</b></p><div style="font-size:56px" id="equipAvatar">🧑‍🏭</div><div class="equipGrid">'+opts.map(o=>'<button class="equip" onclick="checkChoice(\''+o.id+'\')">🦺<br>'+esc(answerText(o))+'</button>').join('')+'</div></div>'+tail;}
+ const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
+ return '<div class="mini"><p><b>🎚 설비 패널 스위치를 켜세요</b><br><span class="small">맞는 스위치를 켜면 램프가 켜지고 설비가 동작해요. 틀리면 경보가 울려요.</span></p><div style="font-size:40px">🏭 <span id="panelLamp">🔴</span></div>'+opts.map(o=>'<button class="choice" onclick="flipSwitch(this,\''+o.id+'\')">🎚 OFF → '+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
+function initChallenge(c){if(miniState.kind!=='dial'&&miniState.kind!=='cyl')return;
+ if(miniState.kind==='cyl'){const all=[['산소','#27ae60','녹색'],['아세틸렌','#f1c40f','황색'],['수소','#e67e22','주황색'],['암모니아','#ecf0f1','백색'],['염소','#935116','갈색'],['이산화탄소','#2471a3','청색']];
+  const pick=all.slice().sort(()=>Math.random()-.5).slice(0,3);miniState.pick=pick;miniState.placed=0;miniState.sel=null;
+  $('cylPool').innerHTML=pick.map((x,i)=>'<span class="cylItem" data-i="'+i+'" style="background:'+x[1]+'" onclick="pickCyl('+i+',this)">'+x[2]+'</span>').join('');
+  $('bayPool').innerHTML=pick.slice().sort(()=>Math.random()-.5).map(x=>'<span class="bay" onclick="dropCyl(\''+x[0]+'\',this)">'+x[0]+' 베이</span>').join('');return;}
+ const n=miniState.n,ans=n.ans;let min,max,step;
+ if(ans<0){min=ans-80;max=ans+220;step=1;}else{max=Math.max(10,Math.ceil(ans*1.8));min=0;step=ans>=200?5:ans>=20?1:0.5;}
+ miniState.min=min;miniState.max=max;miniState.step=step;
+ let start=min+(max-min)*0.22;if(Math.abs(start-ans)<step*2)start=min+(max-min)*0.75;
+ miniState.val=Math.round(start/step)*step;
+ const range=$('dialRange');range.min=min;range.max=max;range.step=step;range.value=miniState.val;
+ let lastDialVal=null;const upd=()=>{miniState.val=parseFloat(range.value);if(lastDialVal!==null&&miniState.val!==lastDialVal)haptic('valve');lastDialVal=miniState.val;$('dialVal').textContent=(Math.round(miniState.val*10)/10);
+  const ang=-135+270*(miniState.val-min)/(max-min);$('dial').style.transform='rotate('+ang+'deg)';};
+ range.addEventListener('input',upd);upd();
+ const dial=$('dial');let dragging=false,lastAng=0;
+ const angOf=e=>{const r=dial.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;};
+ dial.addEventListener('pointerdown',e=>{dragging=true;lastAng=angOf(e);dial.setPointerCapture(e.pointerId);e.preventDefault();});
+ dial.addEventListener('pointermove',e=>{if(!dragging)return;let d=angOf(e)-lastAng;if(d>180)d-=360;if(d<-180)d+=360;lastAng=angOf(e);
+  let v=miniState.val+d/270*(max-min);v=Math.max(min,Math.min(max,v));range.value=Math.round(v/step)*step;upd();});
+ ['pointerup','pointercancel'].forEach(ev=>dial.addEventListener(ev,()=>dragging=false));}
+function checkDial(){const n=miniState.n;lastMyAns=miniState.val+n.unit;
+ const tol=Math.max(miniState.step,Math.abs(n.ans)*0.02);
+ Math.abs(miniState.val-n.ans)<=tol?success():fail(lastMyAns);}
+function pickCyl(i,el){haptic('tap');miniState.sel=i;document.querySelectorAll('.cylItem').forEach(x=>x.style.outline='');el.style.outline='4px solid #ffe600';$('cylMsg').textContent='용기를 집었어요. 맞는 베이를 누르세요.';}
+function dropCyl(gas,el){if(miniState.sel===null||miniState.sel===undefined){$('cylMsg').textContent='먼저 용기를 눌러 집으세요.';return;}
+ const item=miniState.pick[miniState.sel];lastMyAns=item[2]+' 용기를 '+gas+' 베이에 넣음';
+ if(item[0]===gas){el.innerHTML='✅ '+gas+' 베이<br>🧯';el.style.borderStyle='solid';document.querySelectorAll('.cylItem')[miniState.sel].style.opacity=.25;document.querySelectorAll('.cylItem')[miniState.sel].style.pointerEvents='none';miniState.sel=null;miniState.placed++;haptic('switch');
+  $('cylMsg').textContent='맞아요! '+miniState.placed+'/3 분류 완료';if(miniState.placed>=3)success();}
+ else fail(lastMyAns);}
+function tapSeq(btn){const part=btn.dataset.part;lastMyAns=part;
+ if(part===miniState.parts[miniState.step]){btn.classList.add('done');btn.textContent='✅ '+part;btn.disabled=true;miniState.step++;haptic('switch');
+  if(miniState.step>=miniState.parts.length)success();}
+ else{fail(lastMyAns);miniState.step=0;document.querySelectorAll('.seqBtn').forEach(b=>{b.classList.remove('done');b.disabled=false;b.textContent='🔩 '+b.dataset.part;});}}
+function toggleCap(i){const b=$('cap'+i);if(b.classList.contains('sel'))return;b.classList.add('sel');haptic('switch');b.innerHTML='✅ 콘덴서 '+i+' 투입됨';miniState.pf+=11;$('pfVal').textContent=miniState.pf;lastMyAns='콘덴서 투입, 역률 '+miniState.pf+'%';
+ if(miniState.pf>=90)success();}
+function tapRisk(btn){const risks=miniState.fac.map(f=>f.p*f.s).sort((a,b)=>b-a);const r=parseFloat(btn.dataset.risk);lastMyAns='위험도 '+r+' 설비 먼저 수리';
+ if(r===risks[miniState.step]){btn.classList.add('done');btn.disabled=true;miniState.step++;haptic('switch');if(miniState.step>=3)success();}
+ else fail(lastMyAns);}
+function flipSwitch(btn,id){haptic('switch');btn.textContent=btn.textContent.replace('OFF','ON');const lamp=$('panelLamp');if(id===cur().id&&lamp)lamp.textContent='🟢';checkChoice(id);}
+function loadTruck(){haptic('tap');miniState.load++;$('loadCnt').textContent=miniState.load;$('loadIcons').textContent='🧯'.repeat(Math.min(6,miniState.load));}
+
+
+// ---------- 종류 비교 도식·표 (직접 그린 SVG, 사진 아님) ----------
+function svgFig(inner,name,sub){return '<div class="cmpFig"><svg width="104" height="86" viewBox="0 0 104 86" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg><b>'+name+'</b><span>'+sub+'</span></div>';}
+const FIG={
+ oilTr:svgFig('<rect x="22" y="30" width="60" height="42" rx="4" fill="#3f6b5c"/><rect x="22" y="52" width="60" height="20" rx="4" fill="#d9b23a" opacity=".85"/>'+[28,38,48,58,68].map(x=>'<rect x="'+x+'" y="34" width="4" height="34" fill="#2f5245"/>').join('')+'<path d="M36 30 L40 12 M52 30 L52 10 M68 30 L64 12" stroke="#8e5b33" stroke-width="5"/><circle cx="40" cy="10" r="4" fill="#c0c8ce"/><circle cx="52" cy="8" r="4" fill="#c0c8ce"/><circle cx="64" cy="10" r="4" fill="#c0c8ce"/><text x="52" y="67" font-size="10" text-anchor="middle" fill="#5d4037">절연유</text>','유입식','기름으로 식힘'),
+ dryTr:svgFig('<rect x="30" y="18" width="14" height="54" fill="#b87333"/><rect x="60" y="18" width="14" height="54" fill="#b87333"/>'+[24,34,44,54,64].map(y=>'<path d="M28 '+y+' h48" stroke="#7a4a21" stroke-width="3"/>').join('')+'<path d="M20 30 q-8 14 0 28 M84 30 q8 14 0 28" stroke="#5dade2" stroke-width="3" fill="none"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">공기 냉각</text>','건식','공기로 식힘'),
+ moldTr:svgFig('<rect x="24" y="16" width="24" height="56" rx="9" fill="#935116"/><rect x="56" y="16" width="24" height="56" rx="9" fill="#935116"/><rect x="24" y="16" width="24" height="56" rx="9" fill="none" stroke="#5d4037" stroke-width="3"/><rect x="56" y="16" width="24" height="56" rx="9" fill="none" stroke="#5d4037" stroke-width="3"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">에폭시 수지 몰딩</text>','몰드식','수지로 감쌈'),
+ gasTr:svgFig('<rect x="16" y="26" width="72" height="44" rx="20" fill="#707b7c"/><rect x="16" y="26" width="72" height="44" rx="20" fill="none" stroke="#424949" stroke-width="3"/><text x="52" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">SF₆</text><path d="M36 26 L40 10 M68 26 L64 10" stroke="#8e5b33" stroke-width="5"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">밀폐 탱크+가스</text>','가스절연식','SF6 밀폐형'),
+ vcb:svgFig('<rect x="34" y="14" width="36" height="52" rx="16" fill="#aed6f1" stroke="#2471a3" stroke-width="3"/><rect x="47" y="26" width="10" height="14" fill="#b03a2e"/><rect x="47" y="48" width="10" height="14" fill="#b03a2e"/><path d="M52 40 l-5 6 h10 z" fill="#f39c12"/><text x="52" y="82" font-size="10" text-anchor="middle" fill="#345">진공 속 아크 소호</text>','VCB 진공','고압 수전용'),
+ acb:svgFig('<rect x="24" y="20" width="56" height="48" rx="4" fill="#5d6d7e"/><rect x="32" y="28" width="40" height="10" fill="#f7dc1f"/>'+[36,46,56,66].map(x=>'<rect x="'+x+'" y="44" width="5" height="18" fill="#2c3e50"/>').join('')+'<text x="52" y="82" font-size="10" text-anchor="middle" fill="#345">공기 중 아크 소호</text>','ACB 기중','저압 주간선'),
+ ocb:svgFig('<rect x="24" y="26" width="56" height="44" rx="4" fill="#3f6b5c"/><rect x="24" y="46" width="56" height="24" fill="#d9b23a" opacity=".85"/><path d="M40 26 v22 M64 26 v22" stroke="#b03a2e" stroke-width="5"/><text x="52" y="82" font-size="10" text-anchor="middle" fill="#345">절연유 속 소호</text>','OCB 유입','옛 방식·화재 주의'),
+ gcb:svgFig('<rect x="18" y="30" width="68" height="38" rx="18" fill="#707b7c" stroke="#424949" stroke-width="3"/><text x="52" y="54" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">SF₆</text><path d="M34 30 L38 12 M70 30 L66 12" stroke="#8e5b33" stroke-width="5"/><text x="52" y="82" font-size="10" text-anchor="middle" fill="#345">가스 소호·초고압</text>','GCB 가스','초고압용'),
+ cylG:svgFig('<rect x="38" y="22" width="28" height="52" rx="12" fill="#27ae60"/><rect x="48" y="10" width="8" height="12" fill="#d9b23a"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">녹색</text>','산소','산녹'),
+ cylY:svgFig('<rect x="38" y="22" width="28" height="52" rx="12" fill="#f1c40f"/><rect x="48" y="10" width="8" height="12" fill="#d9b23a"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">황색</text>','아세틸렌','아황'),
+ cylO:svgFig('<rect x="38" y="22" width="28" height="52" rx="12" fill="#e67e22"/><rect x="48" y="10" width="8" height="12" fill="#d9b23a"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">주황색</text>','수소','수주'),
+ cylW:svgFig('<rect x="38" y="22" width="28" height="52" rx="12" fill="#ecf0f1" stroke="#95a5a6"/><rect x="48" y="10" width="8" height="12" fill="#d9b23a"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">백색</text>','암모니아','암백'),
+ cylB:svgFig('<rect x="38" y="22" width="28" height="52" rx="12" fill="#935116"/><rect x="48" y="10" width="8" height="12" fill="#d9b23a"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">갈색</text>','염소','염갈'),
+ cylBl:svgFig('<rect x="38" y="22" width="28" height="52" rx="12" fill="#2471a3"/><rect x="48" y="10" width="8" height="12" fill="#d9b23a"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">청색</text>','이산화탄소','이청'),
+ helmA:svgFig('<path d="M22 52 a30 26 0 0 1 60 0 z" fill="#f7dc1f"/><rect x="14" y="52" width="76" height="7" rx="3" fill="#d4ac0d"/><text x="52" y="78" font-size="11" font-weight="bold" text-anchor="middle" fill="#345">A형 · 낙하/충격</text>','안전모 A','충격 전용'),
+ helmB:svgFig('<path d="M22 52 a30 26 0 0 1 60 0 z" fill="#e67e22"/><rect x="14" y="52" width="76" height="7" rx="3" fill="#ca6f1e"/><text x="52" y="78" font-size="11" font-weight="bold" text-anchor="middle" fill="#345">B형 · 낙하+감전</text>','안전모 B','둘 다'),
+ helmE:svgFig('<path d="M22 52 a30 26 0 0 1 60 0 z" fill="#2471a3"/><rect x="14" y="52" width="76" height="7" rx="3" fill="#1a5276"/><path d="M56 18 l-10 18 h8 l-6 14 16-20 h-9 z" fill="#ffe600"/><text x="52" y="78" font-size="11" font-weight="bold" text-anchor="middle" fill="#345">E형 · 감전 전용</text>','안전모 E','고압용'),
+ maskD:svgFig('<path d="M28 34 q24-14 48 0 l-6 30 q-18 12-36 0 z" fill="#ecf0f1" stroke="#95a5a6" stroke-width="2"/><circle cx="40" cy="50" r="7" fill="#f5b041"/><circle cx="64" cy="50" r="7" fill="#f5b041"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">분진 거름</text>','방진 마스크','먼지용'),
+ maskG:svgFig('<path d="M28 30 q24-14 48 0 l-6 32 q-18 12-36 0 z" fill="#2c3e50"/><circle cx="52" cy="56" r="11" fill="#b03a2e"/><circle cx="52" cy="56" r="5" fill="#7b241c"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">흡수캔으로 가스 제거</text>','방독 마스크','유해가스용'),
+ maskS:svgFig('<path d="M28 30 q24-14 48 0 l-6 30 q-18 12-36 0 z" fill="#2471a3"/><path d="M52 62 q0 16 26 14" stroke="#5dade2" stroke-width="6" fill="none"/><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">깨끗한 공기 공급</text>','송기 마스크','산소 부족용'),
+ extA:svgFig('<rect x="40" y="26" width="24" height="48" rx="8" fill="#c0392b"/><path d="M52 26 q14-10 22 2" stroke="#2c3e50" stroke-width="4" fill="none"/><text x="52" y="56" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">A</text><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">일반 화재</text>','A급','목재·종이'),
+ extB:svgFig('<rect x="40" y="26" width="24" height="48" rx="8" fill="#c0392b"/><path d="M52 26 q14-10 22 2" stroke="#2c3e50" stroke-width="4" fill="none"/><text x="52" y="56" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">B</text><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">유류 화재</text>','B급','기름·용제'),
+ extC:svgFig('<rect x="40" y="26" width="24" height="48" rx="8" fill="#c0392b"/><path d="M52 26 q14-10 22 2" stroke="#2c3e50" stroke-width="4" fill="none"/><text x="52" y="56" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">C</text><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">가스 화재</text>','C급','가스'),
+ extE:svgFig('<rect x="40" y="26" width="24" height="48" rx="8" fill="#c0392b"/><path d="M52 26 q14-10 22 2" stroke="#2c3e50" stroke-width="4" fill="none"/><text x="52" y="56" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">E</text><text x="52" y="84" font-size="10" text-anchor="middle" fill="#345">전기 화재·물 금지</text>','E급','전기')
+};
+const COMPARES=[
+ {re:/변압기/,title:'🔌 변압기 종류 대조 (실물 도식)',figs:['oilTr','dryTr','moldTr','gasTr'],
+  head:['종류','특징','장점','단점','쓰는 곳'],
+  rows:[['유입식','철심·권선을 절연유에 담금','냉각·절연 우수, 대용량 가능, 가격 저렴','기름 화재·누유 위험, 점검 필요','옥외 변전소, 대용량 수전'],
+        ['건식','공기로 냉각, 기름 없음','화재 위험 적음, 실내 설치 가능','용량 제한, 습기·먼지에 약함','실내 전기실, 소·중용량'],
+        ['몰드식','에폭시 수지로 권선을 감쌈','난연성·내습성 좋음, 소형·저소음','수리 어려움, 가격 높음','건물 전기실, 지하·실내'],
+        ['가스절연식','SF6 가스를 밀폐 탱크에 충전','소형화, 절연 성능 우수','가격 비쌈, 가스 관리 필요','도심 변전소, GIS 설비']],
+  note:'현장에서는 방열핀 달린 큰 탱크+부싱이 보이면 유입식, 코일이 그대로 보이면 건식, 수지 덩어리면 몰드식이에요.'},
+ {re:/차단기|VCB|ACB|OCB|GCB/,title:'⚡ 차단기 종류 대조 (소호 매질)',figs:['vcb','acb','ocb','gcb'],
+  head:['종류','아크 끄는 법','장점','단점','쓰는 곳'],
+  rows:[['VCB 진공','진공 속에서 소호','소형, 보수 적음, 화재 위험 없음','개폐 서지 주의','고압 수전반(22.9kV)'],
+        ['ACB 기중','공기 중에서 소호','저압 대용량 차단 가능','크고 소음 큼','저압 주간선'],
+        ['OCB 유입','절연유 속에서 소호','옛 방식, 구조 단순','기름 화재 위험, 점검 많음','구형 설비(교체 추세)'],
+        ['GCB 가스','SF6 가스로 소호','차단 성능 최고, 소형화','가격 비쌈, 가스 관리','초고압 변전소'],
+        ['MCCB·ELB','열·전자식으로 트립','소형, 배선 보호','고압 불가','분전반, 누전 보호(ELB)']],
+  note:'현장 수전반에서 진공 벌브가 보이면 VCB, 저압 주간선의 큰 상자는 ACB예요. DS(단로기)는 전류 끊는 기기가 아니에요.'},
+ {re:/도색|용기.*색|색.*용기/,title:'🧯 가스 용기 도색 대조',figs:['cylG','cylY','cylO','cylW','cylB','cylBl'],
+  head:['가스','용기 색','암기법','주의'],
+  rows:[['산소','녹색','산녹','유지와 접촉 금지(폭발)'],
+        ['아세틸렌','황색','아황','충격·압력에 민감'],
+        ['수소','주황색','수주','가장 가볍고 누설 잘 됨'],
+        ['암모니아','백색','암백','독성·자극성'],
+        ['염소','갈색','염갈','독성, 물과 반응'],
+        ['이산화탄소','청색','이청','질식 주의']],
+  note:'라벨이 떨어져도 색으로 가스를 구분하는 게 현장 기본이에요. 산녹·아황·수주·암백·염갈·이청!'},
+ {re:/보호구|안전모|마스크|방진|방독/,title:'🦺 보호구 종류 대조',figs:['helmA','helmB','helmE','maskD','maskG','maskS'],
+  head:['보호구','막아주는 것','쓰는 상황'],
+  rows:[['안전모 A형','물체 낙하·충격','건설·공장 일반 작업'],
+        ['안전모 B형','낙하·충격 + 감전','전기 작업 겸용'],
+        ['안전모 E형','고압 감전','고압 전기 작업 전용'],
+        ['방진 마스크','분진(먼지)','연마·절단·분진 작업'],
+        ['방독 마스크','유해가스·증기','가스 취급(흡수캔 종류 확인)'],
+        ['송기 마스크','산소 부족 공기','밀폐공간, 산소 18% 미만']],
+  note:'먼지는 방진, 가스는 방독, 산소가 없으면 송기! 방독은 산소가 부족하면 소용없어요.'},
+ {re:/소화|화재|E급/,title:'🧯 화재 종류 대조',figs:['extA','extB','extC','extE'],
+  head:['등급','타는 것','끄는 법','금지'],
+  rows:[['A급','목재·종이·섬유','물, 분말, 포','—'],
+        ['B급','기름·용제','포, 분말, CO2(질식)','물 직사(기름 튐)'],
+        ['C급','가스','밸브 차단 후 분말','밸브 안 잠그고 끄기'],
+        ['E급','전기 설비','전원 차단 + CO2·분말','물 사용(감전!)']],
+  note:'전기 화재는 먼저 차단, 그다음 CO2. 물호스는 감전 사고예요.'}
+];
+function compareHtml(c){const t=c.q+' '+answerText(c);const m=COMPARES.find(x=>x.re.test(t));if(!m)return '';
+ return '<div class="cmpWrap"><h3>'+m.title+'</h3><div class="cmpFigs">'+m.figs.map(f=>FIG[f]).join('')+'</div>'
+ +'<table class="cmp"><tr>'+m.head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'
+ +m.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
+ +'<div class="sceneNote">🏭 현장에서 보는 법: '+m.note+'</div></div>';}
+
+function fieldTask(c){const t=c.q+' '+answerText(c);
+ if(/도색|용기/.test(t))return '용기 보관 베이 앞에서 색을 보고 가스를 구분하고, 밸브 캡·검사 각인을 확인하는 장면이에요.';
+ if(/밸브|압력|유량|정압기|통풍/.test(t))return '배관 앞 계측기를 보며 밸브를 천천히 돌려 압력·유량을 기준값에 맞추는 장면이에요.';
+ if(/역률|콘덴서|피상전력|무효전력/.test(t))return '수전반 역률계를 보며 콘덴서 뱅크를 투입해 역률을 끌어올리는 장면이에요.';
+ if(/차단기|단로기|정전|검전|접지|수변전|변압기/.test(t))return '수변전 설비 앞에서 차단·단로·검전·접지 순서를 몸으로 익히는 장면이에요. DS는 전류를 끊는 기기가 아니에요.';
+ if(/보호구|안전모|마스크/.test(t))return '보호구 선반에서 작업에 맞는 보호구를 골라 착용하고 거울로 확인하는 장면이에요.';
+ if(/화재|소화|누출|폭발|감전/.test(t))return '응급상황이에요. 먼저 전원·밸브를 차단하고, 맞는 소화 설비를 쓰는 순서를 체험해요.';
+ if(/운반|동승|트럭/.test(t))return '운반 트럭에 용기를 싣고 수량·톤수를 세어 운반책임자 동승 여부를 판단하는 장면이에요.';
+ if(/위험성평가|재해|도수율|강도율/.test(t))return '현장 게시판 앞에서 가능성×중대성을 계산해 위험한 작업부터 조치하는 장면이에요.';
+ return '점검대 앞에서 설비·표지·계측기를 눈으로 확인하고 기준과 대조하는 장면이에요.';}
+function renderQuest(challenge){const c=cur();let h='<span class="tag">'+CHAPTERS[c.ch][0]+' · 연결 카드</span><h2>'+c.q+'</h2>';
+ if(!challenge){h+='<div id="teach">📖 먼저 알려줄게요\n'+teachText(c)+'</div><div class="sceneNote">🧭 현장 체험: '+fieldTask(c)+' 1인칭 모드로 설비를 가까이서 보면 더 실감나요.</div>'+compareHtml(c)+'<p class="small">읽었으면 아래 버튼을 눌러 게임으로 맞혀 보세요. 틀려도 풀이를 보여주고 다시 할 수 있어요.</p><div class="row"><button class="btn" onclick="renderQuest(true)">🎮 이제 맞혀보기</button><button class="btn" style="background:#6c3483" onclick="recallHide()">🧠 답 가리고 떠올리기</button><button class="btn" style="background:#555" onclick="closePanel()">닫기</button>'+googleRow()+'<button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button><button class="btn" style="background:#555" onclick="speakNow(teachText(cur()))">🗣 읽어주기</button><button class="btn" style="background:#b7950b" onclick="toggleFav(\''+c.id+'\')">'+(store.fav.includes(c.id)?'⭐ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';}
+ else{h+=challengeHtml(c);}
+ $('card').innerHTML=h;$('panel').style.display='flex';if(challenge)initChallenge(c);else speak(c.q+'. '+teachText(c));}
+function closePanel(){$('panel').style.display='none';}
+function showHint(){haptic('tap');const c=cur();hintLv=Math.min(3,hintLv+1);const box=$('hintBox');if(!box){openQuest();return;}box.style.display='block';
+ box.textContent=hintLv===1?('💡 힌트 1: '+(c.memo||c.exp||'방금 배운 내용을 떠올려 보세요.')):hintLv===2?('💡 힌트 2: 정답은 「'+answerText(c).slice(0,Math.max(4,Math.floor(answerText(c).length/2)))+'」로 시작해요.'):('💡 힌트 3 (정답 공개): '+answerText(c)+'\n이제 정답을 골라 진행하세요.');}
+$('hintBtn').onclick=()=>{if($('panel').style.display==='flex')showHint();else openQuest();};
+function success(){const c=cur();if(!done.includes(c.id)){done.push(c.id);safeStore.setItem('gasGameDone',JSON.stringify(done));}
+ const gain=record(c,true);beep(true);haptic('success');factoryRun();speak('정답입니다. '+(c.memo||''));document.body.classList.remove('emergency');confetti(store.combo>=5?150:store.combo>=3?110:70);floatScore('+'+gain+'점');jumpUntil=performance.now()+750;if(store.combo>=3)spinUntil=performance.now()+750;if([3,5,7,10,15,20].includes(store.combo)){toast('🔥 '+store.combo+'콤보 달성! 이 흐름 그대로 가요!');fanfare();}
+ $('card').innerHTML='<h2>✅ 정답! 점검 완료, 설비 가동! (+'+gain+'점)</h2>'+factoryHtml()
+ +'<div class="resultBox">📌 문제: '+esc(c.q)+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'\n🔗 연결 카드: '+CHAPTERS[c.ch][0]+' · '+esc(c.q)+'</div>'
+ +compareHtml(c)+(c.memo?'<div class="mnemo">💡 덤! 암기법: '+esc(c.memo)+'</div>':'<div class="mnemo">💡 덤! 암기법: 정답을 소리 내어 세 번 읽어 보세요.</div>')
+ +'<p>⭐ '+store.score+'점 · Lv.'+level()+' · 🔥 '+store.streak+'일 연속'+(store.combo>=2?' · 🔥 '+store.combo+'콤보':'')+'<br><span class="small">'+lastGainInfo+'</span></p>'+'<div class="confRow"><button class="btn" style="background:#27ae60" onclick="setConfidence(true)">💪 확실해요</button><button class="btn" style="background:#d35400" onclick="setConfidence(false)">🤔 헷갈려요 (내일 복습)</button></div>'
+ +'<div class="row"><button class="btn" onclick="nextQuest()">다음 문제 ▶</button>'+googleRow()
+ +'<button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button>'
+ +'<button class="btn" style="background:#b7950b" onclick="toggleFav(\''+c.id+'\');successKeep()">'+(store.fav.includes(c.id)?'⭐ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';}
+function successKeep(){/* 즐겨찾기 토글 후 결과 화면 유지용: 점수 중복 없이 다시 그리지 않음 */}
+function fail(my){wrong++;const c=cur();if(my)lastMyAns=my;if(wrong===1){record(c,false);if(!examMode&&!c._requeue&&queue.length-qi>1){const again=Object.assign({},c,{_requeue:true});queue.splice(Math.min(qi+4,queue.length),0,again);setTimeout(()=>toast('🔁 이 문제는 조금 뒤에 다시 나와요. 그때 맞히면 진짜 외운 거예요!',2800),600);}}beep(false);screenShake();haptic(/화재|누출|폭발|감전/.test(c.q)?'alarm':'fail');
+ const f=$('feedback');if(f)f.innerHTML='<div class="resultBox">❌ 오답이에요. 풀이를 볼게요.\n📌 문제: '+esc(c.q)+'\n✅ 정답: '+esc(answerText(c))+(c.exp?'\n📖 풀이: '+esc(c.exp):'')+(c.teach?'\n📖 풀이: '+esc(c.teach):'')+'</div>'
+ +(c.memo?'<div class="mnemo">💡 덤! 암기법: '+esc(c.memo)+'</div>':'')
+ +'다시 해 보세요. 힌트나 구글 AI를 써도 돼요. <button class="btn googleBtn" onclick="askGoogle()">🔎 구글 AI에 묻기</button> <button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button>';}
+function checkChoice(id){const chosen=ALL.find(x=>x.id===id);lastMyAns=chosen?answerText(chosen):'';id===cur().id?success():fail(lastMyAns);}
+function checkNum(){checkDial();}
+function nextQuest(){closePanel();qi++;if(!examMode)stopTimer();showQuest();}
+$('actBtn').onclick=openQuest;
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e')openQuest();});
+// ---------- loop ----------
+let last=performance.now();
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;
+ let mx=joyVec.x,mz=joyVec.y;
+ if(keys['a']||keys['arrowleft'])mx-=1;if(keys['d']||keys['arrowright'])mx+=1;if(keys['w']||keys['arrowup'])mz-=1;if(keys['s']||keys['arrowdown'])mz+=1;
+ const len=Math.hypot(mx,mz);let moving=false;
+ if(len>.12){mx/=Math.max(1,len);mz/=Math.max(1,len);
+  const ay=viewMode==='first'?fpYaw:camYaw;const sin=Math.sin(ay),cos=Math.cos(ay);
+  const wx=mx*cos+mz*sin,wz=-mx*sin+mz*cos; // camera-relative: stick up = screen up, stick right = screen right
+  const sp=11*dt,nx=player.position.x+wx*sp,nz=player.position.z+wz*sp;
+  if(!collide(nx,player.position.z))player.position.x=nx;
+  if(!collide(player.position.x,nz))player.position.z=nz;
+  player.rotation.y=Math.atan2(wx,wz);moving=true;haptic('step');}
+ walkT+=dt*(moving?11:2);legL.rotation.x=Math.sin(walkT)*(moving?.7:.05);legR.rotation.x=-Math.sin(walkT)*(moving?.7:.05);armL.rotation.x=-Math.sin(walkT)*(moving?.65:.04);armR.rotation.x=Math.sin(walkT)*(moving?.65:.04);
+ const jumping=performance.now()<jumpUntil;player.position.y=Math.abs(Math.sin(walkT))*(moving?.1:.03)+(jumping?Math.sin((jumpUntil-performance.now())/750*Math.PI)*.85:0);if(performance.now()<spinUntil)player.rotation.y+=dt*9;player.rotation.z=moving?Math.sin(walkT)*.06:Math.sin(now/900)*.015;player.scale.y=1+Math.sin(now/700)*.008;
+ if(viewMode==='first'){const bob=moving?Math.abs(Math.sin(walkT))*.07:0;
+  camera.position.set(player.position.x,1.72+bob,player.position.z);
+  const fx=-Math.sin(fpYaw)*Math.cos(fpPitch),fz=-Math.cos(fpYaw)*Math.cos(fpPitch);
+  camera.lookAt(player.position.x+fx,1.72+bob+Math.sin(fpPitch),player.position.z+fz);
+  if(!moving)player.rotation.y=Math.atan2(fx,fz);
+ }else{camera.position.set(Math.max(-64,Math.min(64,player.position.x+Math.sin(camYaw)*Math.cos(camPitch)*camDist)),Math.max(2.4,Math.sin(camPitch)*camDist+2),Math.max(-64,Math.min(64,player.position.z+Math.cos(camYaw)*Math.cos(camPitch)*camDist)));
+  camera.lookAt(player.position.x,1.6,player.position.z);}
+ const c=cur();
+ if(c){const dx=curPoint.x-player.position.x,dz=curPoint.z-player.position.z;const d=Math.hypot(dx,dz);
+  const ay2=viewMode==='first'?fpYaw:camYaw;const sin=Math.sin(ay2),cos=Math.cos(ay2);
+  const fwd=dx*(-sin)+dz*(-cos), right=dx*cos+dz*(-sin);
+  const ang=Math.atan2(right,fwd);
+  $('arrow').style.transform='rotate('+(ang*180/Math.PI)+'deg)';
+  const near=d<4.2;if(near&&!wasNear)haptic('arrive');wasNear=near;$('crosshair').className=near?'near':'';
+  $('dist').textContent=near?'도착!':Math.round(d)+'m';
+  $('actBtn').textContent=near?'🔍 점검하기':'점검하기\n'+Math.round(d)+'m';
+  $('nextAction').textContent=$('panel').style.display==='flex'?'📖 배우고 맞혀 보세요. 막히면 💡 힌트!':(near?'② 도착했어요! 오른쪽 [점검하기]를 누르세요':'① 화살표 방향으로 노란 빛기둥까지 가세요 · '+Math.round(d)+'m');
+  guideDots.forEach((dot,i)=>{const t=(i+1)/(guideDots.length+1);dot.position.set(player.position.x+dx*t,.35+Math.sin(now/240+i)*.12,player.position.z+dz*t);dot.visible=!near;});
+  const pulse=1+Math.sin(now/300)*.16;ring.scale.set(pulse,pulse,1);
+  marker.material.opacity=.25+Math.abs(Math.sin(now/350))*.25;}
+ updateFacilityAnim(now,dt);renderer.render(scene,camera);}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+// ---------- v5: weakness / schedule / mnemo quiz / report / verify / backup / offline ----------
+function showWeak(){store.chStats=store.chStats||{};const rows=Object.keys(CHAPTERS).map(ch=>{const st=store.chStats[ch]||{try:0,ok:0};const acc=st.try?Math.round(st.ok/st.try*100):null;const list=stageCards(ch),d=list.filter(c=>done.includes(c.id)).length;return{ch,acc,try:st.try,d,total:list.length};})
+ .sort((a,b)=>(a.acc===null?101:a.acc)-(b.acc===null?101:b.acc));
+ let h='<p class="small">정확도가 낮은 구역부터 보여줘요. 약한 구역부터 복습하면 점수가 빨리 올라요.</p>';
+ h+=rows.map(r=>'<button class="stage" onclick="startStage(\''+r.ch+'\')">'+CHAPTERS[r.ch][0]+'<br><span class="small">진행 '+r.d+'/'+r.total+' · 정확도 '+(r.acc===null?'아직 기록 없음':r.acc+'% ('+r.try+'회 시도)')+'</span></button>').join('');
+ const weak=rows.find(r=>r.acc!==null&&r.acc<70)||rows[0];
+ h+='<div class="row"><button class="btn" onclick="startStage(\''+weak.ch+'\')">🎯 가장 약한 구역부터 복습</button></div>';
+ menuPage('🎯 약점 분석',h);}
+function showSchedule(){const now=Date.now();const due=ALL.filter(c=>store.srs[c.id]&&store.srs[c.id].due<=now);
+ const soon=ALL.filter(c=>store.srs[c.id]&&store.srs[c.id].due>now).sort((a,b)=>store.srs[a.id].due-store.srs[b.id].due).slice(0,10);
+ let h='<p class="small">오늘 복습할 카드 <b>'+due.length+'장</b> · 오답 노트 '+Object.keys(store.wrongNote).length+'장 · 연속 '+store.streak+'일</p>';
+ if(due.length)h+='<div class="row"><button class="btn" onclick="startSrs()">🔁 지금 복습 시작</button></div>';
+ h+='<h3>다가오는 복습</h3>'+(soon.length?soon.map(c=>'<p class="small">'+new Date(store.srs[c.id].due).toLocaleDateString('ko-KR')+' — '+esc(c.q)+'</p>').join(''):'<p class="small">예정된 복습이 없어요. 퀘스트를 완료하면 간격 반복이 쌓여요.</p>');
+ h+='<p class="small">추천: 매일 오늘의 퀘스트 5장 + 복습 카드 + 오답 노트 순서로 돌리세요.</p>';
+ menuPage('🗓 복습 스케줄',h);}
+function startMnemoQuiz(){const list=ALL.filter(c=>c.memo);if(!list.length){alert('암기법 카드가 없어요.');return;}
+ queue=list.slice().sort(()=>Math.random()-.5).slice(0,10).map(c=>Object.assign({},c,{q:'💡 암기법 퀴즈: "'+c.memo+'" — 이 암기법이 가리키는 문제의 정답은? ('+c.q+')'}));
+ qi=0;modeLabel='암기법 퀴즈';examMode=false;stopTimer();$('menu').style.display='none';showQuest();}
+function showReport(){const lines=['📋 학습 리포트 ('+todayStr()+')','점수 '+store.score+' · 레벨 '+level()+' · 연속 '+store.streak+'일','외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장 · 배지 '+store.badges.length+'개'];
+ Object.keys(PARTS).forEach(k=>{const list=partCards(k),d=list.filter(c=>done.includes(c.id)).length,st=store.stats[k]||{try:0,ok:0};lines.push(PARTS[k].name+': '+d+'/'+list.length+'장, 정확도 '+(st.try?Math.round(st.ok/st.try*100):0)+'%');});
+ lines.push('오답 노트 '+Object.keys(store.wrongNote).length+'장 · 즐겨찾기 '+store.fav.length+'장');
+ const txt=lines.join('\n');
+ menuPage('📋 학습 리포트','<div class="resultBox">'+esc(txt)+'</div><div class="row"><button class="btn" onclick="copyReport()">📋 리포트 복사</button></div>');
+ window._reportTxt=txt;}
+function copyReport(){if(navigator.clipboard&&window._reportTxt)navigator.clipboard.writeText(window._reportTxt).then(()=>alert('복사했어요.')).catch(()=>{});}
+
+function showCredits(){const h='<div class="resultBox">🎮 게임 소스·에셋 출처 (라이선스 확인된 무료 공개 소스만 사용)\n'
+ +'• Three.js — MIT 라이선스 (3D 엔진, CDN 로딩)\n'
+ +'• Game-Anything (HKUDS) — MIT. "퀴즈가 아니라 규칙으로 이기는 게임" 원칙만 참고, 코드 복사 없음\n'
+ +'• Kenney 게임 에셋 — CC0 (공개 도메인). 저폴리 색감·구성 참고, 파일 직접 사용 없음\n'
+ +'• ambientCG / Poly Haven — CC0 텍스처·HDRI. 콘크리트·금속 질감 방향 참고, 텍스처는 코드로 직접 생성\n'
+ +'• HexGL·Phaser 등 오픈소스 HTML5 게임 — MIT. 콤보·파티클·연출 방식 참고, 코드 복사 없음\n'
+ +'• 모든 3D 모델·도식·사운드는 이 파일 안에서 직접 만들었어요. 저작권 에셋은 쓰지 않았어요.\n\n'
+ +'📚 시험 소스 (공개 기준)\n'
+ +'• 가스기능사: Q-Net 출제기준 2025.1.1~2028.12.31 — 가스법령 활용·가스사고 예방관리·가스시설 유지관리·가스특성 활용 4개 축, 수소 항목 추가, 필기 60문항 60분 60점 이상\n'
+ +'• 산업안전산업기사: Q-Net 출제기준 2027.1.1~2029.12.31 — 필기 4과목 80문항 120분, 과목당 40점·평균 60점 이상, 기계·건설 통합\n'
+ +'• 전기기사: Q-Net 출제기준 2027.1.1~2029.12.31 — 실기 전기설비설계 및 관리 필답 2시간 30분 60점 이상, ESS·접지피뢰 설계도서 신설\n'
+ +'• KEC(한국전기설비규정)·산업안전보건기준 수치 일부 대조 (수치 검증 노트 참고)\n\n'
+ +'⚠ 카드 수치 일부는 오래된 요점 자료 기준이에요. 시험 전 Q-Net 출제기준 원문과 대조하세요.</div>';
+ menuPage('🎮 출처·라이선스',h);}
+
+function showVerify(){const h='<div class="resultBox">📚 출제기준 범위\n• 가스기능사 2025~2028: 법령활용·사고예방관리·시설유지관리·특성활용 4축, 수소 추가\n• 산업안전산업기사 2027~2029: 4과목 80문항 120분, 과목당 40·평균 60\n• 전기기사 2027~2029 실기: 필답 2시간30분, ESS·접지피뢰 설계도서 신설\n\n✅ 확인한 기준\n• 절연저항 KEC 132: SELV·PELV 0.5MΩ / FELV·500V 이하 1.0MΩ / 500V 초과 1.0MΩ\n• 누전차단기 인체감전보호형: 정격감도전류 30mA 이하, 동작시간 0.03초 이내 (산업안전보건기준)\n• 정전작업: 전원 확인 → 차단·단로기 개방 → 잠금·꼬리표 → 잔류전하 방전 → 검전 → 단락접지 (안전보건규칙 제319조 취지, 게임은 차·단·검·접으로 단순화)\n• 변압기 병렬운전: 극성·권수비·%임피던스·저항/리액턴스 비·상회전/위상변위 일치\n• 수변전 순서 DS→VCB→MOF→TR→ACB, CT 2차 5A, PT 2차 110V\n\n⚠ 주의 표시\n• 가스 카드 수치는 오래된 요점 자료 기준이라 현행 법령과 다를 수 있어요. 시험 전 Q-Net 출제기준 대조가 필요해요.\n• MOC·통풍능력 등은 요점 공식으로 단순화했어요.</div>';
+ menuPage('🔎 수치 검증 노트',h);}
+function exportBackup(){const data={app:'gas-safety-game',ver:5,exportedAt:new Date().toISOString(),done,store};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='gas-game-backup-'+todayStr()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ if(navigator.clipboard)navigator.clipboard.writeText(JSON.stringify(data)).catch(()=>{});
+ alert('💾 백업 파일을 내려받았어요. (복사본도 클립보드에 넣었어요)');}
+function importBackup(input){const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='gas-safety-game')throw new Error('형식 다름');
+  done=Array.isArray(d.done)?d.done:[];store=Object.assign(store,d.store||{});
+  safeStore.setItem('gasGameDone',JSON.stringify(done));saveStore();alert('📥 백업을 가져왔어요.');openMenu();}
+  catch(e){alert('백업 파일을 읽지 못했어요: '+e.message);}};
+ r.readAsText(f);input.value='';}
+function cacheOffline(){if(!('caches' in window)){alert('이 브라우저는 오프라인 저장을 지원하지 않아요.');return;}
+ const urls=[location.href,'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
+ caches.open('gas-game-v5').then(c=>c.addAll(urls)).then(()=>alert('📴 오프라인 저장을 시도했어요. 같은 주소로 다시 열면 캐시가 쓰일 수 있어요. (파일 링크가 바뀌면 다시 저장해야 해요)'))
+ .catch(e=>alert('오프라인 저장에 실패했어요: '+e.message+'\n인터넷 연결 상태에서 다시 눌러 보세요.'));}
+
+applyView();openMenu();queue=stageCards('gc1');qi=0;showQuest();requestAnimationFrame(tick);window.__gameReady=true;var __b=document.getElementById('boot');if(__b)__b.style.display='none';
+</script></body></html>
