@@ -1735,4 +1735,4 @@ const _cull=[];scene.children.forEach(o=>{if(o===player||o===marker||o===ring||o
  if(o.isMesh||o.isSprite||o.isGroup)_cull.push({o,x:o.position.x,z:o.position.z,sprite:!!o.isSprite});});
 window.__cullTotal=_cull.length;
 requestAnimationFrame(tick);window.__gameReady=true;var __b=document.getElementById('boot');if(__b)__b.style.display='none';
-</script></body></html>
+</script><script defer src="integrations.js"></script></body></html>
