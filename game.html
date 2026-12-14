@@ -160,6 +160,15 @@ textarea.expInput{min-height:112px;line-height:1.55;resize:vertical}
 @media(max-width:560px){.healthSign{font-size:23px}.explosion b{font-size:24px}}
 
 /* v38 question-first field actions */
+.qHead{position:sticky;top:-20px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#12283d;padding:10px 0 8px;margin:-6px 0 6px;border-bottom:2px solid #2e6da4}
+.qHead .tag{margin-bottom:0;font-size:14px;font-weight:800;padding:6px 12px}
+.qHeadBtns{display:flex;gap:6px}
+.qHeadBtns .btn{min-height:44px;padding:8px 14px;font-size:15px}
+.fetchCount{font-size:clamp(20px,3vw,26px);font-weight:950;background:#7d6608;border:2px solid #f9e79f;border-radius:14px;padding:12px;margin:10px 0;text-align:center}
+.shelfLoc{display:block;font-size:12px;font-weight:900;color:#1c6dd9;margin-bottom:4px}
+.leakGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.leakCell{min-height:84px;font-size:34px;background:#1a3a56;border:3px solid #356;border-radius:14px;cursor:pointer}
+.leakCell.hot{border-color:#e74c3c;background:#5b1a1a}.leakCell.warm{border-color:#f39c12}.leakCell.found{border-color:#2ecc71;background:#0e2a1a}
 .bigQ{font-size:clamp(28px,4.6vw,44px);font-weight:950;line-height:1.28;letter-spacing:-.02em;margin:4px 0 14px;color:#fff}
 .actionTitle{font-size:clamp(20px,3vw,28px);font-weight:950;margin:0 0 10px;color:#ffe600}
 .fieldScene{background:linear-gradient(180deg,#bfe3f5 0 62%,#77858e 63%);border:3px solid #2e6da4;border-radius:16px;padding:8px;margin:8px 0;color:#123;overflow:hidden}
@@ -188,7 +197,7 @@ textarea.expInput{min-height:112px;line-height:1.55;resize:vertical}
 <div id="boot"><div id="bootBox"><h1>🏭 안전관리자 현장 대모험</h1><div class="spin" id="bootSpin"></div><div id="bootMsg">현장을 불러오는 중이에요…</div><button id="bootRetry" onclick="location.reload()">↻ 다시 불러오기</button> <button id="bootBack" onclick="location.href='./'" style="display:none;margin-top:16px;background:#5d6d7e;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800">🃏 단답카드로 돌아가기</button></div></div><div id="c"></div>
 <div id="hud"><div id="questTitle">안전관리자 현장 대모험</div><div id="questDesc"></div><div id="meta"></div><div id="bar"><div id="barFill"></div></div></div>
 <div id="compass"><span id="arrow">⬆</span><br><span id="dist"></span></div><div id="minimap"><canvas id="mmCanvas" width="168" height="168"></canvas><div class="mmTitle">🗺 미니맵 · 주황 점=점검대</div></div><div id="nextAction">① 스테이지를 골라 시작하세요</div>
-<div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><button class="btn" id="guideBtn" style="background:#e67e22">🧭 길안내 Q</button><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
+<div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><button class="btn" id="guideBtn" style="background:#e67e22">🧭 길안내 Q</button><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="weatherBtn" style="background:#2e4053">☀ 낮</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
 <div id="joy"><div id="stick"></div></div>
 <button id="runBtn">🏃<br>달리기</button>
 <button id="actBtn">점검하기</button>
@@ -269,7 +278,7 @@ const PARTS={gas:{name:'🔥 가스기능사편',chs:['gc1','gc2','gc3','gc4'],c
  sim:{name:'🏭 현장 시뮬레이션',chs:['sim'],color:'#117a65',desc:'직접 설치·측정·계산·판정하는 다단계 작업 22개 (88단계)'}};
 let modeLabel='',examMode=false,examEnd=0,timerInt=null,questStart=0;
 let store={};try{store=JSON.parse(safeStore.getItem('gasGameV2')||'{}')||{}}catch(e){store={}}
-store=Object.assign({score:0,streak:0,lastDay:'',wrongNote:{},srs:{},fav:[],badges:[],stats:{},sound:true,vibe:true,viewMode:'third',tts:false,timerMode:false,dim:false,lastStage:'gc1',combo:0,bestCombo:0},store);
+store=Object.assign({score:0,streak:0,lastDay:'',wrongNote:{},srs:{},fav:[],badges:[],stats:{},sound:true,vibe:true,viewMode:'third',tts:false,timerMode:false,dim:false,lastStage:'gc1',combo:0,bestCombo:0,skippedIds:[],weather:'day'},store);
 function saveStore(){try{safeStore.setItem('gasGameV2',JSON.stringify(store))}catch(e){}}
 function partOf(c){for(const k in PARTS)if(PARTS[k].chs.includes(c.ch))return k;return'gas';}
 function partCards(k){return ALL.filter(c=>PARTS[k].chs.includes(c.ch));}
@@ -408,7 +417,19 @@ function mesh(geo,color,x,y,z,ry){const m=new THREE.Mesh(geo,matC(color));m.posi
 function pipe(x1,z1,x2,z2,y,r,color){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz);const m=mesh(new THREE.CylinderGeometry(r||.16,r||.16,len,12),color||0xb8c4cc,(x1+x2)/2,y||1.1,(z1+z2)/2);m.rotation.z=Math.PI/2;m.rotation.y=-Math.atan2(dz,dx);return m;}
 function valve(x,z,color){pipe(x,z,x,z+0.01,1.15,.12,0x8a979f);const t=mesh(new THREE.TorusGeometry(.34,.07,10,24),color||0xc0392b,x,1.55,z);t.rotation.x=Math.PI/2.4;return t;}
 function gasCyl(x,z,color){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,1.5,16),new THREE.MeshLambertMaterial({color}));b.position.y=.75;b.castShadow=true;g.add(b);const cap=new THREE.Mesh(new THREE.SphereGeometry(.34,16,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshLambertMaterial({color}));cap.position.y=1.5;g.add(cap);const v=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.28,10),new THREE.MeshLambertMaterial({color:0xd9b23a}));v.position.y=1.92;g.add(v);g.position.set(x,0,z);scene.add(g);return g;}
-function building(x,z,w,d,h,color,sign){box(x,z,w,d,h,color);box(x,z+d/2+.06,w*.92,.12,.9,0x2e4a5e,h-.7);for(let i=-1;i<=1;i++)box(x+i*w/3.4,z+d/2+.08,1.15,.1,1.25,0x5f93b8,h/2+.4);box(x,z,w+.7,d+.7,.28,0x5d6d7e,h+.14);if(sign)label(sign,x,h+1.5,z,.72);}
+function building(x,z,w,d,h,color,sign){
+ const ACC=[0xe67e22,0x16a085,0x2471a3,0x8e44ad,0xc0392b,0x27ae60,0xd4ac0d,0x2e86c1];
+ const ROOF=[0x935116,0x145a32,0x1a5276,0x6c3483,0x922b21,0x117a65,0x7d6608,0x154360];
+ let seed=0;const key=(sign||'')+x+'_'+z;for(let i=0;i<key.length;i++)seed+=key.charCodeAt(i)*(i+3);
+ const acc=ACC[seed%ACC.length],roof=ROOF[seed%ROOF.length];
+ box(x,z,w,d,h,color);
+ box(x,z+d/2+.06,w*.92,.12,.9,acc,h-.7);                       // 색 띠 간판
+ for(let i=-1;i<=1;i++)box(x+i*w/3.4,z+d/2+.08,1.15,.1,1.25,0xbfe3f5,h/2+.4); // 밝은 창
+ for(let i=-1;i<=1;i++)box(x+i*w/3.4,z+d/2+.09,1.3,.1,.16,acc,h/2+1.1);        // 창 위 차양
+ box(x,z+d/2+.35,w*.5,.7,.18,acc,1.05);                        // 출입구 캐노피
+ box(x,z,w+.7,d+.7,.3,roof,h+.15);                             // 지붕 색
+ box(x,z,1.4,1.4,.8,acc,h+.65);                                // 옥탑 설비
+ if(sign)label(sign,x,h+1.9,z,.72);}
 function hTank(x,z,color,sign){const t=mesh(new THREE.CylinderGeometry(1.9,1.9,8.5,24),color,x,2.35,z);t.rotation.z=Math.PI/2;[-3.4,3.4].forEach(o=>{const cap=mesh(new THREE.SphereGeometry(1.9,20,14),color,x+o*1.18,2.35,z);cap.scale.x=.45;box(x+o,z,1.1,2.8,1.1,0x7f8c8d);});colliders.push({x1:x-5.2,x2:x+5.2,z1:z-2.35,z2:z+2.35});pipe(x,z+1.9,x,z+5,1.0,.18,0xd9b23a);valve(x+1.6,z+3.4,0xc0392b);if(sign)label(sign,x,5.6,z,.8);}
 function truck(x,z,ry){const g=new THREE.Group();const bed=new THREE.Mesh(new THREE.BoxGeometry(7.6,.5,2.5),new THREE.MeshLambertMaterial({color:0x34495e}));bed.position.y=1.05;bed.castShadow=true;g.add(bed);const cab=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.1,2.4),new THREE.MeshLambertMaterial({color:0x2471a3}));cab.position.set(4.7,1.75,0);cab.castShadow=true;g.add(cab);const glass=new THREE.Mesh(new THREE.BoxGeometry(.14,1.0,2.0),new THREE.MeshLambertMaterial({color:0xaed6f1}));glass.position.set(5.78,2.15,0);g.add(glass);[[-2.7,-1.25],[-2.7,1.25],[2.6,-1.25],[2.6,1.25],[4.8,-1.25],[4.8,1.25]].forEach(w=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.34,18),new THREE.MeshLambertMaterial({color:0x1b1b1b}));wh.rotation.x=Math.PI/2;wh.position.set(w[0],.52,w[1]);g.add(wh);});const cols=[0x27ae60,0xf1c40f,0xe67e22,0xecf0f1,0x935116,0x2471a3];cols.forEach((c,i)=>{const cc=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,1.7,14),new THREE.MeshLambertMaterial({color:c}));cc.position.set(-3+i*1.05,2.15,i%2?.55:-.55);cc.castShadow=true;g.add(cc);});g.position.set(x,0,z);g.rotation.y=ry||0;scene.add(g);colliders.push({x1:x-5.8,x2:x+5.8,z1:z-1.9,z2:z+1.9});return g;}
 function transformer(x,z){box(x,z,5.4,3.6,3.6,0x3f6b5c);for(let i=0;i<7;i++)box(x-2.4+i*.8,z+1.95,.28,.16,3.0,0x2f5245,1.8);[-1.7,0,1.7].forEach(o=>{cyl(x+o,z,0.16,1.7,0x8e5b33).position.y=4.45;mesh(new THREE.SphereGeometry(.3,12,10),0xc0c8ce,x+o,5.45,z);});label('변압기',x,6.6,z,.72);}
@@ -440,18 +461,18 @@ for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const hill=mesh(new THREE.ConeGeome
 for(let i=0;i<36;i++){const a=i/36*Math.PI*2+.1;tree(Math.cos(a)*(74+(i%3)*5),Math.sin(a)*(74+(i%4)*5));}
 const sunDisc=new THREE.Mesh(new THREE.CircleGeometry(9,32),new THREE.MeshBasicMaterial({color:0xfff6c9,fog:false}));sunDisc.position.set(120,95,-170);sunDisc.lookAt(0,10,0);scene.add(sunDisc);
 // zone-specific dressing
-building(-42,-36,9,7,6,0xe8eef2,'가스 관리동');hTank(-25,-34,0xf4f6f7,'LPG 저장탱크');
+building(-42,-36,9,7,6,0xf5cba7,'가스 관리동');hTank(-25,-34,0xf4f6f7,'LPG 저장탱크');
 [0x27ae60,0xf1c40f,0xe67e22,0xecf0f1,0x935116,0x2471a3].forEach((c,i)=>gasCyl(-43+i*1.35,-17,c));
 label('용기 도색 베이',-39.6,3.4,-17,.78);truck(-30,-13,0);
-building(-42,-4,9,7,5.5,0xdfe9f2,'충전실');pipe(-37,-4,-27,-4,1.25,.2,0xd9b23a);valve(-32,-4,0xc0392b);hTank(-25,8,0xf9e79f,'저장탱크');
-building(-42,27,9,7,6,0xe6eef5,'압축기실');cyl(-27,27,1.7,5,0x85c1e9);cyl(-23.5,27,1.25,4,0xf5b041);pipe(-37,27,-25,27,1.4,.18,0xb8c4cc);label('정압기·계측',-30,6.8,27,.78);
-building(-9,-41,10,7,6,0xefe6f7,'안전관리동');box(8,-40,11,.5,2.3,0xb03a2e,1.15);label('방호벽',8,3.6,-40,.72);[[-6,-27],[6,-27]].forEach(c=>cone(c[0],c[1]));
-building(25,-36,10,7,6,0xfdebd0,'안전교육장');scaffold(43,-33);label('보호구·표지',34,4.2,-17,.78);
+building(-42,-4,9,7,5.5,0xaed6f1,'충전실');pipe(-37,-4,-27,-4,1.25,.2,0xd9b23a);valve(-32,-4,0xc0392b);hTank(-25,8,0xf9e79f,'저장탱크');
+building(-42,27,9,7,6,0xf9e79f,'압축기실');cyl(-27,27,1.7,5,0x85c1e9);cyl(-23.5,27,1.25,4,0xf5b041);pipe(-37,27,-25,27,1.4,.18,0xb8c4cc);label('정압기·계측',-30,6.8,27,.78);
+building(-9,-41,10,7,6,0xd2b4de,'안전관리동');box(8,-40,11,.5,2.3,0xb03a2e,1.15);label('방호벽',8,3.6,-40,.72);[[-6,-27],[6,-27]].forEach(c=>cone(c[0],c[1]));
+building(25,-36,10,7,6,0xf5b7b1,'안전교육장');scaffold(43,-33);label('보호구·표지',34,4.2,-17,.78);
 [0xf1c40f,0xe67e22,0x2471a3].forEach((c,i)=>gasCyl(27+i*1.5,-15,c));
-building(25,-4,9,7,5.5,0xf9ebea,'위험성평가실');box(43,2,6,4,3.2,0xaab7b8);label('설비 점검',43,5.2,2,.72);
-crane(29,27);scaffold(45,34);building(24,40,9,7,5.5,0xfef9e7,'기계·건설');
-transformer(-8,38);breaker(6,34,'차단기 CB');breaker(10,38,'단로기 DS');building(11,45,9,6,5,0xe8daef,'화학설비실');
-transformer(-9,-8);breaker(7,-9,'차단기 CB');breaker(10,-4,'단로기 DS');building(9,8,9,6,5.2,0xfdf2e9,'수변전실');
+building(25,-4,9,7,5.5,0xa9dfbf,'위험성평가실');box(43,2,6,4,3.2,0xaab7b8);label('설비 점검',43,5.2,2,.72);
+crane(29,27);scaffold(45,34);building(24,40,9,7,5.5,0xfad7a0,'기계·건설');
+transformer(-8,38);breaker(6,34,'차단기 CB');breaker(10,38,'단로기 DS');building(11,45,9,6,5,0xbb8fce,'화학설비실');
+transformer(-9,-8);breaker(7,-9,'차단기 CB');breaker(10,-4,'단로기 DS');building(9,8,9,6,5.2,0x85c1e9,'수변전실');
 pipe(-6,-8,7,-8,4.6,.1,0x555555);pipe(7,-9,10,-4,4.6,.1,0x555555);
 [[-16,14],[16,14],[-16,-14],[16,-14]].forEach(c=>cone(c[0],c[1]));
 
@@ -621,14 +642,22 @@ const guideBeam=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,1,8),new THREE
  label('🚧 현장 경계',-B,3.4,0,.9);label('🚧 현장 경계',B,3.4,0,.9);})();
 // ---------- movement / camera ----------
 let joyVec={x:0,y:0},keys={},camYaw=0,camPitch=.62,camDist=20,targetPos=null,walkT=0;
-let viewMode=store.viewMode==='first'?'first':'third',fpYaw=.6,fpPitch=0,fpFov=62,wasNear=false;
+let viewMode=store.viewMode==='first'?'first':'third',fpYaw=.6,fpPitch=0,fpFov=62,wasNear=false,lastDragAt=0;
 function applyView(){const first=viewMode==='first';player.visible=!first;$('crosshair').style.display=first?'block':'none';$('fpVignette').style.display=first?'block':'none';
  $('viewBtn').textContent=first?'👁 3인칭':'👁 1인칭';camera.fov=first?fpFov:55;camera.updateProjectionMatrix();
- $('nextAction').textContent=first?'👁 1인칭: 화면을 드래그해 둘러보고, 조준점이 초록이면 점검하세요':'👁 3인칭으로 돌아왔어요';}
+ $('nextAction').textContent=first?'👁 1인칭: 퀘스트 방향으로 카메라가 자동으로 돌아가요. 드래그하면 잠시 멈춰요':'👁 3인칭으로 돌아왔어요';}
+function questYaw(){return Math.atan2(-(curPoint.x-player.position.x),-(curPoint.z-player.position.z));}
 function toggleView(){viewMode=viewMode==='first'?'third':'first';store.viewMode=viewMode;saveStore();
- if(viewMode==='first'){fpYaw=camYaw;fpPitch=0;}else{camYaw=fpYaw;}
+ if(viewMode==='first'){fpYaw=cur()?questYaw():camYaw;fpPitch=0;lastDragAt=0;}else{camYaw=fpYaw;}
  haptic('switch');applyView();}
 $('viewBtn').onclick=toggleView;
+function applyWeather(){const w=store.weather||'day';const btn=$('weatherBtn');
+ if(w==='night'){scene.background.set(0x0d1b2e);scene.fog.color.set(0x16283d);scene.fog.near=55;scene.fog.far=150;sun.intensity=.22;renderer.toneMappingExposure=store.dim?0.6:0.72;if(btn)btn.textContent='🌙 야간';}
+ else if(w==='rain'){scene.background.set(0x5d7d99);scene.fog.color.set(0x7d99b3);scene.fog.near=38;scene.fog.far=120;sun.intensity=.45;renderer.toneMappingExposure=store.dim?0.66:0.8;if(btn)btn.textContent='🌧 비';}
+ else{scene.background.set(0x6ea3cc);scene.fog.color.set(0x9dbfd8);scene.fog.near=95;scene.fog.far=230;sun.intensity=.8;renderer.toneMappingExposure=store.dim?0.72:0.88;if(btn)btn.textContent='☀ 낮';}}
+function cycleWeather(){store.weather=store.weather==='day'?'night':store.weather==='night'?'rain':'day';saveStore();applyWeather();haptic('switch');
+ toast(store.weather==='night'?'🌙 야간 근무예요. 표지·조명을 확인하세요.':store.weather==='rain'?'🌧 비 오는 날이에요. 미끄럼·감전을 조심하세요.':'☀ 낮 근무로 돌아왔어요.',2400);}
+$('weatherBtn').onclick=cycleWeather;applyWeather();
 let autoWalk=false;
 function toggleGuide(){if(!cur()){toast('먼저 스테이지를 골라 주세요.',2000);return;}
  autoWalk=!autoWalk;$('guideBtn').textContent=autoWalk?'🧭 안내 중… Q 끄기':'🧭 길안내 Q';
@@ -659,7 +688,7 @@ let dragId=null,lastX=0,lastY=0;const ptrs=new Map();let pinchD=0;
 renderer.domElement.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===1){dragId=e.pointerId;lastX=e.clientX;lastY=e.clientY;}else{dragId=null;const a=[...ptrs.values()];pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});
 renderer.domElement.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinchD>0&&d>0){if(viewMode==='first'){fpFov=Math.max(42,Math.min(78,fpFov*pinchD/d));camera.fov=fpFov;camera.updateProjectionMatrix();}else camDist=Math.max(10,Math.min(48,camDist*pinchD/d));}pinchD=d;return;}
- if(e.pointerId!==dragId)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(viewMode==='first'){fpYaw-=dx*.006;fpPitch=Math.max(-.95,Math.min(.95,fpPitch-dy*.005));}else{camYaw-=dx*.008;camPitch=Math.max(.3,Math.min(1.4,camPitch+dy*.006));}lastX=e.clientX;lastY=e.clientY;});
+ if(e.pointerId!==dragId)return;lastDragAt=performance.now();const dx=e.clientX-lastX,dy=e.clientY-lastY;if(viewMode==='first'){fpYaw-=dx*.006;fpPitch=Math.max(-.95,Math.min(.95,fpPitch-dy*.005));}else{camYaw-=dx*.008;camPitch=Math.max(.3,Math.min(1.4,camPitch+dy*.006));}lastX=e.clientX;lastY=e.clientY;});
 ['pointerup','pointercancel'].forEach(ev=>renderer.domElement.addEventListener(ev,e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinchD=0;if(e.pointerId===dragId)dragId=null;}));
 renderer.domElement.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 addEventListener('wheel',e=>{if(viewMode==='first'){fpFov=Math.max(42,Math.min(78,fpFov+e.deltaY*.03));camera.fov=fpFov;camera.updateProjectionMatrix();}else camDist=Math.max(10,Math.min(48,camDist+e.deltaY*.02));});
@@ -676,7 +705,7 @@ function questPoint(c){const st=stations[c.ch];const o=OFFSETS[qi%OFFSETS.length
 function showQuest(){const c=cur();if(!c){stageClear();return;}hintLv=0;wrong=0;
  curPoint=questPoint(c);marker.position.set(curPoint.x,4.5,curPoint.z);bang.position.set(curPoint.x,6.2,curPoint.z);ring.position.set(curPoint.x,.18,curPoint.z);
  $('questTitle').textContent=examQ(c);
- $('questDesc').textContent='➡ '+fieldTitle(fieldKind(c))+' · '+(qi+1)+'/'+queue.length;
+ $('questDesc').textContent='🏷 '+examTag(c)+' · ➡ '+fieldTitle(fieldKind(c))+' · '+(qi+1)+'/'+queue.length;
  $('meta').textContent=CHAPTERS[c.ch][0]+' · ⭐'+store.score;questStart=Date.now();comboHud();const isEm=/화재|누출|폭발|감전|응급/.test(c.q);document.body.classList.toggle('emergency',isEm);if(isEm){haptic('alarm');toast('🚨 응급상황! 순서를 떠올리며 침착하게 대응하세요.',2600);}if(store.timerMode&&!examMode)startTimer();
  $('barFill').style.width=(done.filter(id=>cards.some(x=>x.id===id)).length/160*100)+'%';saveSnapshot();
 }
@@ -706,6 +735,7 @@ function openMenu(){stopTimer();examMode=false;touchStreak();
  h+='<h3>학습 기능</h3><div class="featGrid">'
  +'<button class="feat" onclick="startToday()">📅 오늘의 퀘스트</button>'
  +'<button class="feat" onclick="startWrong()">📕 오답 노트 ('+Object.keys(store.wrongNote).length+')</button>'
+ +'<button class="feat" onclick="startSkipped()">⏭ 미룬 문제 ('+(store.skippedIds||[]).length+')</button>'
  +'<button class="feat" onclick="startSrs()">🔁 간격 반복 복습 ('+ALL.filter(c=>store.srs[c.id]&&store.srs[c.id].due<=Date.now()).length+'장)</button>'
  +'<button class="feat" onclick="startFav()">⭐ 즐겨찾기 ('+store.fav.length+')</button>'
  +'<button class="feat" onclick="showStats()">📊 통계</button>'
@@ -751,15 +781,16 @@ function showConceptMap(){let h='<p class="small">구역을 누르면 그 구역
  menuPage('🗺 개념 지도',h);}
 $('menuBtn').onclick=openMenu;
 function answerText(c){return c.type==='num'?c.ans+c.unit:c.a.join(' · ');}
-function examQ(c){const part=partOf(c);
- const tag=part==='gas'?'[가스기능사 필기 핵심]':part==='safe'?'[산업안전산업기사 필기 핵심]':part==='prac'?'[산업안전산업기사 실기]':part==='sim'?'[현장 시뮬레이션]':'[전기기사 실기 핵심]';
+function examTag(c){const part=partOf(c);
+ return part==='gas'?'가스기능사 필기 핵심':part==='safe'?'산업안전산업기사 필기 핵심':part==='prac'?'산업안전산업기사 실기':part==='sim'?'현장 시뮬레이션':'전기기사 실기 핵심';}
+function examQ(c){
  const q=c.q.replace(/\?$/,'');
- if(c.steps)return tag+' '+q;
- if(c.type==='num')return tag+' 다음 계산·기준으로 옳은 값은? — '+q;
- if(/순서/.test(q))return tag+' 다음 중 순서로 옳은 것은? — '+q;
- if(/아닌 것|틀린 것/.test(q))return tag+' 다음 중 옳지 않은 것은? — '+q;
- if(/종류|구분|차이|예|원칙|조건|기준|방법|대책|장치|역할|목적|정의|의미|공식/.test(q))return tag+' 다음 중 옳은 것은? — '+q;
- return tag+' '+q+'에 대한 설명으로 옳은 것은?';}
+ if(c.steps)return q;
+ if(c.type==='num')return '다음 계산·기준으로 옳은 값은? — '+q;
+ if(/순서/.test(q))return '다음 중 순서로 옳은 것은? — '+q;
+ if(/아닌 것|틀린 것/.test(q))return '다음 중 옳지 않은 것은? — '+q;
+ if(/종류|구분|차이|예|원칙|조건|기준|방법|대책|장치|역할|목적|정의|의미|공식/.test(q))return '다음 중 옳은 것은? — '+q;
+ return q+'에 대한 설명으로 옳은 것은?';}
 function teachText(c){let t=c.teach||('핵심은 이거예요: '+answerText(c));if(c.exp)t+='\n'+c.exp;if(c.memo)t+='\n💡 암기법: '+c.memo;if(c.tbl)t+='\n표: '+c.tbl.head.join(' | ')+'\n'+c.tbl.rows.map(r=>r.join(' | ')).join('\n');return t;}
 function distractors(c){const mine=answerText(c);
  const toks=t=>new Set(t.replace(/[^0-9a-zA-Z가-힣]/g,' ').split(/\s+/).filter(x=>x.length>=2));
@@ -833,7 +864,7 @@ function cbtOptions(c){const k=kindOf(c);
  return opts.map(o=>({label:answerText(o),ok:o.id===c.id}));}
 function cbtHtml(c){const opts=cbtOptions(c);miniState={kind:'cbt',opts:opts,sel:-1};
  const part=partOf(c);
- const examName=part==='gas'?'가스기능사 필기 CBT':part==='safe'?'산업안전산업기사 필기 CBT':'전기기사 실기 CBT';
+ const examName=part==='gas'?'가스기능사 필기 CBT':part==='safe'?'산업안전산업기사 필기 CBT':part==='prac'?'산업안전산업기사 실기 CBT':part==='sim'?'현장 시뮬레이션 CBT':'전기기사 실기 CBT';
  return '<div class="cbtBox"><div class="cbtHead"><span>📝 '+examName+'</span><span>문항 '+(qi+1)+' / '+queue.length+'</span></div>'
  +'<div class="cbtQ">'+esc(examQ(c))+'</div>'
  +opts.map((o,i)=>'<button class="cbtOpt" id="cbtOpt'+i+'" onclick="pickCbt('+i+')"><span class="num">'+(i+1)+'</span>'+esc(o.label)+'</button>').join('')
@@ -867,8 +898,13 @@ function challengeHtml(c){const toggle='<div class="modeRow"><button class="btn"
   return toggle+qBox+'<div class="mini"><p><b>⚠ 위험도(가능성×중대성)가 큰 설비부터 수리하세요</b></p>'+fac.map((f,i)=>'<button class="seqBtn" data-risk="'+(f.p*f.s)+'" onclick="tapRisk(this)">'+f.n+' · 가능성 '+f.p+' × 중대성 '+f.s+'</button>').join('')+'</div>'+tail;}
  if(k==='truck'){miniState.load=0;const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
   return toggle+qBox+'<div class="mini"><p><b>🚚 트럭에 용기를 싣고, 운반 판단을 하세요</b></p><div style="font-size:54px">🚚 <span id="loadIcons"></span></div><button class="btn" onclick="loadTruck()">🧯 용기 싣기 (<span id="loadCnt">0</span>)</button><p class="small">다 실었으면 아래에서 위 문제의 정답과 정확히 같은 판단을 고르세요. 맞히면 트럭이 출발해요.</p>'+opts.map(o=>'<button class="choice" onclick="checkChoice(\''+o.id+'\')">'+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
- if(k==='equip'){const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
-  return toggle+qBox+'<div class="mini"><p><b>🦺 위 문제의 정답과 정확히 같은 것을 골라 착용하세요</b></p><div style="font-size:56px" id="equipAvatar">🧑‍🏭</div><div class="equipGrid">'+opts.map(o=>'<button class="equip" onclick="checkChoice(\''+o.id+'\')">🦺<br>'+esc(answerText(o))+'</button>').join('')+'</div></div>'+tail;}
+ if(k==='equip'&&/누출|검지기|탐지|가스 냄새/.test(c.q+answerText(c))){const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
+  miniState={kind:'leak',leak:Math.floor(Math.random()*9),tries:0,opts:opts};
+  return toggle+qBox+'<div class="mini"><p><b>🔊 소리·진동으로 누출 지점을 찾으세요</b><br><span class="small">배관 칸을 눌러 검지기를 대 보세요. 가까울수록 진동·경보가 강해져요. 누출을 찾으면 조치 선택지가 나와요.</span></p>'
+  +'<div class="leakGrid">'+[0,1,2,3,4,5,6,7,8].map(i=>'<button class="leakCell" id="leak'+i+'" onclick="tapLeak('+i+')">🔩</button>').join('')+'</div>'
+  +'<p id="leakMsg" style="font-size:18px;font-weight:800">검지기를 대 볼 칸을 누르세요.</p><div id="leakOpts"></div></div>'+tail;}
+ if(k==='equip'){const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);miniState.equipId=null;
+  return toggle+qBox+'<div class="mini"><p><b>🦺 보호구를 골라 직접 입혀 보세요</b><br><span class="small">고르면 작업자에게 입혀져요. 맞는지 확인하고 착용 완료를 누르세요.</span></p><div style="font-size:56px" id="equipAvatar">🧑‍🏭</div><p id="equipMsg" style="font-weight:800">아직 착용 안 함</p><div class="equipGrid">'+opts.map(o=>'<button class="equip" onclick="pickEquip(\''+o.id+'\',this)">🦺<br>'+esc(answerText(o))+'</button>').join('')+'</div><div class="row" style="justify-content:center"><button class="btn" onclick="confirmEquip()">✅ 착용 완료</button></div></div>'+tail;}
  const opts=[c].concat(distractors(c)).sort(()=>Math.random()-.5);
  return toggle+qBox+'<div class="mini"><p><b>🎚 설비 패널 스위치를 켜세요</b><br><span class="small">위 문제의 정답과 정확히 같은 스위치를 켜면 램프가 켜지고 설비가 동작해요. 틀리면 경보가 울려요.</span></p><div style="font-size:40px">🏭 <span id="panelLamp">🔴</span></div>'+opts.map(o=>'<button class="choice" onclick="flipSwitch(this,\''+o.id+'\')">🎚 OFF → '+esc(answerText(o))+'</button>').join('')+'</div>'+tail;}
 function initChallenge(c){if(miniState.kind==='sim'){simRender();return;}if(miniState.kind==='measure'){miniState.vals.forEach((v,i)=>moveMeasure(i,v));return;}if(miniState.kind!=='dial'&&miniState.kind!=='cyl')return;
@@ -911,6 +947,21 @@ function tapRisk(btn){const risks=miniState.fac.map(f=>f.p*f.s).sort((a,b)=>b-a)
  else fail(lastMyAns);}
 function flipSwitch(btn,id){haptic('switch');btn.textContent=btn.textContent.replace('OFF','ON');const lamp=$('panelLamp');if(id===cur().id&&lamp)lamp.textContent='🟢';checkChoice(id);}
 function loadTruck(){haptic('tap');miniState.load++;$('loadCnt').textContent=miniState.load;$('loadIcons').textContent='🧯'.repeat(Math.min(6,miniState.load));}
+function pickEquip(id,btn){haptic('tap');miniState.equipId=id;const o=ALL.find(x=>x.id===id);
+ document.querySelectorAll('.equip').forEach(b=>b.classList.remove('sel'));if(btn)btn.classList.add('sel');
+ const av=$('equipAvatar');if(av)av.textContent='⛑️🧑‍🏭🦺';
+ const m=$('equipMsg');if(m)m.textContent='착용 중: '+(o?answerText(o):'');}
+function confirmEquip(){if(!miniState.equipId){toast('먼저 보호구를 골라 입혀 보세요.',2000);return;}checkChoice(miniState.equipId);}
+function tapLeak(i){if(miniState.kind!=='leak')return;miniState.tries++;
+ const lx=miniState.leak%3,ly=Math.floor(miniState.leak/3),x=i%3,y=Math.floor(i/3);
+ const d=Math.abs(lx-x)+Math.abs(ly-y);const el=$('leak'+i),msg=$('leakMsg');
+ if(d===0){haptic('alarm');beep(false);if(el){el.classList.add('found');el.textContent='💨';}
+  if(msg)msg.innerHTML='🚨 누출 지점을 찾았어요! ('+miniState.tries+'번 만에) 이제 위 문제의 정답과 정확히 같은 조치를 고르세요.';
+  const box=$('leakOpts');if(box)box.innerHTML='<div class="equipGrid">'+miniState.opts.map(o=>'<button class="equip" onclick="checkChoice(\''+o.id+'\')">🛠<br>'+esc(answerText(o))+'</button>').join('')+'</div>';
+  return;}
+ if(el){el.classList.add(d===1?'hot':'warm');el.textContent=d===1?'📟':'🔩';}
+ haptic(d===1?[90,50,90,50,90]:[40,60,40]);if(d===1)beep(false);
+ if(msg)msg.textContent=d===1?'📟 삐- 삐- 검지기 경보가 강해요! 바로 옆이에요.':'📟 반응이 약해요. 다른 칸을 눌러 보세요.';}
 
 
 // ---------- 종류 비교 도식·표 (직접 그린 SVG, 사진 아님) ----------
@@ -1029,12 +1080,19 @@ function fetchItems(c){const correct=c.a.map(x=>({label:x,ok:true}));
   if(!seen.has(k)&&a.length<=46&&!c.a.some(y=>y.includes(a)||a.includes(y))){seen.add(k);pool.push({label:a,ok:false});}}));
  pool.sort(()=>Math.random()-.5);
  return correct.concat(pool.slice(0,Math.min(4,Math.max(2,correct.length)))).sort(()=>Math.random()-.5);}
-function fetchHtml(c){const items=fetchItems(c);miniState={kind:'fetch',items:items,sel:new Set()};
- return '<div class="mini"><div class="actionTitle">🧺 필요한 것만 모두 찾아오세요</div>'
- +'<div class="shelf">'+items.map((x,i)=>'<button class="shelfItem" id="shelf'+i+'" onclick="toggleFetch('+i+')">'+esc(x.label)+'</button>').join('')+'</div>'
- +'<div class="row" style="justify-content:center"><button class="btn" onclick="submitFetch()">🧺 찾아온 것 제출</button></div></div>';}
+function fetchHtml(c){const items=fetchItems(c);const need=items.filter(x=>x.ok).length;
+ miniState={kind:'fetch',items:items,sel:new Set(),need:need};
+ const loc=i=>(i%2===0?'⬅ 왼쪽 선반 ':'오른쪽 선반 ➡ ')+String.fromCharCode(65+Math.floor(i/2))+'-'+(i%2+1);
+ return '<div class="mini"><div class="actionTitle">🧺 현장에서 준비할 것을 찾아 들고 오세요</div>'
+ +'<div class="fetchCount">🧺 총 <b>'+need+'개</b> 담아야 해요 · 지금 <span id="fetchCnt">0</span>개 담음</div>'
+ +'<p class="small" style="text-align:center">화살표 위치를 보고 선반에서 찾아 바구니에 담으세요. 다 담으면 들고 운반해 제출해요.</p>'
+ +'<div class="shelf">'+items.map((x,i)=>'<button class="shelfItem" id="shelf'+i+'" onclick="toggleFetch('+i+')"><span class="shelfLoc">📍 '+loc(i)+'</span>'+esc(x.label)+'</button>').join('')+'</div>'
+ +'<div class="row" style="justify-content:center"><button class="btn" id="fetchSubmit" onclick="submitFetch()">🧺 0/'+need+'개 들고 운반해 제출</button></div></div>';}
 function toggleFetch(i){haptic('tap');if(miniState.sel.has(i))miniState.sel.delete(i);else miniState.sel.add(i);
- const el=$('shelf'+i);if(el)el.classList.toggle('sel',miniState.sel.has(i));}
+ const el=$('shelf'+i);if(el)el.classList.toggle('sel',miniState.sel.has(i));
+ const n=miniState.sel.size,cnt=$('fetchCnt'),btn=$('fetchSubmit');
+ if(cnt)cnt.textContent=n;
+ if(btn)btn.textContent='🧺 '+n+'/'+miniState.need+'개 들고 운반해 제출'+(n===miniState.need?' ✅ 개수 맞아요':'');}
 function submitFetch(){const c=cur();const picked=[...miniState.sel].map(i=>miniState.items[i]);
  lastMyAns=picked.map(x=>x.label).join(' · ')||'(아무것도 안 가져옴)';
  const ok=picked.length===miniState.items.filter(x=>x.ok).length&&picked.every(x=>x.ok);
@@ -1252,7 +1310,7 @@ function sortData(c){
 function sortHtml(c){
  const d=sortData(c);if(!d)return null;
  miniState={kind:'sort',bins:d.bins,items:d.items.slice().sort(()=>Math.random()-.5),sel:null,done:0};
- return '<div class="mini"><div class="actionTitle">물건을 맞는 분류함에 넣으세요</div><div id="sortPool">'
+ return '<div class="mini"><div class="actionTitle">물건을 맞는 분류함에 넣으세요</div><div class="fetchCount">📦 총 '+miniState.items.length+'개 분류해야 해요 · <span id="sortCnt">0</span>개 완료</div><div id="sortPool">'
  +miniState.items.map((x,i)=>'<button class="sortItem" id="sort'+i+'" onclick="pickSort('+i+')">'+esc(x.label)+'</button>').join('')
  +'</div><div class="binGrid">'+d.bins.map(b=>'<button class="bin" onclick="dropSort(this)" data-bin="'+esc(b)+'">'+esc(b)+'<small id="bin-'+esc(b)+'"></small></button>').join('')+'</div><p id="sortMsg"></p></div>';
 }
@@ -1263,7 +1321,7 @@ function dropSort(btn){if(miniState.sel===null){toast('먼저 물건을 누르�
  const el=$('sort'+miniState.sel);if(el){el.classList.add('done');el.classList.remove('sel');}
  const small=btn.querySelector('small');if(small)small.innerHTML+=(small.innerHTML?' · ':'')+esc(item.label);
  miniState.sel=null;miniState.done++;haptic('switch');
- const msg=$('sortMsg');if(msg)msg.textContent=miniState.done+' / '+miniState.items.length+' 분류 완료';
+ const msg=$('sortMsg');if(msg)msg.textContent=miniState.done+' / '+miniState.items.length+' 분류 완료';const sc=$('sortCnt');if(sc)sc.textContent=miniState.done;
  if(miniState.done>=miniState.items.length)success();}
 function dominoHtml(c){
  const stages=(c.a&&c.a.length>=4)?c.a.slice(0,5):['중상해 1','경상해 29','무상해 사고 300'];
@@ -1299,7 +1357,7 @@ function simHtml(c){miniState={kind:'sim',step:0,val:null};
  return '<div class="mini" id="simBox"></div>';}
 function simRender(){const c=cur(),st=c.steps[miniState.step],box=$('simBox');if(!box)return;
  const total=c.steps.length;
- let h='<div class="actionTitle">🏭 현장 작업 '+(miniState.step+1)+' / '+total+'</div>'
+ let h='<div class="actionTitle">'+(miniState.step===0?'☑ 작업 전 점검부터 · ':'🏭 현장 작업 ')+(miniState.step+1)+' / '+total+'</div>'
  +'<div style="height:12px;background:#223;border-radius:8px;overflow:hidden;margin:8px 0"><div style="height:100%;width:'+Math.round(miniState.step/total*100)+'%;background:#2ecc71"></div></div>'
  +'<div style="font-size:clamp(20px,3vw,27px);font-weight:900;line-height:1.35;margin:10px 0">'+esc(st.label)+'</div>';
  if(st.t==='choice'){
@@ -1329,10 +1387,22 @@ function simSubmit(){const st=cur().steps[miniState.step],v=miniState.val;
  if(Math.abs(v-st.ans)<=st.tol)simNext(st.why);
  else simWrong(v<st.ans?'조금 부족해요. 계산·기준을 떠올려 올려 보세요.':'조금 과해요. 계산·기준을 떠올려 내려 보세요.');}
 
+function questHead(c){const em=/화재|누출|폭발|감전|응급/.test(c.q);
+ return '<div class="qHead"><span class="tag">🏷 '+esc(examTag(c))+' · '+esc(CHAPTERS[c.ch][0])+' · '+(qi+1)+'/'+queue.length+(em?' · ⏱ <span id="emTimer">30</span>초 안에 대응!':'')+'</span>'
+ +'<span class="qHeadBtns"><button class="btn" style="background:#7d6608" onclick="skipQuest()" title="이 문제는 뒤로 미루고 다음 문제로">⏭ 다음 문제</button>'
+ +'<button class="btn" style="background:#922b21" onclick="closePanel()" title="창 닫기">✕</button></span></div>';}
+function skipQuest(){const c=cur();if(!c){closePanel();return;}haptic('switch');
+ store.skippedIds=store.skippedIds||[];if(!store.skippedIds.includes(c.id))store.skippedIds.push(c.id);saveStore();
+ if(!examMode&&!c._skipped&&queue.length-qi>1){queue.push(Object.assign({},c,{_skipped:true}));toast('⏭ 뒤로 미뤘어요. 이번 판 끝에서 다시 나와요. 메뉴의 「미룬 문제」에서도 풀 수 있어요.',2800);}
+ else toast('⏭ 다음 문제로 넘어가요.',1800);
+ nextQuest();}
+function startSkipped(){startQueue(ALL.filter(c=>(store.skippedIds||[]).includes(c.id)),'⏭ 미룬 문제 모아 풀기');}
 function renderQuest(challenge){panelChallenge=true;challengeStart=Date.now();const c=cur();
- let h='<span class="tag">'+CHAPTERS[c.ch][0]+'</span>'+challengeHtml(c);
- $('card').innerHTML=h;$('panel').style.display='flex';saveSnapshot();initChallenge(c);speak(c.q);}
-function closePanel(){$('panel').style.display='none';saveSnapshot();}
+ let h=questHead(c)+challengeHtml(c);
+ $('card').innerHTML=h;$('panel').style.display='flex';saveSnapshot();initChallenge(c);speak(c.q);
+ clearInterval(window._emTimer);
+ if(/화재|누출|폭발|감전|응급/.test(c.q)){let left=30;window._emTimer=setInterval(()=>{const el=$('emTimer');if(!el||$('panel').style.display!=='flex'){clearInterval(window._emTimer);return;}left--;el.textContent=Math.max(0,left);if(left<=10&&left>0)haptic('warn');if(left<=0){clearInterval(window._emTimer);toast('⏱ 시간이 다 됐어요. 실제 현장이라면 더 빨리 대응해야 해요. 그래도 끝까지 풀어 보세요.',3000);}},1000);}}
+function closePanel(){clearInterval(window._emTimer);$('panel').style.display='none';saveSnapshot();}
 function showHint(){const c=cur();if(panelChallenge&&wrong===0&&Date.now()-challengeStart<25000){haptic('warn');toast('🔒 힌트는 첫 시도 뒤에 열려요. 먼저 체험으로 맞혀 보세요.',2600);return;}
  haptic('tap');hintLv=Math.min(3,hintLv+1);const box=$('hintBox');if(!box){openQuest();return;}box.style.display='block';
  const k=miniState.kind;
@@ -1346,7 +1416,7 @@ function showHint(){const c=cur();if(panelChallenge&&wrong===0&&Date.now()-chall
   :('💡 힌트 2: 정답은 「'+answerText(c).slice(0,Math.max(4,Math.floor(answerText(c).length/2)))+'」로 시작해요.');
  box.textContent=hintLv===1?('💡 힌트 1: '+(c.memo||c.exp||'방금 배운 내용을 떠올려 보세요.')):hintLv===2?h2:('💡 힌트 3 (정답 공개): '+answerText(c)+'\n이제 정답을 골라 진행하세요.');}
 $('hintBtn').onclick=()=>{if($('panel').style.display==='flex')showHint();else openQuest();};
-function success(){const c=cur();if(!done.includes(c.id)){done.push(c.id);safeStore.setItem('gasGameDone',JSON.stringify(done));}
+function success(){clearInterval(window._emTimer);const c=cur();if(store.skippedIds&&store.skippedIds.includes(c.id)){store.skippedIds=store.skippedIds.filter(x=>x!==c.id);saveStore();}if(!done.includes(c.id)){done.push(c.id);safeStore.setItem('gasGameDone',JSON.stringify(done));}
  const gain=record(c,true);beep(true);haptic('success');factoryRun();speak('정답입니다. '+(c.memo||''));document.body.classList.remove('emergency');confetti(store.combo>=5?150:store.combo>=3?110:70);floatScore('+'+gain+'점');jumpUntil=performance.now()+750;if(store.combo>=3)spinUntil=performance.now()+750;if([3,5,7,10,15,20].includes(store.combo)){toast('🔥 '+store.combo+'콤보 달성! 이 흐름 그대로 가요!');fanfare();}
  $('card').innerHTML='<div class="bigQ">✅ 정답 (+'+gain+'점)</div>'
  +'<div class="resultBox">✅ '+esc(answerText(c))+(c.exp?'\n'+esc(c.exp):'')+(c.teach?'\n'+esc(c.teach):'')+'</div>'
@@ -1359,7 +1429,7 @@ function successKeep(){/* 즐겨찾기 토글 후 결과 화면 유지용: 점�
 function fail(my){wrong++;const c=cur();if(my)lastMyAns=my;if(wrong===1){record(c,false);if(!examMode&&!c._requeue&&queue.length-qi>1){const again=Object.assign({},c,{_requeue:true});queue.splice(Math.min(qi+4,queue.length),0,again);setTimeout(()=>toast('🔁 이 문제는 조금 뒤에 다시 나와요. 그때 맞히면 진짜 외운 거예요!',2800),600);}}beep(false);screenShake();haptic(/화재|누출|폭발|감전/.test(c.q)?'alarm':'fail');
  const f=$('feedback');if(f)f.innerHTML=consequenceHtml(c)+'<div class="resultBox">❌ 정답: '+esc(answerText(c))+(c.exp?'\n'+esc(c.exp):'')+(c.teach?'\n'+esc(c.teach):'')+'</div>'
  +(c.memo?'<div class="mnemo">💡 덤! 암기법: '+esc(c.memo)+'</div>':'')
- +'다시 해 보세요. 힌트나 구글 AI를 써도 돼요. <button class="btn googleBtn" onclick="askGoogle()">🔎 구글 AI에 묻기</button> <button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button>';}
+ +'<p>🔍 <b>사고 원인 찾기:</b> 왜 틀렸는지, 현장에서 무엇이 잘못됐는지 한 줄로 떠올린 뒤 다시 해 보세요.</p>다시 해 보세요. 힌트나 구글 AI를 써도 돼요. <button class="btn googleBtn" onclick="askGoogle()">🔎 구글 AI에 묻기</button> <button class="btn" style="background:#16a085" onclick="askGrum()">☁️ 구름이 설명</button>';}
 function checkChoice(id){const chosen=ALL.find(x=>x.id===id);lastMyAns=chosen?answerText(chosen):'';id===cur().id?success():fail(lastMyAns);}
 function checkNum(){checkDial();}
 function nextQuest(){closePanel();qi++;if(!examMode)stopTimer();showQuest();}
@@ -1413,6 +1483,9 @@ function tick(now){requestAnimationFrame(tick);const rawMs=now-last;const dt=Mat
   player.rotation.y=Math.atan2(wx,wz);moving=true;haptic('step');}
  walkT+=dt*(moving?(isRun?17:11):2);legL.rotation.x=Math.sin(walkT)*(moving?.7:.05);legR.rotation.x=-Math.sin(walkT)*(moving?.7:.05);armL.rotation.x=-Math.sin(walkT)*(moving?.65:.04);armR.rotation.x=Math.sin(walkT)*(moving?.65:.04);
  const jumping=performance.now()<jumpUntil;player.position.y=Math.abs(Math.sin(walkT))*(moving?.1:.03)+(jumping?Math.sin((jumpUntil-performance.now())/750*Math.PI)*.85:0);if(performance.now()<spinUntil)player.rotation.y+=dt*9;player.rotation.z=moving?Math.sin(walkT)*.06:Math.sin(now/900)*.015;player.scale.y=1+Math.sin(now/700)*.008;
+ if(viewMode==='first'&&cur()&&_el.panel.style.display!=='flex'&&$('menu').style.display!=='flex'&&now-lastDragAt>2500){
+  let dyaw=questYaw()-fpYaw;while(dyaw>Math.PI)dyaw-=2*Math.PI;while(dyaw<-Math.PI)dyaw+=2*Math.PI;
+  const turn=Math.max(-1.1*dt,Math.min(1.1*dt,dyaw));fpYaw+=turn;fpPitch+=(0-fpPitch)*Math.min(1,dt*1.5);}
  if(viewMode==='first'){const bob=moving?Math.abs(Math.sin(walkT))*.07:0;
   camera.position.set(player.position.x,1.72+bob,player.position.z);
   const fx=-Math.sin(fpYaw)*Math.cos(fpPitch),fz=-Math.cos(fpYaw)*Math.cos(fpPitch);
