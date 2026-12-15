@@ -303,7 +303,7 @@ textarea.expInput{min-height:112px;line-height:1.55;resize:vertical}
 <div id="compass"><span id="arrow">⬆</span><br><span id="dist"></span></div><div id="minimap"><canvas id="mmCanvas" width="168" height="168"></canvas><div class="mmTitle">🗺 미니맵 · 주황 점=점검대</div></div><div id="nextAction">① 스테이지를 골라 시작하세요</div>
 <div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><button class="btn" id="guideBtn" style="background:#e67e22">🧭 길안내 Q</button><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="weatherBtn" style="background:#2e4053">☀ 낮</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
 
-<div id="hudBtns"><button id="taskBtn" aria-haspopup="dialog">📋 임무</button><button id="menuToggle" aria-expanded="true" aria-controls="topBtns">✕ 접기</button></div>
+<div id="hudBtns"><button id="escapeBtn" title="끼였을 때 안전한 자리로 이동 (R)">🆘 탈출</button><button id="taskBtn" aria-haspopup="dialog">📋 임무</button><button id="menuToggle" aria-expanded="true" aria-controls="topBtns">✕ 접기</button></div>
 <div id="taskPanel" role="dialog" aria-modal="true" aria-label="임무 목록"><div id="taskBox"></div></div>
 <div id="joy"><div id="stick"></div></div>
 <button id="runBtn">🏃<br>달리기</button>
@@ -500,7 +500,7 @@ function variant(c){c=Object.assign({},c);const r=(a,b)=>a+Math.floor(Math.rando
 function startQueue(list,label,exam){if(!list.length){alert('아직 해당 카드가 없어요. 먼저 퀘스트를 풀어 보세요.');return;}
  queue=list.map(variant);qi=0;modeLabel=label;examMode=!!exam;$('menu').style.display='none';
  if(exam){examEnd=Date.now()+10*60*1000;startTimer();}
- const st=stations[queue[0].ch];player.position.set(st.x,0,Math.min(50,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
+ const st=stations[queue[0].ch];placePlayer(st.x,Math.min(50,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
 function startPart(k){const list=partCards(k).filter(c=>!done.includes(c.id));startQueue(list.length?list:partCards(k),PARTS[k].name);}
 function startHot(){startQueue(HOT.slice(),'🔥 빈출·신기출형 · 전기·가스·산업안전');}
 function startToday(){const t=todayStr();let seed=0;for(const ch of t)seed+=ch.charCodeAt(0);
@@ -972,6 +972,7 @@ function _typing(e){const t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==
 addEventListener('keydown',e=>{if(_typing(e))return;const k=e.key.toLowerCase();
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(k==='v'||k==='f')toggleView();
+ if(k==='r'&&!e.repeat&&typeof respawnPlayer==='function')respawnPlayer();
  if(k==='q'&&!e.repeat&&typeof toggleGuide==='function')toggleGuide();
  if((k==='enter'||k==='e')&&!e.repeat&&typeof openQuest==='function'&&$('panel').style.display!=='flex'&&$('menu').style.display!=='flex')openQuest();
  keys[k]=true;if(k==='shift')keys['shift']=true;});
@@ -998,13 +999,43 @@ addEventListener('wheel',e=>{if(viewMode==='first'){fpFov=Math.max(42,Math.min(7
 const BOUND=54;let _boundWarn=0;
 function collide(nx,nz){for(const c of colliders){if(nx>c.x1&&nx<c.x2&&nz>c.z1&&nz<c.z2)return true;}return Math.abs(nx)>BOUND||Math.abs(nz)>BOUND;}
 function boundWarn(){const now=performance.now();if(now-_boundWarn<2600)return;_boundWarn=now;haptic('warn');toast('🚧 현장 경계예요. 안내선을 따라 점검대로 가세요.',2200);}
+// ---------- v52: 끼임 방지·탈출 ----------
+// 시작/복원/퀘스트 지점이 충돌 상자(트럭·건물 등) 안에 들어가면 축별 이동이 전부 막혀 영원히 끼인다.
+// 그래서 모든 배치 지점을 가장 가까운 충돌 없는 자리로 보정하고, 이미 끼인 경우에도 빠져나오게 한다.
+function freeSpot(x,z){
+ x=Math.max(-BOUND+1,Math.min(BOUND-1,x));z=Math.max(-BOUND+1,Math.min(BOUND-1,z));
+ if(!collide(x,z))return{x:x,z:z};
+ for(let r=.6;r<=16;r+=.6){
+  let best=null,bd=1e9;
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,nx=x+Math.cos(a)*r,nz=z+Math.sin(a)*r;
+   if(collide(nx,nz))continue;
+   const d=(nx-x)*(nx-x)+(nz-z)*(nz-z);if(d<bd){bd=d;best={x:nx,z:nz};}}
+  if(best)return best;
+ }
+ return{x:0,z:12};
+}
+function placePlayer(x,z){const p=freeSpot(x,z);player.position.set(p.x,0,p.z);return p;}
+function unstickPlayer(){ // 이미 충돌 상자 안에 있으면 가장 가까운 가장자리 밖으로
+ if(!collide(player.position.x,player.position.z))return false;
+ placePlayer(player.position.x,player.position.z);return true;
+}
+function respawnPlayer(){ // 🆘 탈출 / R키: 현재 구역 시작 지점의 안전한 자리로
+ const c=(typeof cur==='function')?cur():null;
+ const st=(c&&stations[c.ch])||stations[stage]||{x:0,z:0};
+ autoWalk=false;const gb=$('guideBtn');if(gb)gb.textContent='🧭 길안내 Q';
+ _stuckT=0;placePlayer(st.x,Math.min(50,st.z+12));
+ haptic('switch');toast('🆘 안전한 자리로 빠져나왔어요. 안내선을 따라 점검대로 가세요.',2400);
+ if(typeof saveSnapshot==='function')saveSnapshot();
+}
+let _stuckT=0,_detourUntil=0,_detourSign=1,_slideDir=null;
+$('escapeBtn').onclick=respawnPlayer;
 // ---------- quest logic ----------
 function stageCards(ch){return ALL.filter(c=>c.ch===ch);}
-function startStage(ch){stage=ch;store.lastStage=ch;saveStore();modeLabel='';examMode=false;stopTimer();queue=stageCards(ch).filter(c=>!done.includes(c.id));if(!queue.length)queue=stageCards(ch).slice();queue=queue.map(variant);qi=0;$('menu').style.display='none';const st=stations[ch];player.position.set(st.x,0,Math.min(50,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
+function startStage(ch){stage=ch;store.lastStage=ch;saveStore();modeLabel='';examMode=false;stopTimer();queue=stageCards(ch).filter(c=>!done.includes(c.id));if(!queue.length)queue=stageCards(ch).slice();queue=queue.map(variant);qi=0;$('menu').style.display='none';const st=stations[ch];placePlayer(st.x,Math.min(50,st.z+12));camYaw=0;camPitch=.62;camDist=20;fpYaw=0;fpPitch=0;showQuest();}
 function cur(){return queue[qi];}
 let curPoint={x:0,z:0};
 const OFFSETS=[[0,0],[-5,3],[5,3],[-5,7],[5,7],[0,6],[-7,1],[7,1],[0,-2],[-3,4],[3,4],[-3,-2],[3,-2]];
-function questPoint(c){const st=stations[c.ch];const o=OFFSETS[qi%OFFSETS.length];return{x:st.x+o[0],z:st.z+o[1]};}
+function questPoint(c){const st=stations[c.ch];const o=OFFSETS[qi%OFFSETS.length];return freeSpot(st.x+o[0],st.z+o[1]);}
 function showQuest(){const c=cur();if(!c){stageClear();return;}hintLv=0;wrong=0;
  curPoint=questPoint(c);marker.position.set(curPoint.x,4.5,curPoint.z);bang.position.set(curPoint.x,6.2,curPoint.z);ring.position.set(curPoint.x,.18,curPoint.z);
  $('questTitle').textContent=examQ(c);
@@ -1025,7 +1056,7 @@ function stageClear(){document.body.classList.remove('emergency');stopTimer();if
 function openMenu(){stopTimer();examMode=false;touchStreak();
  let h='<h2 style="margin-top:0">🗺 안전관리자 현장 대모험</h2><p class="small">그림 설명으로 원리를 잡고, 현장 체험 퀘스트로 직접 해 보세요. 정답은 숨겨져 있고 힌트는 첫 시도 뒤에 열려요. 틀리면 폭발·경보 연출 뒤 풀이와 암기법을 보여줘요.<br>'
  +'<span class="chip">⭐ '+store.score+'점</span><span class="chip">Lv.'+level()+'</span><span class="chip">🔥 '+store.streak+'일 연속</span><span class="chip">외운 카드 '+done.filter(id=>cards.some(x=>x.id===id)).length+'/160장</span><span class="chip">🏅 배지 '+store.badges.length+'개</span><span class="chip">🔥 최고 '+(store.bestCombo||0)+'콤보</span><br>'
- +'조작: 왼쪽 조이스틱 또는 방향키/WASD 이동 · Q 자동이동 · Enter 점검 · Shift 달리기 · 미니맵 주황 점이 점검대 · 화면 드래그 카메라 · 두 손가락 확대·축소 · 건물 통과 불가 · 수치 문제는 밸브·다이얼 직접 조작 · 문항은 출제기준 핵심 개념과 실기 기출 주제를 재구성했어요(기출 원문 복제 아님). 전체 '+ALL.length+'퀘스트. 수치는 시험 전 Q-Net 대조 필요</p>';
+ +'조작: 왼쪽 조이스틱 또는 방향키/WASD 이동 · Q 자동이동 · Enter 점검 · Shift 달리기 · 끼이면 🆘 탈출 버튼 또는 R키 · 미니맵 주황 점이 점검대 · 화면 드래그 카메라 · 두 손가락 확대·축소 · 건물 통과 불가 · 수치 문제는 밸브·다이얼 직접 조작 · 문항은 출제기준 핵심 개념과 실기 기출 주제를 재구성했어요(기출 원문 복제 아님). 전체 '+ALL.length+'퀘스트. 수치는 시험 전 Q-Net 대조 필요</p>';
  Object.keys(PARTS).forEach(k=>{const list=partCards(k),d=list.filter(c=>done.includes(c.id)).length;
   const st=store.stats[k]||{try:0,ok:0},acc=st.try?Math.round(st.ok/st.try*100):0;
   h+='<button class="part" style="background:'+PARTS[k].color+'" onclick="startPart(\''+k+'\')">'+PARTS[k].name+'<br><small>'+PARTS[k].desc+'<br>진행 '+d+'/'+list.length+'장 ('+Math.round(d/list.length*100)+'%) · 정확도 '+acc+'% ('+st.ok+'/'+st.try+')</small></button>'
@@ -1852,15 +1883,42 @@ function tick(now){requestAnimationFrame(tick);const rawMs=now-last;const dt=Mat
  if(autoWalk&&cur()){const gdx=curPoint.x-player.position.x,gdz=curPoint.z-player.position.z,gd=Math.hypot(gdx,gdz);
   if(gd<3.4){autoWalk=false;$('guideBtn').textContent='🧭 길안내 Q';}
   else{const ay0=viewMode==='first'?fpYaw:camYaw,s0=Math.sin(ay0),c0=Math.cos(ay0);
-   const ux=gdx/gd,uz=gdz/gd;mx=ux*c0-uz*s0;mz=ux*s0+uz*c0;}}
+   let ux=gdx/gd,uz=gdz/gd;
+   // v52: 앞이 막혀 있으면 목표에 가까운 쪽으로 돌아간다 (건물·트럭 모서리에 계속 미는 끼임 방지)
+   const probe=(dx,dz)=>!collide(player.position.x+dx*3,player.position.z+dz*3);
+   if(!probe(ux,uz)){
+    const rot=(dx,dz,a)=>[dx*Math.cos(a)-dz*Math.sin(a),dx*Math.sin(a)+dz*Math.cos(a)];
+    const cand=[0.6,-0.6,1.15,-1.15,1.9,-1.9].map(a=>rot(ux,uz,a)).filter(d=>probe(d[0],d[1]));
+    cand.sort((a,b)=>Math.hypot(curPoint.x-(player.position.x+a[0]*3),curPoint.z-(player.position.z+a[1]*3))
+                    -Math.hypot(curPoint.x-(player.position.x+b[0]*3),curPoint.z-(player.position.z+b[1]*3)));
+    if(cand.length){ux=cand[0][0];uz=cand[0][1];}
+   }
+   mx=ux*c0-uz*s0;mz=ux*s0+uz*c0;}}
  const len=Math.hypot(mx,mz);let moving=false;const isRun=running||keys['shift'];
  if(len>.12){mx/=Math.max(1,len);mz/=Math.max(1,len);
   const ay=viewMode==='first'?fpYaw:camYaw;const sin=Math.sin(ay),cos=Math.cos(ay);
   const wx=mx*cos+mz*sin,wz=-mx*sin+mz*cos; // camera-relative: stick up = screen up, stick right = screen right
+  unstickPlayer(); // v52: 충돌 상자 안에 있으면 먼저 가장자리 밖으로
   const sp=(isRun?19:11)*dt*ANIM.speed,nx=player.position.x+wx*sp,nz=player.position.z+wz*sp;
   if(Math.abs(nx)>BOUND||Math.abs(nz)>BOUND)boundWarn();
+  const _ox=player.position.x,_oz=player.position.z;
   if(!collide(nx,player.position.z))player.position.x=nx;
   if(!collide(player.position.x,nz))player.position.z=nz;
+  // v52: 입력은 있는데 거의 못 움직이면 벽을 따라 옆으로 미끄러져 빠져나온다
+  const _moved=Math.hypot(player.position.x-_ox,player.position.z-_oz);
+  if(_moved<sp*.18){_stuckT+=dt;}else{_stuckT=Math.max(0,_stuckT-dt*2);if(_stuckT===0)_slideDir=null;}
+  if(_stuckT>.35){
+   // 목표(점검대)에 가까운 쪽을 한 번 골라, 빠져나올 때까지 같은 방향으로 계속 미끄러진다 (좌우 왕복 방지)
+   if(!_slideDir){
+    const perp=[[-wz,wx],[wz,-wx]];
+    if(cur())perp.sort((a,b)=>Math.hypot(curPoint.x-(player.position.x+a[0]*3),curPoint.z-(player.position.z+a[1]*3))
+                             -Math.hypot(curPoint.x-(player.position.x+b[0]*3),curPoint.z-(player.position.z+b[1]*3)));
+    _slideDir=perp[0];
+   }
+   const tx=player.position.x+_slideDir[0]*sp*.95,tz=player.position.z+_slideDir[1]*sp*.95;
+   if(!collide(tx,tz)){player.position.x=tx;player.position.z=tz;}
+   else if(_stuckT>2.5){_stuckT=0;_slideDir=null;placePlayer(player.position.x,player.position.z);haptic('warn');}
+  }
   player.position.x=Math.max(-BOUND,Math.min(BOUND,player.position.x));
   player.position.z=Math.max(-BOUND,Math.min(BOUND,player.position.z));
   ANIM.targetYaw=Math.atan2(wx,wz);moving=true;haptic('step');}
@@ -2007,7 +2065,7 @@ let __restored=false;
 try{const snap=JSON.parse(safeStore.getItem('gasGameSnapshot')||'null');
  if(snap&&Array.isArray(snap.queue)&&snap.queue.length&&snap.qi<snap.queue.length&&Date.now()-snap.at<7*864e5){
   queue=snap.queue;qi=snap.qi;stage=snap.stage||'gc1';modeLabel=snap.modeLabel||'';examMode=false;
-  if(typeof snap.px==='number')player.position.set(snap.px,0,snap.pz);
+  if(typeof snap.px==='number'&&typeof snap.pz==='number')placePlayer(snap.px,snap.pz);
   $('menu').style.display='none';showQuest();
   if(snap.panel)renderQuest(!!snap.challenge);
   __restored=true;}}catch(e){}
