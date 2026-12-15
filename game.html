@@ -328,6 +328,48 @@ const CHAPTERS={gc1:['가스 1구역 · 성질·분류',-34,-26,'#27ae60'],gc2:[
 let cards=[];
 DATA.GAS.forEach((r,i)=>cards.push({id:'g'+(i+1),ch:r[0],q:r[1],a:r[2],exp:r[3]||'',tbl:r[4]||null,memo:DATA.MEMO['g'+(i+1)]||''}));
 DATA.SAFE.forEach((r,i)=>cards.push({id:'s'+(i+1),ch:r[0],q:r[1],a:r[2],exp:r[3]||'',tbl:r[4]||null,memo:DATA.MEMO['s'+(i+1)]||''}));
+// v53: 공식을 묻지 않고, 공식에 숫자를 대입해서 풀게 한다 (공식 암기 카드 전환)
+const FORMULA_QUEST={
+ s6:{q:'도수율 계산: 재해 3건, 연근로시간 500,000시간이면 도수율은?',formula:'도수율 = 재해건수 ÷ 연근로시간 × 1,000,000',sub:'도수율 = 3 ÷ 500,000 × 1,000,000 = □',ans:6,unit:'',teach:'3÷500,000×1,000,000=6이에요. 연근로시간 100만 시간당 재해건수예요.'},
+ s7:{q:'강도율 계산: 근로손실일수 450일, 연근로시간 300,000시간이면 강도율은?',formula:'강도율 = 근로손실일수 ÷ 연근로시간 × 1,000',sub:'강도율 = 450 ÷ 300,000 × 1,000 = □',ans:1.5,unit:'',teach:'450÷300,000×1,000=1.5예요. 연근로시간 1,000시간당 손실일수예요.'},
+ s8:{q:'연천인율 계산: 사상자 4명, 연평균 근로자 2,000명이면 연천인율은?',formula:'연천인율 = 사상자수 ÷ 연평균 근로자수 × 1,000',sub:'연천인율 = 4 ÷ 2,000 × 1,000 = □',ans:2,unit:'',teach:'4÷2,000×1,000=2예요. 종합재해지수 = √(도수율 × 강도율)이고, 연천인율 ≈ 도수율 × 2.4예요.'},
+ s31:{q:'신뢰도 계산: 직렬로 연결한 부품 R1=0.9, R2=0.8이면 전체 신뢰도는?',formula:'직렬 신뢰도 R = R1 × R2',sub:'R = 0.9 × 0.8 = □',ans:0.72,unit:'',teach:'0.9×0.8=0.72예요. 직렬은 낮아지고, 병렬 R = 1 − (1−R1)(1−R2)는 높아져요.'},
+ s43:{q:'안전율 계산: 극한강도 400MPa, 최대설계응력 100MPa이면 안전율은 몇 배?',formula:'안전율 = 극한강도 ÷ 최대설계응력',sub:'안전율 = 400 ÷ 100 = □ 배',ans:4,unit:'배',teach:'400÷100=4배예요. 극한강도가 설계응력의 몇 배인지 보는 값이에요.'},
+ s45:{q:'양수조작식 안전거리 계산: Tm(손이 떨어진 뒤 슬라이드 정지까지 시간)이 200ms이면 안전거리 D는 몇 mm?',formula:'D[mm] = 1.6 × Tm[ms]',sub:'D = 1.6 × 200 = □ mm',ans:320,unit:'mm',teach:'1.6×200=320mm예요. 정지까지 시간이 길수록 더 멀리 떨어져야 해요.'},
+ s57:{q:'흙의 전단강도 계산: 점착력 c=20kPa, 수직응력 σ=100kPa, tanφ=0.5이면 전단강도 τ는 몇 kPa?',formula:'τ = c + σ × tanφ',sub:'τ = 20 + 100 × 0.5 = □ kPa',ans:70,unit:'kPa',teach:'20+100×0.5=70kPa예요. c는 점착력, σ는 수직응력, φ는 내부마찰각이에요.'},
+ s82:{q:'최소산소농도(MOC) 계산: 연소하한계 5%, 산소 몰수/연료 몰수 = 2이면 MOC는 몇 %?',formula:'MOC = 연소하한계 × 산소 몰수/연료 몰수',sub:'MOC = 5 × 2 = □ %',ans:10,unit:'%',teach:'5×2=10%예요. 이 농도 미만이면 연소할 수 없어 불활성화 설계의 기준이 돼요.'},
+ s101:{q:'MTBF 계산: MTTF(고장까지 평균 작동시간) 900시간, MTTR(평균 수리시간) 100시간이면 MTBF는 몇 시간?',formula:'MTBF = MTTF + MTTR',sub:'MTBF = 900 + 100 = □ 시간',ans:1000,unit:'시간',teach:'900+100=1,000시간이에요. 가용도 = MTTF ÷ (MTTF+MTTR) = 900÷1,000 = 90%예요.'},
+ s120:{q:'심실세동전류 계산: 통전시간 T=4초이면 I = 165 ÷ √T는 몇 mA?',formula:'I = 165 ÷ √T (mA, T는 통전시간 초)',sub:'I = 165 ÷ √4 = 165 ÷ 2 = □ mA',ans:82.5,unit:'mA',teach:'165÷2=82.5mA예요. 통전시간이 길수록 작은 전류에서도 심실세동이 일어나요.'}
+};
+cards.forEach(c=>{const f=FORMULA_QUEST[c.id];if(f)Object.assign(c,f,{type:'num',a:[f.sub.replace('□',f.ans+(f.unit||''))]});});
+// v53: 기존 계산 퀘스트의 대입식 (숫자를 넣은 식, 결과는 빈칸)
+const SUBS={
+ e8:'도수율 = 2 ÷ 1,000,000 × 1,000,000 = □',
+ e11:'P = 1.73 × 380 × 10 × 1 ÷ 1000 = □ kW',
+ e12:'전압강하 = 20 × 0.5 = □ V',
+ e13:'권수비 = 6,600 ÷ 220 = □ 배',
+ e18:'피상 = 80 ÷ 0.8 = □ kVA',
+ e23:'%Z = 100 ÷ 500 × 100 = □ %',
+ e24:'단락전류 = 100 × 100 ÷ 5 = □ A',
+ e25:'차단용량 = 1.73 × 22.9 × 12.5 = □ MVA',
+ e26:'변류비 = 200 ÷ 5 = □ 배',
+ e27:'변압비 = 6,600 ÷ 110 = □ 배',
+ e28:'무효 = √(100² − 80²) = □ kvar',
+ e29:'콘덴서 = 100 × 0.75 = □ kvar',
+ h1:'수용률 = 720 ÷ 1,200 × 100 = □ %',
+ h2:'부등률 = 450 ÷ 360 = □ 배',
+ h3:'부하율 = 300 ÷ 500 × 100 = □ %',
+ h4:'변압기 용량 = 400 × 0.75 ÷ 1.25 ÷ 0.8 = □ kVA',
+ h5:'병렬 합성 = (10 × 10) ÷ (10 + 10) = □ Ω',
+ h6:'전압변동률 = (6,600 − 6,270) ÷ 6,270 × 100 = □ %',
+ h13:'연천인율 = 12 ÷ 1,000 × 1,000 = □',
+ h14:'종합재해지수 = √(10 × 0.4) = □',
+ y6:'MTBF = 950 + 50 = □ 시간',
+ y15:'I = 165 ÷ √1 = □ mA',
+ p4:'장력 = 10 ÷ 2 ÷ cos30° = □ ton',
+ p8:'도수율 = 5 ÷ 500,000 × 1,000,000 = □',
+ p9:'강도율 = 600 ÷ 300,000 × 1,000 = □'
+};
 const CALC=[
  {id:'e1',ch:'elec',q:'역률 계산: 유효전력 80kW, 피상전력 100kVA이면 역률은 몇 %?',type:'num',ans:80,unit:'%',formula:'역률 = 유효전력 ÷ 피상전력 × 100',teach:'역률은 전기 중 실제로 일하는 비율이에요. 80÷100×100=80%.',memo:'유효 나누기 피상, 백분율!'},
  {id:'e2',ch:'elec',q:'역률 개선: 역률이 낮으면 무엇을 달아 개선하나요?',a:['전력용 콘덴서(커패시터)'],teach:'콘덴서가 무효전력을 보상해 역률을 올려요.',memo:'역률 낮으면 콘덴서!'},
@@ -490,12 +532,12 @@ function checkBadges(){const add=(id,name)=>{if(!store.badges.includes(id)){stor
  if(done.length>=160)add('d160','단답카드 160장 완주');if(store.streak>=3)add('s3','3일 연속 학습');if(store.streak>=7)add('s7','7일 연속 학습');
  if(level()>=5)add('lv5','레벨 5 달성');if(store.score>=3000)add('sc3000','3,000점 달성');}
 function variant(c){c=Object.assign({},c);const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
- if(c.id==='e1'){const p=r(40,95),s=100;c.q='역률 계산: 유효전력 '+p+'kW, 피상전력 100kVA이면 역률은 몇 %?';c.ans=p;c.teach='역률은 실제로 일하는 비율이에요. '+p+'÷100×100='+p+'%.';}
- if(c.id==='e5'){const m=r(1,4),a=60*m/2,b=80*m/2;c.q='피상전력 계산: 유효 '+a+'kW, 무효 '+b+'kvar이면 피상전력은 몇 kVA?';c.ans=Math.hypot(a,b);c.teach='√('+a+'²+'+b+'²)='+c.ans+'kVA예요.';}
- if(c.id==='e9'){const v=[100,200,220][r(0,2)],i=r(2,20);c.q='전력 계산: 전압 '+v+'V, 전류 '+i+'A, 역률 1이면 전력은 몇 W?';c.ans=v*i;c.teach=v+'×'+i+'×1='+(v*i)+'W예요.';}
- if(c.id==='e10'){const rr=[10,20,25,50][r(0,3)],i=r(2,12);c.q='옴의 법칙: 전압 '+(rr*i)+'V, 저항 '+rr+'Ω이면 전류는 몇 A?';c.ans=i;c.teach=(rr*i)+'÷'+rr+'='+i+'A예요.';}
- if(c.id==='e6'){const a=r(10,90);c.q='가스 통풍능력 계산: 바닥면적 '+a+'㎡이면 필요 통풍능력은 몇 ㎥/min? (면적×0.5)';c.ans=a*0.5;c.teach=a+'×0.5='+(a*0.5)+'㎥/min이에요.';}
- if(c.id==='e7'){const p=r(1,5),sv=r(1,5);c.q='위험성평가 계산: 가능성 '+p+' × 중대성 '+sv+' = 위험도는?';c.ans=p*sv;c.teach=p+'×'+sv+'='+(p*sv)+'점, 큰 것부터 먼저 조치해요.';}
+ if(c.id==='e1'){const p=r(40,95),s=100;c.q='역률 계산: 유효전력 '+p+'kW, 피상전력 100kVA이면 역률은 몇 %?';c.ans=p;c.sub='역률 = '+p+' ÷ 100 × 100 = □ %';c.teach='역률은 실제로 일하는 비율이에요. '+p+'÷100×100='+p+'%.';}
+ if(c.id==='e5'){const m=r(1,4),a=60*m/2,b=80*m/2;c.q='피상전력 계산: 유효 '+a+'kW, 무효 '+b+'kvar이면 피상전력은 몇 kVA?';c.ans=Math.hypot(a,b);c.sub='피상 = √('+a+'² + '+b+'²) = □ kVA';c.teach='√('+a+'²+'+b+'²)='+c.ans+'kVA예요.';}
+ if(c.id==='e9'){const v=[100,200,220][r(0,2)],i=r(2,20);c.q='전력 계산: 전압 '+v+'V, 전류 '+i+'A, 역률 1이면 전력은 몇 W?';c.ans=v*i;c.sub='P = '+v+' × '+i+' × 1 = □ W';c.teach=v+'×'+i+'×1='+(v*i)+'W예요.';}
+ if(c.id==='e10'){const rr=[10,20,25,50][r(0,3)],i=r(2,12);c.q='옴의 법칙: 전압 '+(rr*i)+'V, 저항 '+rr+'Ω이면 전류는 몇 A?';c.ans=i;c.sub='I = '+(rr*i)+' ÷ '+rr+' = □ A';c.teach=(rr*i)+'÷'+rr+'='+i+'A예요.';}
+ if(c.id==='e6'){const a=r(10,90);c.q='가스 통풍능력 계산: 바닥면적 '+a+'㎡이면 필요 통풍능력은 몇 ㎥/min? (면적×0.5)';c.ans=a*0.5;c.sub='통풍능력 = '+a+' × 0.5 = □ ㎥/min';c.teach=a+'×0.5='+(a*0.5)+'㎥/min이에요.';}
+ if(c.id==='e7'){const p=r(1,5),sv=r(1,5);c.q='위험성평가 계산: 가능성 '+p+' × 중대성 '+sv+' = 위험도는?';c.ans=p*sv;c.sub='위험도 = '+p+' × '+sv+' = □ 점';c.teach=p+'×'+sv+'='+(p*sv)+'점, 큰 것부터 먼저 조치해요.';}
  return c;}
 function startQueue(list,label,exam){if(!list.length){alert('아직 해당 카드가 없어요. 먼저 퀘스트를 풀어 보세요.');return;}
  queue=list.map(variant);qi=0;modeLabel=label;examMode=!!exam;$('menu').style.display='none';
@@ -1496,22 +1538,30 @@ function submitFetch(){const c=cur();const picked=[...miniState.sel].map(i=>mini
  lastMyAns=picked.map(x=>x.label).join(' · ')||'(아무것도 안 가져옴)';
  const ok=picked.length===miniState.items.filter(x=>x.ok).length&&picked.every(x=>x.ok);
  if(ok)success();else fail(lastMyAns);}
+function subExpr(c){
+ if(c.sub)return c.sub;
+ if(SUBS[c.id])return SUBS[c.id];
+ return null;
+}
 function formulaHtml(c){miniState={kind:'formula',n:{ans:c.ans,unit:c.unit}};
  const given=[...new Set((c.q.replace(/,/g,'').match(/\d+(?:\.\d+)?/g)||[]))];
  miniState.given=given;
- return '<div class="mini"><p><b>🧮 계산 결과를 넣으세요</b></p>'
+ const sub=subExpr(c);
+ return '<div class="mini"><p><b>🧮 공식에 숫자를 대입해서 계산하세요</b></p>'
  +'<div class="formulaBox">📌 주어진 숫자: '+given.map(x=>'<span class="givenChip">'+x+'</span>').join(' ')
- +'<br>📐 공식: <b>'+esc(c.formula)+'</b><br><span class="small">대입식은 안 써도 돼요. 결과 숫자와 단위만 적으세요. 전기 계산을 틀리면 기계가 폭발해요.</span></div>'
+ +'<br>📐 공식: <b>'+esc(c.formula)+'</b>'
+ +(sub?'<br>✏️ 대입식: <b>'+esc(sub)+'</b><br><span class="small">빈칸(□)에 들어갈 결과 숫자와 단위만 적으세요. 전기 계산을 틀리면 기계가 폭발해요.</span>'
+      :'<br><span class="small">기준값을 떠올려 결과 숫자와 단위만 적으세요.</span>')
+ +'</div>'
  +'<div class="row" style="gap:8px;align-items:flex-end"><label style="flex:2">계산 결과<input class="expInput" id="formulaAns" type="number" step="any" inputmode="decimal" placeholder="결과 숫자" onkeydown="if(event.key===\'Enter\')submitFormula()"></label>'
  +'<label style="flex:1">단위<input class="expInput" id="formulaUnit" type="text" inputmode="text" placeholder="예: % · kVA · m" onkeydown="if(event.key===\'Enter\')submitFormula()"></label></div>'
- +'<label class="small">대입식 (선택, 안 써도 돼요) <input class="expInput" id="formulaExpr" inputmode="text" placeholder="예: 80 ÷ 100 × 100" onkeydown="if(event.key===\'Enter\')submitFormula()"></label>'
  +'<div class="row" style="justify-content:center"><button class="btn" onclick="submitFormula()">⚡ 기계에 입력하고 가동</button></div></div>';}
 function normUnit(u){u=String(u||'').replace(/\s/g,'').toLowerCase();
  const map={'퍼센트':'%','프로':'%','메가옴':'mω','메그옴':'mω','mohm':'mω','옴':'ω','ohm':'ω','킬로볼트암페어':'kva','킬로바':'kvar','킬로와트':'kw','와트':'w','암페어':'a','볼트':'v','밀리암페어':'ma','미터':'m','센티미터':'cm','톤':'ton','개월':'개월','달':'개월','배':'배','점':'점','%':'%','㎥/min':'㎥/min','m3/min':'㎥/min','입방미터/분':'㎥/min'};
  return map[u]||u;}
-function submitFormula(){const c=cur();const expr=(($('formulaExpr')||{}).value||'').trim();const val=parseFloat(($('formulaAns')||{}).value);
+function submitFormula(){const c=cur();const expr=subExpr(c)||'';const val=parseFloat(($('formulaAns')||{}).value);
  const unitIn=(($('formulaUnit')||{}).value||'').trim();
- lastMyAns=(expr?'대입식 '+expr+' = ':'')+val+(unitIn||c.unit);
+ lastMyAns=(expr?'대입식 '+expr.replace('□',val+(unitIn||c.unit)):'')||(val+(unitIn||c.unit));
  const tol=Math.max(.11,Math.abs(c.ans)*.02);
  const want=normUnit(String(c.unit||'').replace(/\s*\(.*\)\s*$/,''));
  const got=normUnit(unitIn);
@@ -1561,6 +1611,7 @@ const FIELD_IDEAS=[
  ['measure','줄자 재기','거리·높이·폭·두께 기준'],['percent','탱크 퍼센트 조절','농도·순도·충전율'],['pressure','압력 게이지·밸브','압력 기준'],['temperature','온도계·히터 조절','온도 기준'],['angle','경사판 각도 재기','경사 기준'],['light','조도·표지 밝기','조도·표지'],['noise','소음 측정·차음','소음 예방'],['oxygen','밀폐공간 산소 조절','산소농도 범위'],['resistance','저항 측정기','절연·접지·누전'],['flow','팬·개구부 유량 조절','통풍·유량'],['load','크레인·트럭 적재','하중·용량·운반'],['time','달력·타이머 점검','주기·시간 기준'],['formula','공식 대입 계산','계산 문제'],['sequence','레버 순서 조작','작업 순서'],['sort','분류함에 넣기','종류·구분·예시'],['fetch','자재 찾아오기','구비·대책·구성'],['paint','표지 색칠·색 맞추기','도색·표지 색'],['ppe','보호구 착용','안전모·마스크'],['emergency','차단·소화 행동','화재·누출·감전'],['pump','펌프 연결 운전','직렬·병렬·펌프 현상'],['logic','스위치·신뢰도 회로','AND/OR·직병렬'],['ergo','작업대·표시장치 조정','인간공학'],['soil','굴착 단면 조치','히빙·보일링·비계'],['identify','설비 실물 식별','변압기·차단기·기기'],['domino','도미노 끊기','재해 이론'],['risk','위험도 순서 수리','위험성평가'],['cylinder','용기 색 분류 운반','용기 도색'],['absorb','흡수병 순서 연결','가스 분석'],['subjective','주관식 설명','법칙·정의'],['capacitor','콘덴서 투입 역률 올리기','역률 개선'],['sim','현장 시뮬레이션 작업','다단계 설치·측정·계산']];
 function fieldKind(c){
  if(c.steps)return'sim';
+ if(FORMULA_QUEST[c.id])return'formula'; // v53: 공식 암기 카드는 숫자 대입 계산으로
  const t=c.q+' '+answerText(c);
  if(c.id==='p27'||c.id==='p28'||c.id==='p39')return'fetch';
  if(c.id==='p23')return'sequence';
@@ -1575,7 +1626,6 @@ function fieldKind(c){
  if(c.id==='e7')return'formula';
  if(c.id==='s35')return'light';
  if(c.id==='s27'||c.id==='s28'||c.id==='s59')return'sequence';
- if(c.id==='s6'||c.id==='s7'||c.id==='s43'||c.id==='s82')return'subjective';
  if(c.id==='s68'||c.id==='s69'||c.id==='s75'||c.id==='s81')return'sort';
  if(/검사 주기|점검 주기|검사주기|점검주기/.test(c.q))return'time';
  if(/조도/.test(c.q))return'light';
