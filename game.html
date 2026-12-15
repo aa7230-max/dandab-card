@@ -226,11 +226,85 @@ textarea.expInput{min-height:112px;line-height:1.55;resize:vertical}
 .angleBoard{position:absolute;left:8%;bottom:48px;width:78%;height:18px;background:#a66a2c;border-radius:8px;transform-origin:left center}
 .angleBoard:after{content:'🧑‍🏭';position:absolute;right:12px;top:-48px;font-size:42px}
 @media(max-width:560px){.bigQ{font-size:28px}.actionTitle{font-size:21px}}
+
+/* v50 mobile menu fold + Among-Us style task list + landscape */
+#hudBtns{position:fixed;top:118px;right:10px;z-index:8;display:flex;gap:6px}
+#hudBtns button{pointer-events:auto;background:rgba(5,15,25,.92);color:#fff;border:2px solid #ffd400;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:850;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#hudBtns button:active{transform:scale(.96)}
+#taskBtn.emergency{border-color:#e74c3c;background:#7b1414;animation:taskPulse .8s ease-in-out infinite alternate}
+@keyframes taskPulse{from{box-shadow:0 0 0 0 rgba(231,76,60,.0)}to{box-shadow:0 0 0 7px rgba(231,76,60,.35)}}
+#topBtns{top:158px;right:10px;gap:6px;transform-origin:top right;transition:opacity .18s ease,transform .18s ease}
+#topBtns .btn{padding:8px 11px;font-size:13.5px;border-radius:10px;min-width:138px;text-align:left}
+#topBtns.collapsed{opacity:0;pointer-events:none;transform:translateY(-10px) scale(.94)}
+#topBtns.collapsed .btn{pointer-events:none}
+#minimap{top:218px;left:10px;right:auto;transform:scale(.72);transform-origin:top left;transition:transform .2s ease}
+#minimap.big{transform:scale(1.05);z-index:9}
+#compass{transform:scale(.82);transform-origin:top left}
+#taskPanel{position:fixed;inset:0;background:rgba(3,10,18,.72);z-index:12;display:none;align-items:center;justify-content:center;padding:14px}
+#taskBox{background:#0e2233;border:2px solid #ffd400;border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+#taskBox h2{margin:0 0 4px;font-size:22px}
+.taskProg{height:12px;background:#234;border-radius:7px;overflow:hidden;margin:10px 0}
+.taskProg i{display:block;height:100%;background:linear-gradient(90deg,#2ecc71,#f1c40f);transition:width .3s}
+.taskRow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#1a3a56;color:#fff;border:2px solid #356;border-radius:13px;padding:11px 12px;margin:8px 0;font-size:15px;cursor:pointer;line-height:1.45}
+.taskRow .st{font-size:19px;line-height:1.2}
+.taskRow small{display:block;opacity:.85;font-size:12.5px;margin-top:2px}
+.taskRow.cur{border-color:#ffd400;background:#3a3410}
+.taskRow.doneRow{opacity:.55}
+.taskRow.emg{border-color:#e74c3c}
+#gi-btn{transform:scale(.82);transform-origin:bottom left;opacity:.85}
+/* phone portrait */
+@media(max-width:700px){
+ #hud{padding:8px 10px}
+ #questTitle{font-size:19px}
+ #questDesc{font-size:12px}
+ #meta{font-size:11px}
+ #compass{top:138px;left:8px;transform:scale(.66)}
+ #hudBtns{top:138px;right:8px}
+ #hudBtns button{padding:6px 10px;font-size:12.5px}
+ #topBtns{top:176px;right:8px}
+ #topBtns .btn{min-width:128px;padding:8px 10px;font-size:13px}
+ #minimap{top:176px;left:auto;right:8px;transform:scale(.56);transform-origin:top right}
+ #minimap.big{transform:scale(.92)}
+ #joy{transform:scale(.8);transform-origin:bottom left;left:14px;bottom:16px}
+ #runBtn{width:68px;height:68px;right:20px;bottom:150px;font-size:14px}
+ #actBtn{width:84px;height:84px;right:16px;bottom:30px;font-size:15px}
+ #nextAction{bottom:122px;left:44%;font-size:13px;padding:8px 12px;max-width:74vw;white-space:normal;text-align:center}
+ #comboHud{top:138px;font-size:17px}
+ #timerBadge{top:138px}
+}
+/* landscape phones / fold half-open: short height */
+@media(orientation:landscape) and (max-height:560px){
+ #hud{padding:6px 10px;right:34%}
+ #questTitle{font-size:17px}
+ #questDesc{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #meta{display:none}
+ #bar{margin-top:4px;height:6px}
+ #compass{top:84px;left:6px;transform:scale(.56)}
+ #hudBtns{top:8px;right:8px}
+ #hudBtns button{padding:6px 10px;font-size:12.5px}
+ #minimap{top:46px;left:auto;right:8px;transform:scale(.5);transform-origin:top right}
+ #minimap.big{transform:scale(.85)}
+ #topBtns{top:46px;right:118px;max-height:calc(100vh - 56px);overflow:auto}
+ #topBtns .btn{min-width:124px;padding:7px 10px;font-size:12.5px}
+ #joy{transform:scale(.68);transform-origin:bottom left;left:10px;bottom:8px}
+ #runBtn{width:60px;height:60px;right:104px;bottom:22px;font-size:13px}
+ #actBtn{width:76px;height:76px;right:14px;bottom:14px;font-size:14px}
+ #nextAction{bottom:14px;left:50%;font-size:12.5px;padding:7px 12px;max-width:44vw;white-space:normal;text-align:center}
+ #comboHud{top:64px;font-size:16px}
+ #timerBadge{top:64px}
+ #panel,#menu,#taskPanel{padding:8px}
+ #card,#menuBox,#taskBox{max-height:96vh;padding:14px}
+ .bigQ{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){#taskBtn.emergency{animation:none}#topBtns{transition:none}}
 </style></head><body>
 <div id="boot"><div id="bootBox"><h1>🏭 안전관리자 현장 대모험</h1><div class="spin" id="bootSpin"></div><div id="bootMsg">현장을 불러오는 중이에요…</div><button id="bootRetry" onclick="location.reload()">↻ 다시 불러오기</button> <button id="bootBack" onclick="location.href='./'" style="display:none;margin-top:16px;background:#5d6d7e;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800">🃏 단답카드로 돌아가기</button></div></div><div id="c"></div>
 <div id="hud"><div id="questTitle">안전관리자 현장 대모험</div><div id="questDesc"></div><div id="meta"></div><div id="bar"><div id="barFill"></div></div></div>
 <div id="compass"><span id="arrow">⬆</span><br><span id="dist"></span></div><div id="minimap"><canvas id="mmCanvas" width="168" height="168"></canvas><div class="mmTitle">🗺 미니맵 · 주황 점=점검대</div></div><div id="nextAction">① 스테이지를 골라 시작하세요</div>
 <div id="fpVignette"></div><div id="crosshair">＋</div><div id="timerBadge"></div><div id="comboHud"></div><div id="toast"></div><canvas id="confetti"></canvas><div id="topBtns"><button class="btn" id="guideBtn" style="background:#e67e22">🧭 길안내 Q</button><button class="btn" id="viewBtn">👁 1인칭</button><button class="btn" id="weatherBtn" style="background:#2e4053">☀ 낮</button><button class="btn" id="menuBtn">🗺 스테이지</button><button class="btn" id="hintBtn">💡 힌트</button><button class="btn googleBtn" id="googleBtn">🔎 구글 AI에 묻기</button></div>
+
+<div id="hudBtns"><button id="taskBtn" aria-haspopup="dialog">📋 임무</button><button id="menuToggle" aria-expanded="true" aria-controls="topBtns">✕ 접기</button></div>
+<div id="taskPanel" role="dialog" aria-modal="true" aria-label="임무 목록"><div id="taskBox"></div></div>
 <div id="joy"><div id="stick"></div></div>
 <button id="runBtn">🏃<br>달리기</button>
 <button id="actBtn">점검하기</button>
@@ -936,9 +1010,9 @@ function showQuest(){const c=cur();if(!c){stageClear();return;}hintLv=0;wrong=0;
  $('questTitle').textContent=examQ(c);
  $('questDesc').textContent='🏷 '+examTag(c)+' · ➡ '+fieldTitle(fieldKind(c))+' · '+(qi+1)+'/'+queue.length;
  $('meta').textContent=CHAPTERS[c.ch][0]+' · ⭐'+store.score;questStart=Date.now();comboHud();const isEm=/화재|누출|폭발|감전|응급/.test(c.q);document.body.classList.toggle('emergency',isEm);if(isEm){haptic('alarm');toast('🚨 응급상황! 순서를 떠올리며 침착하게 대응하세요.',2600);}if(store.timerMode&&!examMode)startTimer();
- $('barFill').style.width=(done.filter(id=>cards.some(x=>x.id===id)).length/160*100)+'%';saveSnapshot();
+ $('barFill').style.width=(done.filter(id=>cards.some(x=>x.id===id)).length/160*100)+'%';saveSnapshot();if(window.renderTaskBtn)renderTaskBtn();
 }
-function stageClear(){document.body.classList.remove('emergency');stopTimer();
+function stageClear(){document.body.classList.remove('emergency');stopTimer();if(window.renderTaskBtn)renderTaskBtn();
  $('questTitle').textContent='🎉 스테이지 완료!';$('questDesc').textContent='수고했어요. 다른 스테이지를 골라 계속 외워 보세요.';
  const acc=sessionTry?Math.round(sessionOk/sessionTry*100):100;
  confetti(220);setTimeout(()=>confetti(160),450);fanfare();haptic('success');startJump(.72,true);
@@ -1951,4 +2025,68 @@ const _cull=[];scene.children.forEach(o=>{if(o===player||o===playerShadow||o===m
  if(o.isMesh||o.isSprite||o.isGroup)_cull.push({o,x:o.position.x,z:o.position.z,sprite:!!o.isSprite});});
 window.__cullTotal=_cull.length;
 requestAnimationFrame(tick);window.__gameReady=true;var __b=document.getElementById('boot');if(__b)__b.style.display='none';
-</script><script defer src="integrations.js"></script></body></html>
+</script>
+<script>
+/* v50: menu fold + task list (Among Us style) */
+(function(){
+ var topBtns=document.getElementById('topBtns'),toggle=document.getElementById('menuToggle'),
+     taskBtn=document.getElementById('taskBtn'),taskPanel=document.getElementById('taskPanel'),taskBox=document.getElementById('taskBox');
+ function smallScreen(){return innerWidth<=980||innerHeight<=560;}
+ function setMenu(open){topBtns.classList.toggle('collapsed',!open);toggle.textContent=open?'✕ 접기':'☰ 메뉴';toggle.setAttribute('aria-expanded',open?'true':'false');}
+ setMenu(!smallScreen());
+ toggle.onclick=function(){setMenu(topBtns.classList.contains('collapsed'));};
+ topBtns.addEventListener('click',function(e){if(e.target.closest('button')&&smallScreen())setMenu(false);});
+ window.renderTaskBtn=function(){
+  try{
+   if(typeof queue==='undefined'||!queue.length){taskBtn.textContent='📋 임무';taskBtn.classList.remove('emergency');return;}
+   var c=queue[Math.min(qi,queue.length-1)];
+   var emg=c&&/화재|누출|폭발|감전|응급/.test(c.q);
+   taskBtn.textContent=(emg?'🚨 긴급 임무 ':'📋 임무 ')+Math.min(qi+1,queue.length)+'/'+queue.length;
+   taskBtn.classList.toggle('emergency',!!emg);
+  }catch(e){}
+ };
+ function taskRow(c,i){
+  var emg=/화재|누출|폭발|감전|응급/.test(c.q);
+  var st=i<qi?'✅':(i===qi?'▶️':'○');
+  var cls='taskRow'+(i===qi?' cur':'')+(i<qi?' doneRow':'')+(emg&&i===qi?' emg':'');
+  var q=examQ(c); if(q.length>64)q=q.slice(0,64)+'…';
+  return '<button class="'+cls+'" data-task="'+i+'"><span class="st">'+st+'</span><span>'+(emg?'🚨 ':'')+esc(q)
+   +'<small>'+esc(CHAPTERS[c.ch][0])+' · '+esc(fieldTitle(fieldKind(c)))+(i===qi?' · 지금 임무 — 지도 주황 점으로 가세요':'')+'</small></span></button>';
+ }
+ window.openTaskList=function(){
+  var h='<h2>📋 임무 목록</h2>';
+  if(typeof queue==='undefined'||!queue.length){
+   h+='<p class="small">아직 시작된 임무가 없어요. 스테이지를 고르면 임무가 여기에 쌓여요.</p>';
+  }else{
+   var pct=Math.round(qi/queue.length*100);
+   h+='<p class="small">전체 임무 '+queue.length+'개 중 '+qi+'개 완료 ('+pct+'%) · 임무를 누르면 그 임무로 바로 이동해요. 지도(미니맵) 주황 점이 지금 점검대예요.</p>'
+    +'<div class="taskProg"><i style="width:'+pct+'%"></i></div>'
+    +queue.map(taskRow).join('');
+  }
+  h+='<div class="row"><button class="btn" id="taskMapBtn">🗺 지도 크게 보기</button>'
+   +'<button class="btn" style="background:#5d6d7e" id="taskCloseBtn">닫기</button></div>';
+  taskBox.innerHTML=h;taskPanel.style.display='flex';
+  taskBox.querySelectorAll('[data-task]').forEach(function(b){
+   b.onclick=function(){var i=+b.getAttribute('data-task');taskPanel.style.display='none';
+    if(i!==qi){qi=i;showQuest();toast('📋 임무 '+(i+1)+'번으로 이동했어요. 안내선을 따라가세요.',2200);}
+    else toast('▶️ 지금 임무예요. 지도 주황 점으로 가세요.',2000);};
+  });
+  document.getElementById('taskCloseBtn').onclick=function(){taskPanel.style.display='none';};
+  document.getElementById('taskMapBtn').onclick=function(){taskPanel.style.display='none';
+   var mm=document.getElementById('minimap');mm.classList.add('big');
+   toast('🗺 주황 점이 지금 점검대, 흰 점이 나예요.',2600);
+   setTimeout(function(){mm.classList.remove('big');},3500);};
+ };
+ taskBtn.onclick=openTaskList;
+ taskPanel.addEventListener('click',function(e){if(e.target===taskPanel)taskPanel.style.display='none';});
+ addEventListener('keydown',function(e){
+  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  var k=e.key.toLowerCase();
+  if(k==='m')setMenu(topBtns.classList.contains('collapsed'));
+  if(k==='t')openTaskList();
+  if(k==='escape')taskPanel.style.display='none';
+ });
+ renderTaskBtn();
+})();
+</script>
+<script defer src="integrations.js"></script></body></html>
