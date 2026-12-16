@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>산업안전산업기사 기출 공부</title>
 <meta name="claude:search" content="산업안전산업기사 필기 기출문제를 회차별, 과목별, 주제별로 풀고 틀린 문제를 반복하는 CBT 연습 앱입니다. 연습모드, 시험모드, 실전모드로 풀고 정답·해설과 같은 문제의 출제 이력을 옆 패널에서 봅니다. 북마크와 중요문제, 모의고사, 풀이 이력이 있는 모바일 문제집 앱 같은 화면입니다.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
@@ -10,10 +10,10 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101317);--soft:light-dark(#f3f7fd,#171d26);--card:light-dark(#fff,#1a2029);--ink:light-dark(#16191f,#e9edf3);--mut:light-dark(#6b7480,#98a2ae);--line:light-dark(#e3e7ee,#2a323d);--blue:#1a7de6;--blueb:light-dark(#dcecff,#173252);--ok:light-dark(#11804a,#4ccf8a);--okb:light-dark(#e2f6eb,#123222);--bad:light-dark(#d2352b,#ff7a70);--badb:light-dark(#fde8e6,#3b1a18);--hl:light-dark(#fff27a,#6b5f00)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:76px;padding-top:env(safe-area-inset-top,0px)}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .top{display:flex;align-items:center;gap:10px;padding:16px 0 12px}
 .top h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 .pill{font-size:13px;color:var(--blue);background:var(--blueb);border-radius:6px;padding:2px 8px;font-weight:700}
@@ -58,7 +58,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .bnav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 .bnav a[aria-current=page]{color:var(--blue)}
 /* solve screen */
-#solve{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
+#solve{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #solve.on{display:flex}
 .sbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
 .ib{width:44px;height:44px;border:0;background:none;border-radius:10px;font-size:20px;display:grid;place-items:center}
@@ -70,8 +70,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .sbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
 @media(max-width:860px){.sbody{grid-template-columns:minmax(0,1fr);overflow:auto}.left,.right{overflow:visible!important}}
 .left{overflow:auto;display:flex;flex-direction:column;position:relative}
-#memo{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
-.memo-on #memo{pointer-events:auto;touch-action:none;cursor:crosshair}
+.memoc{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.memo-on .memoc{pointer-events:auto;touch-action:none;cursor:crosshair}
+.right{position:relative}
+.gai{text-decoration:none;display:inline-flex;align-items:center}
+.gai[aria-disabled=true]{opacity:.4;pointer-events:none}
 .mbar{display:none;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--soft);flex-wrap:wrap}
 .memo-on .mbar{display:flex}
 .mbar button{border:2px solid var(--line);background:var(--card);border-radius:999px;min-width:44px;height:44px;padding:0 12px;font-weight:700}
@@ -115,7 +118,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .pager{align-self:flex-end;display:flex;align-items:center;gap:14px;background:light-dark(#e2e7ef,#252d38);border-radius:16px;padding:10px 16px;margin-top:12px}
 .pager b{font-size:22px}.pager small{color:var(--mut)}
 .submit{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:44px}
-.omr{display:none;position:absolute;right:12px;top:62px;width:min(360px,calc(100% - 24px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px;z-index:5}
+.omr{display:none;position:absolute;right:12px;top:calc(62px + env(safe-area-inset-top,0px));width:min(360px,calc(100% - 24px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px;z-index:5}
 .omr.on{display:block}
 .omr .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .omr button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;font-weight:700;font-size:14px}
@@ -190,7 +193,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <button data-tool="eraser" aria-pressed="false">지우개</button>
     <button data-tool="undo">되돌리기</button>
     <button data-tool="clear">모두 지우기</button>
-    <span>메모는 문제마다 따로 남아요</span>
+    <span>문제·해설 칸 모두 쓸 수 있고, 문제마다 따로 남아요</span>
     <button data-tool="close">닫기</button>
   </div>
   <div class="omr" id="omr"></div>
@@ -304,14 +307,27 @@ function vImportant() {
     subs.map(s => `<button class="row" data-start="imp:${esc(s)}" data-title="중요 · ${esc(s)}"><div><b>${esc(s)}</b><small>${qs.filter(q => q.subject === s).length}문제</small></div><em>연습 ›</em></button>`).join('');
 }
 
+/* 출제 빈도 구간: 원본 출제 횟수(cnt), 없으면 이 사이트 안 같은 문제 수 */
+const FREQ = [['f7', '최빈출 · 7회 이상', 7, 99], ['f5', '빈출 · 5~6회', 5, 6], ['f3', '3~4회', 3, 4], ['f2', '2회', 2, 2], ['f1', '1회', 1, 1]];
+const freqOf = q => +q.cnt || same(q).length;
+const inBand = (q, b) => { const f = FREQ.find(x => x[0] === b); const n = freqOf(q); return f && n >= f[2] && n <= f[3]; };
+function freqRows() {
+  if (!D.questions.length) return '';
+  const exs = [...D.exams].sort((a, b) => (b.year - a.year) || String(a.id).localeCompare(String(b.id), 'ko', {numeric: true}));
+  return `<div class="sh" style="margin-top:18px"><h2>출제 빈도별</h2><small>모든 회차를 회차마다 따로</small></div>` + FREQ.map(([k, t]) => {
+    const rows = exs.map(e => { const qs = byExam(e.id).filter(q => inBand(q, k)); if (!qs.length) return ''; const w = qs.filter(q => wrongs[q.id]).length;
+      return `<button class="row" data-start="fq:${k}:${esc(e.id)}" data-title="N고초려 · ${esc(t)} · ${esc(exName(e))}"><div><b>${esc(exName(e))}</b><small>${qs.length}문제${w ? ` · 틀린 문제 ${w}개` : ''}</small></div><em>풀기 ›</em></button>`; }).join('');
+    return rows ? `<h3 style="margin:14px 0 8px;font-size:17px">${esc(t)}</h3>` + rows : '';
+  }).join('');
+}
 function vRetry() {
   const qs = D.questions.filter(q => wrongs[q.id]).sort((a, b) => wrongs[b.id] - wrongs[a.id]);
-  if (!qs.length && !Object.keys(whys).length) return `<p class="none">틀린 문제가 없어요. 풀다가 틀리면 여기에 모이고, 해설 패널에서 틀린 이유를 골라 둘 수 있어요.</p>`;
+  if (!qs.length && !Object.keys(whys).length) return `<div class="sh" style="margin-top:18px"><h2>N고초려</h2><small>틀린 문제를 맞힐 때까지 다시</small></div><p class="none">틀린 문제가 아직 없어요. 풀다가 틀리면 여기에 모이고, 해설 패널에서 틀린 이유를 골라 둘 수 있어요.</p>` + freqRows();
   const wy = WHY.map(w => [w, D.questions.filter(q => whys[q.id] === w).length]).filter(x => x[1]);
   const whyRows = `<div class="sh" style="margin-top:18px"><h2>틀린 이유별</h2><small>해설 패널에서 고른 이유</small></div>` + (wy.length ? wy.map(([w, n]) => `<button class="row" data-start="why:${w}" data-title="틀린 이유 · ${w}"><div><b>${w}</b><small>${n}문제</small></div><em>이유별 다시 풀기 ›</em></button>`).join('') : '<p class="none">아직 고른 이유가 없어요. 틀린 뒤 해설 패널에서 이유를 눌러 주세요.</p>');
   const by = n => qs.filter(q => wrongs[q.id] >= n).length;
   return `<div class="sh" style="margin-top:18px"><h2>N고초려</h2><small>틀린 문제를 맞힐 때까지 다시</small></div>
-    ${[[1,'한 번 이상 틀린 문제'],[2,'두 번 이상 틀린 문제'],[3,'세 번 이상 틀린 문제']].filter(([n]) => by(n)).map(([n, t]) => `<button class="row" data-start="wr:${n}" data-title="N고초려 · ${t}"><div><b>${t}</b><small>${by(n)}문제</small></div><em>다시 풀기 ›</em></button>`).join('')}${whyRows}`;
+    ${[[1,'한 번 이상 틀린 문제'],[2,'두 번 이상 틀린 문제'],[3,'세 번 이상 틀린 문제']].filter(([n]) => by(n)).map(([n, t]) => `<button class="row" data-start="wr:${n}" data-title="N고초려 · ${t}"><div><b>${t}</b><small>${by(n)}문제</small></div><em>다시 풀기 ›</em></button>`).join('')}${whyRows}${freqRows()}`;
 }
 
 /* ---------- 암기카드 ---------- */
@@ -446,6 +462,7 @@ function idsFor(src) {
   if (k === 'top') return D.questions.filter(q => (q.topic || '미분류') === v).sort(sortQ).map(q => q.id);
   if (k === 'imp') return D.questions.filter(q => q.important && (v === '*' || q.subject === v)).sort(sortQ).map(q => q.id);
   if (k === 'wr') return D.questions.filter(q => (wrongs[q.id] || 0) >= +v).sort(sortQ).map(q => q.id);
+  if (k === 'fq') { const [b, ...e] = v.split(':'); return byExam(e.join(':')).filter(q => inBand(q, b)).map(q => q.id); }
   if (k === 'why') return D.questions.filter(q => whys[q.id] === v).sort(sortQ).map(q => q.id);
   if (k === 'bm') return D.questions.filter(q => marks[q.id]).sort(sortQ).map(q => q.id);
   if (k === 'one') return [v];
@@ -478,6 +495,7 @@ const left = () => (D.examMinutes || 120) * 60 - S.elapsed;
 function timer() { $('sTime').textContent = S.mode === 'real' && !S.done ? hms(Math.max(0, left())) : hms(S.elapsed); $('sPause').textContent = paused ? '▶' : '❚❚'; }
 function closeSolve() { setMemo(false); persist(); clearInterval(tick); $('solve').classList.remove('on'); $('omr').classList.remove('on'); document.body.style.overflow = ''; S = null; render(); }
 
+const gaiUrl = q => 'https://www.google.com/search?udm=50&q=' + encodeURIComponent(('[산업안전산업기사 필기] ' + String(q.q || '').replace(/==|\*\*/g, '') + '\n' + (q.choices || []).map((c, i) => NUM[i] + ' ' + c).join('\n')).slice(0, 1800));
 function draw() {
   const q = qOf(S.ids[S.idx]); if (!q) return;
   const e = exOf(q.exam), tot = S.ids.length, pick = S.ans[q.id];
@@ -496,6 +514,7 @@ function draw() {
   $('sLeft').innerHTML = `<div class="qtool"><span class="qn">${S.idx + 1}번 <small>/ ${tot}</small></span>
       <button class="sb" data-help="ans" ${canHelp ? '' : 'disabled'} aria-pressed="${reveal && panel === 'ans'}">정답</button>
       <button class="sb" data-help="exp" ${canHelp ? '' : 'disabled'} aria-pressed="${reveal && panel === 'exp'}">해설</button>
+      <a class="sb gai" href="${canHelp ? gaiUrl(q) : '#'}" target="_blank" rel="noopener" aria-disabled="${!canHelp}" title="이 문제를 구글 AI 모드로 검색 (새 탭)">🔎 구글 AI</a>
       ${S.mode !== 'practice' && !S.done ? `<button class="submit" id="sSubmit">제출</button>` : ''}
       <button class="ib bm" data-bm="${esc(q.id)}" aria-pressed="${!!marks[q.id]}" aria-label="북마크"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <div class="qmeta"><span>${esc(exName(e))} ${esc(q.no)}번</span><span>· ${esc(q.subject)}</span>${q.topic ? `<span>· ${esc(q.topic)}</span>` : ''}${q.important ? '<span class="tag">중요</span>' : ''}${q.cnt ? `<span>· 출제 ${esc(q.cnt)}회</span>` : ''}${wrongs[q.id] ? `<span>· 틀린 횟수 ${wrongs[q.id]}</span>` : ''}</div>
@@ -523,46 +542,52 @@ function draw() {
   paintMemo();
 }
 
-/* ---------- 메모(그리기) ---------- */
-let memos = load('ssib-memo', {}), pen = '#16191f', eraser = false, memoOn = false;
-function memoCanvas() {
-  const L = $('sLeft'); let c = $('memo');
-  if (!c) { c = document.createElement('canvas'); c.id = 'memo'; L.appendChild(c); }
+/* ---------- 메모(그리기): 문제 칸(L)과 해설 칸(R) ---------- */
+let memos = load('ssib-memo', {}), pen = '#16191f', eraser = false, memoOn = false, lastSide = [];
+const PANE = {L: 'sLeft', R: 'sRight'};
+const mkey = (side, id) => side === 'L' ? id : id + '#exp';
+function memoCanvas(side) {
+  const L = $(PANE[side]); let c = L.querySelector(':scope > canvas.memoc');
+  if (!c) { c = document.createElement('canvas'); c.className = 'memoc'; c.dataset.side = side; if (side === 'L') c.id = 'memo'; L.appendChild(c); }
   const w = L.clientWidth, h = Math.max(L.scrollHeight, L.clientHeight), dpr = window.devicePixelRatio || 1;
   c.style.width = w + 'px'; c.style.height = h + 'px'; c.width = w * dpr; c.height = h * dpr;
   const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return {c, x};
 }
-function paintMemo() {
-  if (!S) return; const {x} = memoCanvas(); const st = memos[S.ids[S.idx]] || [];
+function paintSide(side) {
+  const {x} = memoCanvas(side); const st = memos[mkey(side, S.ids[S.idx])] || [];
   x.clearRect(0, 0, 99999, 99999); x.lineCap = 'round'; x.lineJoin = 'round';
   for (const k of st) {
     x.strokeStyle = k.c === 'hl' ? 'rgba(255,225,77,.45)' : k.c; x.lineWidth = k.c === 'hl' ? 18 : 2.6;
     x.beginPath(); k.p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); if (k.p.length === 1) x.lineTo(k.p[0][0] + .1, k.p[0][1]); x.stroke();
   }
 }
+function paintMemo() { if (!S) return; paintSide('L'); paintSide('R'); }
 const saveMemo = () => { const m = {}; Object.keys(memos).forEach(k => { if (memos[k].length) m[k] = memos[k]; }); memos = m; save('ssib-memo', memos); };
 let cur = null;
-function pt(ev) { const r = $('memo').getBoundingClientRect(); return [Math.round(ev.clientX - r.left), Math.round(ev.clientY - r.top)]; }
-function eraseAt(p) { const id = S.ids[S.idx], st = memos[id] || []; const n = st.filter(k => !k.p.some(([a, b]) => Math.hypot(a - p[0], b - p[1]) < 16)); if (n.length !== st.length) { memos[id] = n; paintMemo(); } }
-$('sLeft').addEventListener('pointerdown', ev => {
-  if (!memoOn || ev.target.id !== 'memo') return; ev.preventDefault(); $('memo').setPointerCapture(ev.pointerId);
-  const p = pt(ev); if (eraser) { cur = {erase: true}; eraseAt(p); return; }
-  const id = S.ids[S.idx]; (memos[id] = memos[id] || []).push(cur = {c: pen, p: [p]}); paintMemo();
+function pt(ev, c) { const r = c.getBoundingClientRect(); return [Math.round(ev.clientX - r.left), Math.round(ev.clientY - r.top)]; }
+function eraseAt(side, p) { const k = mkey(side, S.ids[S.idx]), st = memos[k] || []; const n = st.filter(s => !s.p.some(([a, b]) => Math.hypot(a - p[0], b - p[1]) < 16)); if (n.length !== st.length) { memos[k] = n; paintSide(side); } }
+['L', 'R'].forEach(side => {
+  const pane = $(PANE[side]);
+  pane.addEventListener('pointerdown', ev => {
+    const c = ev.target; if (!memoOn || !c.classList || !c.classList.contains('memoc')) return; ev.preventDefault(); c.setPointerCapture(ev.pointerId);
+    const p = pt(ev, c); if (eraser) { cur = {erase: true, side, cv: c}; eraseAt(side, p); return; }
+    const k = mkey(side, S.ids[S.idx]); (memos[k] = memos[k] || []).push(cur = {c: pen, p: [p]}); cur.side = side; cur.cv = c; lastSide.push(side); paintSide(side);
+  });
+  pane.addEventListener('pointermove', ev => {
+    if (!cur || cur.side !== side) return; const p = pt(ev, cur.cv);
+    if (cur.erase) return eraseAt(side, p);
+    const l = cur.p[cur.p.length - 1]; if (Math.hypot(l[0] - p[0], l[1] - p[1]) > 1.5) { cur.p.push(p); paintSide(side); }
+  });
+  const endStroke = () => { if (cur) { if (cur.p) { delete cur.side; delete cur.cv; } cur = null; saveMemo(); } };
+  pane.addEventListener('pointerup', endStroke); pane.addEventListener('pointercancel', endStroke);
 });
-$('sLeft').addEventListener('pointermove', ev => {
-  if (!cur || ev.target.id !== 'memo') return; const p = pt(ev);
-  if (cur.erase) return eraseAt(p);
-  const l = cur.p[cur.p.length - 1]; if (Math.hypot(l[0] - p[0], l[1] - p[1]) > 1.5) { cur.p.push(p); paintMemo(); }
-});
-const endStroke = () => { if (cur) { cur = null; saveMemo(); } };
-$('sLeft').addEventListener('pointerup', endStroke); $('sLeft').addEventListener('pointercancel', endStroke);
 function setMemo(on) { memoOn = on; $('solve').classList.toggle('memo-on', on); $('sMemo').setAttribute('aria-pressed', on); paintMemo(); }
 $('mbar').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b || !S) return; const id = S.ids[S.idx];
   if (b.dataset.pen) { pen = b.dataset.pen; eraser = false; }
   else if (b.dataset.tool === 'eraser') eraser = !eraser;
-  else if (b.dataset.tool === 'undo') { (memos[id] || []).pop(); saveMemo(); paintMemo(); }
-  else if (b.dataset.tool === 'clear') { memos[id] = []; saveMemo(); paintMemo(); }
+  else if (b.dataset.tool === 'undo') { const has = x => (memos[mkey(x, id)] || []).length; let sd = lastSide.pop(); if (!sd || !has(sd)) sd = has('R') ? 'R' : has('L') ? 'L' : null; if (sd) memos[mkey(sd, id)].pop(); saveMemo(); paintMemo(); }
+  else if (b.dataset.tool === 'clear') { memos[id] = []; memos[mkey('R', id)] = []; saveMemo(); paintMemo(); }
   else if (b.dataset.tool === 'close') return setMemo(false);
   document.querySelectorAll('#mbar [data-pen]').forEach(x => x.setAttribute('aria-pressed', !eraser && x.dataset.pen === pen));
   document.querySelector('#mbar [data-tool=eraser]').setAttribute('aria-pressed', eraser);
