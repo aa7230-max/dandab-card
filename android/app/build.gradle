@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+// 푸시할 때마다 GitHub Actions 실행 번호가 버전이 돼요 (덮어쓰기 설치 가능)
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.seacat.dandab'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.seacat.dandab'
+        minSdk 26
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0." + runNo
+    }
+    signingConfigs {
+        // 같은 키로 서명해야 새 판을 덮어써서 깔 수 있어요
+        release { storeFile file('release.jks'); storePassword 'dandabcard'; keyAlias 'dandab'; keyPassword 'dandabcard' }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
