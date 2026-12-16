@@ -38,7 +38,7 @@
 [hidden]{display:none!important}
 body{
   background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;
-  padding-block:18px 40px;
+  padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:40px;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
   -webkit-tap-highlight-color:transparent;
