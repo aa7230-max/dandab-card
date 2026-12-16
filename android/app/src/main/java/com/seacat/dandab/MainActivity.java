@@ -19,7 +19,6 @@ import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 /**
  * 단답카드 앱: 단답카드 웹앱을 주소창 없이 띄워요.
@@ -32,6 +31,9 @@ public class MainActivity extends Activity {
     static final int PICK = 41;
 
     private WebView wv;
+    private TextView title;
+    private String ver = "";
+    private boolean refreshing = false;
     private ValueCallback<Uri[]> pickCb;
 
     @Override
@@ -64,8 +66,16 @@ public class MainActivity extends Activity {
                 Uri u = r.getUrl();
                 // 단답카드 안의 페이지(필기 기출 등)는 앱 안에서, 다른 사이트(구글 AI 검색 등)는 브라우저로
                 if (HOST.equals(u.getHost())) return false;
+                // 구글 AI 검색은 앱 안에서 바로 열어요 (검색어가 들어간 채로 바로 검색, 따로 누를 필요 없음)
+                if (isGoogleSearch(u)) return false;
                 openOutside(u);
                 return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                // 새로 받기가 끝나면 '받는 중' 표시를 지워요
+                if (refreshing) { refreshing = false; title.setText("단답카드 " + ver); }
             }
         });
         wv.setWebChromeClient(new WebChromeClient() {
@@ -99,7 +109,7 @@ public class MainActivity extends Activity {
         bar.setPadding(dp(14), p, p, p);
 
         TextView t = new TextView(this);
-        String ver = "";
+        title = t;
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
         t.setText("단답카드 " + ver);
         t.setTextColor(Color.WHITE);
@@ -124,14 +134,32 @@ public class MainActivity extends Activity {
         return b;
     }
 
-    /** 새 화면 받기: 웹 캐시와 오프라인 저장본만 비우고 다시 불러와요 (공부 기록은 그대로) */
+    /**
+     * 새 화면 받기: 웹 캐시와 오프라인 저장본만 비우고 다시 불러와요 (공부 기록은 그대로).
+     * 페이지 쪽 정리가 늦거나 멈춰도 2초 뒤엔 앱이 직접 다시 불러와서, '받는 중' 표시가 남지 않아요.
+     */
     private void refresh() {
+        if (refreshing) return;
+        refreshing = true;
+        title.setText("단답카드 " + ver + " · 새로 받는 중");
         wv.clearCache(true);
         wv.evaluateJavascript(
             "(function(){var p=[];try{if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}))}catch(e){}" +
             "try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}" +
-            "Promise.all(p).then(function(){location.reload()},function(){location.reload()})})()", null);
-        Toast.makeText(this, "최신 화면을 새로 받는 중이에요", Toast.LENGTH_SHORT).show();
+            "return 1})()", null);
+        wv.postDelayed(() -> {
+            String u = wv.getUrl();
+            if (u == null || !u.startsWith("http")) u = HOME;
+            wv.loadUrl(u);
+        }, 1200);
+        // 혹시 페이지가 끝까지 안 뜨면 10초 뒤 표시만 원래대로
+        wv.postDelayed(() -> { if (refreshing) { refreshing = false; title.setText("단답카드 " + ver); } }, 10000);
+    }
+
+    static boolean isGoogleSearch(Uri u) {
+        String h = u.getHost();
+        return h != null && (h.equals("www.google.com") || h.equals("google.com") || h.equals("www.google.co.kr"))
+                && u.getPath() != null && u.getPath().startsWith("/search");
     }
 
     private void openOutside(Uri u) {

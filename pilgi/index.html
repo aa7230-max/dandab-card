@@ -495,7 +495,7 @@ const left = () => (D.examMinutes || 120) * 60 - S.elapsed;
 function timer() { $('sTime').textContent = S.mode === 'real' && !S.done ? hms(Math.max(0, left())) : hms(S.elapsed); $('sPause').textContent = paused ? '▶' : '❚❚'; }
 function closeSolve() { setMemo(false); persist(); clearInterval(tick); $('solve').classList.remove('on'); $('omr').classList.remove('on'); document.body.style.overflow = ''; S = null; render(); }
 
-const gaiUrl = q => 'https://www.google.com/search?udm=50&q=' + encodeURIComponent(('[산업안전산업기사 필기] ' + String(q.q || '').replace(/==|\*\*/g, '') + '\n' + (q.choices || []).map((c, i) => NUM[i] + ' ' + c).join('\n')).slice(0, 1800));
+const gaiUrl = q => 'https://www.google.com/search?udm=50&hl=ko&q=' + encodeURIComponent(('[산업안전산업기사 필기] ' + String(q.q || '').replace(/==|\*\*/g, '') + '\n' + (q.choices || []).map((c, i) => NUM[i] + ' ' + c).join('\n')).slice(0, 1800));
 function draw() {
   const q = qOf(S.ids[S.idx]); if (!q) return;
   const e = exOf(q.exam), tot = S.ids.length, pick = S.ans[q.id];
