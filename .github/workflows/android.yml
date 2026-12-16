@@ -1,0 +1,32 @@
+name: 단답카드 앱(APK) 빌드
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'android/**', '.github/workflows/android.yml' ]
+  pull_request:
+    paths: [ 'android/**', '.github/workflows/android.yml' ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: android }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: gradle :app:assembleRelease --no-daemon
+      - run: cp app/build/outputs/apk/release/app-release.apk ../dandab-card.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: dandab-card-apk, path: dandab-card.apk, retention-days: 7 }
+      - name: 최신 APK를 릴리스로 올리기 (main에서만)
+        if: github.ref == 'refs/heads/main'
+        working-directory: .
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release delete app-latest -y --cleanup-tag || true
+          gh release create app-latest dandab-card.apk --title "단답카드 앱 최신 APK (1.0.${{ github.run_number }})" --notes "폰에서 dandab-card.apk를 받아 설치하세요. 같은 키로 서명돼 있어 다음 판은 덮어써서 깔 수 있어요."
