@@ -485,6 +485,7 @@ function persist() { if (S) { S.at = Date.now(); sessions[S.key] = S; } save('ss
 /* ---------- 풀이 화면 ---------- */
 let paused = false;
 function openSolve() {
+  save('ssib-open', S.key);
   panel = 'exp'; histI = 0; paused = false;
   $('solve').classList.add('on'); document.body.style.overflow = 'hidden';
   clearInterval(tick);
@@ -493,7 +494,7 @@ function openSolve() {
 }
 const left = () => (D.examMinutes || 120) * 60 - S.elapsed;
 function timer() { $('sTime').textContent = S.mode === 'real' && !S.done ? hms(Math.max(0, left())) : hms(S.elapsed); $('sPause').textContent = paused ? '▶' : '❚❚'; }
-function closeSolve() { setMemo(false); persist(); clearInterval(tick); $('solve').classList.remove('on'); $('omr').classList.remove('on'); document.body.style.overflow = ''; S = null; render(); }
+function closeSolve() { save('ssib-open', null); setMemo(false); persist(); clearInterval(tick); $('solve').classList.remove('on'); $('omr').classList.remove('on'); document.body.style.overflow = ''; S = null; render(); }
 
 const gaiUrl = q => 'https://www.google.com/search?udm=50&hl=ko&q=' + encodeURIComponent(('[산업안전산업기사 필기] ' + String(q.q || '').replace(/==|\*\*/g, '') + '\n' + (q.choices || []).map((c, i) => NUM[i] + ' ' + c).join('\n')).slice(0, 1800));
 function draw() {
@@ -696,7 +697,7 @@ const swEnd = ev => {
 };
 $('main').addEventListener('pointerup', swEnd); $('main').addEventListener('pointercancel', swEnd);
 
-fetch('data.json').then(r => r.json()).then(d => { D = Object.assign(D, d); D.questions = D.questions || []; D.exams = D.exams || []; buildBlanks(); render(); })
+fetch('data.json').then(r => r.json()).then(d => { D = Object.assign(D, d); D.questions = D.questions || []; D.exams = D.exams || []; buildBlanks(); render(); const op = load('ssib-open', null); if (op && sessions[op]) { S = sessions[op]; if (!S.shown) S.shown = {}; openSolve(); } })
   .catch(() => { $('main').innerHTML = '<p class="none">문제 데이터를 불러오지 못했어요. 새로고침해 주세요.</p>'; });
 render();
 }

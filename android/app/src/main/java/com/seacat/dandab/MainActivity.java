@@ -38,6 +38,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -56,6 +57,9 @@ public class MainActivity extends Activity {
     static final String SKIP_RE = "^(dandab-grum-v1(-bak)?|dandab-ollama)$|token|secret|passw|auth";
 
     private WebView wv;
+    private FrameLayout holder;
+    private View aiLayer;
+    private WebView aiView;
     private TextView title;
     private String ver = "";
     private boolean refreshing = false;
@@ -78,7 +82,9 @@ public class MainActivity extends Activity {
         root.addView(topBar(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         wv = new WebView(this);
-        root.addView(wv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        holder = new FrameLayout(this);
+        holder.addView(wv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        root.addView(holder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
 
         WebSettings s = wv.getSettings();
@@ -100,7 +106,8 @@ public class MainActivity extends Activity {
                 // 단답카드 안의 페이지(필기 기출 등)는 앱 안에서, 다른 사이트(구글 AI 검색 등)는 브라우저로
                 if (HOST.equals(u.getHost())) return false;
                 // 구글 AI 검색은 앱 안에서 바로 열어요 (검색어가 들어간 채로 바로 검색, 따로 누를 필요 없음)
-                if (isGoogleSearch(u)) return false;
+                // 구글 AI 검색은 문제 화면 위에 따로 띄워요. 문제 화면은 그대로라 뒤로 가면 풀던 문제로 돌아와요
+                if (isGoogleSearch(u)) { showAi(u.toString()); return true; }
                 openOutside(u);
                 return true;
             }
@@ -162,7 +169,7 @@ public class MainActivity extends Activity {
         bar.addView(btn("💾 기록", v -> recordMenu()));
         View gap0 = new View(this);
         bar.addView(gap0, new LinearLayout.LayoutParams(dp(6), 1));
-        bar.addView(btn("홈", v -> wv.loadUrl(HOME)));
+        bar.addView(btn("홈", v -> { hideAi(); wv.loadUrl(HOME); }));
         View gap = new View(this);
         bar.addView(gap, new LinearLayout.LayoutParams(dp(8), 1));
         bar.addView(btn("🔄 업데이트", v -> refresh()));
@@ -428,8 +435,53 @@ public class MainActivity extends Activity {
         wv.saveState(out);
     }
 
+    /** 구글 AI 검색 창: 문제 화면 위에 겹쳐 띄우고, 닫으면 풀던 문제가 그대로 보여요 */
+    private void showAi(String url) {
+        if (aiLayer == null) {
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setBackgroundColor(Color.WHITE);
+            LinearLayout top = new LinearLayout(this);
+            top.setGravity(Gravity.CENTER_VERTICAL);
+            top.setBackgroundColor(0xFFEEF2F8);
+            top.setPadding(dp(6), dp(4), dp(10), dp(4));
+            top.addView(btn("← 문제로 돌아가기", v -> hideAi()));
+            TextView t = new TextView(this);
+            t.setText("  구글 AI 검색");
+            t.setTextColor(0xFF555B66);
+            top.addView(t);
+            box.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            aiView = new WebView(this);
+            WebSettings a = aiView.getSettings();
+            a.setJavaScriptEnabled(true);
+            a.setDomStorageEnabled(true);
+            aiView.setWebViewClient(new WebViewClient() {
+                @Override
+                public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                    String sc = r.getUrl().getScheme();
+                    if ("http".equals(sc) || "https".equals(sc)) return false;
+                    openOutside(r.getUrl());
+                    return true;
+                }
+            });
+            box.addView(aiView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            aiLayer = box;
+            holder.addView(box, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        aiView.loadUrl(url);
+        aiLayer.setVisibility(View.VISIBLE);
+    }
+
+    private void hideAi() {
+        if (aiLayer == null) return;
+        aiLayer.setVisibility(View.GONE);
+        aiView.loadUrl("about:blank");
+        aiView.clearHistory();
+    }
+
     @Override
     public void onBackPressed() {
+        if (aiLayer != null && aiLayer.getVisibility() == View.VISIBLE) { hideAi(); return; }
         if (wv.canGoBack()) wv.goBack();
         else super.onBackPressed();
     }
