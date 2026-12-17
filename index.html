@@ -454,6 +454,51 @@ label.srow{justify-content:flex-start;cursor:pointer}
 .notice .nsrc{font-size:12px;color:var(--muted);line-height:1.6}
 .notice a{color:var(--accent);font-weight:700}
 .teachsrc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ---------- folder folds + color coding (v58) ---------- */
+:root{--c-elec:#d2a43a;--c-haz:#c4554a;--c-gas:#e07a1f;--c-safe:#4f8a3c;--c-sched:#5b86b0;--c-teach:#7c5cbf;--c-exam:#b04a7a}
+details.fold{background:var(--surface);border:1px solid var(--line);border-left:7px solid var(--fc,var(--accent));border-radius:18px;padding:0 16px;min-width:0}
+details.fold>summary{position:relative;padding:16px 28px 16px 0;cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▾";position:absolute;right:0;top:14px;color:var(--fc,var(--muted));font-size:18px;transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(180deg)}
+details.fold>summary .fsub{font-size:12.5px;font-weight:500;color:var(--muted);flex-basis:100%}
+details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:16px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700}
+.legend span{border-radius:999px;padding:3px 9px;background:color-mix(in srgb,var(--fc) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--fc) 55%,var(--line));color:var(--fg)}
+.notice details{border-left:7px solid var(--fc,var(--line));background:color-mix(in srgb,var(--fc,#888) 7%,var(--bg))}
+.notice details>summary{list-style:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.notice details>summary::-webkit-details-marker{display:none}
+.notice details>summary::after{content:"▾";margin-left:auto;color:var(--fc,var(--muted));transition:transform .2s}
+.notice details[open]>summary::after{transform:rotate(180deg)}
+.notice details.sub{border-left-width:4px;border-radius:12px;background:var(--surface)}
+.notice details.sub>summary{padding:10px 0;font-size:14px}
+.fdot{width:12px;height:12px;border-radius:50%;background:var(--fc,var(--accent));flex:0 0 auto;display:inline-block}
+.ftile{border-left:7px solid var(--fc,var(--sage))}
+.ftile .fbar i{background:var(--fc,var(--sage))}
+.ftile .fpct{color:var(--fc,var(--muted));font-weight:700}
+.tab{display:inline-flex;align-items:center;gap:7px}
+.tab[aria-selected="true"]{background:color-mix(in srgb,var(--fc,var(--fg)) 20%,var(--surface));color:var(--fg);border-color:var(--fc,var(--fg));box-shadow:inset 0 -3px 0 var(--fc,var(--fg))}
+.chap{border-left:7px solid var(--fc,var(--line))}
+.chap .cbar i{background:var(--fc,var(--sage))}
+.chap .cnt{color:var(--fc,var(--muted));font-weight:700}
+.lgroup{border:1px solid var(--line);border-left:7px solid var(--fc,var(--accent));border-radius:16px;background:color-mix(in srgb,var(--fc,#888) 6%,var(--surface));padding:0 12px}
+.lgroup>summary{padding:13px 0;cursor:pointer;font-weight:800;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lgroup>summary::-webkit-details-marker{display:none}
+.lgroup>summary::after{content:"▾";margin-left:auto;color:var(--fc,var(--muted));transition:transform .2s}
+.lgroup[open]>summary::after{transform:rotate(180deg)}
+.lgroup .gcnt{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:500}
+.lgroup .litems{padding-bottom:12px}
+.litem{border-left:5px solid var(--fc,var(--line))}
+@media (min-width:700px){
+  .wrap{max-width:660px}
+  .chapters{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (min-width:900px){
+  .wrap{max-width:780px}
+  .folders{grid-template-columns:repeat(4,1fr)}
+  .stats{grid-template-columns:repeat(3,1fr)}
+}
 </style></head><body><div class="wrap">
 
   <!-- SPLASH -->
@@ -503,15 +548,16 @@ label.srow{justify-content:flex-start;cursor:pointer}
     <a class="ghost" href="game.html" style="min-height:56px;justify-content:center;font-weight:800;font-size:16px;text-decoration:none;display:flex;align-items:center;color:var(--fg)">🎮 3D 현장 공부 게임 (가스·산업안전·전기)</a>
 
 
-    <section class="panel notice" aria-label="2027 공지·전략">
-      <h3>📢 2027 공지 · 전략</h3>
+    <details class="fold notice" style="--fc:var(--c-sched)" aria-label="2027 공지·전략">
+      <summary>📢 2027 공지 · 전략<span class="fsub">폴더를 눌러 펼치세요 · 색깔별: 🔵 일정 🟢 산업안전 🟠 가스 🟡 전기</span></summary>
+      <div class="fbody">
       <p class="nsub">출제기준 변경사항과 참고사항, 종목별 2027 전략을 모아둔 칸이에요. 카드 본문에는 시험 개념만 넣고, 시험 구조·일정 이야기는 여기에만 둬요.<br>
       확인일 <b>2026-12-17</b> · 공식 출처 우선: <a href="https://www.q-net.or.kr/man004.do?ARTL_SEQ=5283125&BOARD_ID=Q001" target="_blank" rel="noopener">Q-Net 2027년도 국가기술자격검정 시행계획 공고(2026-11-27)</a>,
       <a href="https://www.q-net.or.kr/man004.do?ARTL_SEQ=5278328&BOARD_ID=Q001" target="_blank" rel="noopener">Q-Net 2027년부터 변경되는 자격종목 안내(2026-10-08)</a>,
       고용노동부 공고 제2026-518호. Q-Net 원문 파일은 이 기기에서 직접 열리지 않아, 공고를 인용한 정리 자료와 대조했어요 — 접수 전 Q-Net에서 한 번 더 확인하세요. 2027 대비 카드는 과목별(산업안전 4과목·가스 영역·전기 차시)로 나눠 추가했어요(확인일 2026-12-17, 출제기준 인용 자료 대조).</p>
 
-      <details open>
-        <summary>🗓 2027 공통 일정 (내 계획 기준)</summary>
+      <details style="--fc:var(--c-sched)">
+        <summary><span class="fdot"></span>🗓 2027 공통 일정 (내 계획 기준)</summary>
         <div class="nbody">
           <table>
             <tr><th>구분</th><th>일정</th></tr>
@@ -524,8 +570,8 @@ label.srow{justify-content:flex-start;cursor:pointer}
         </div>
       </details>
 
-      <details>
-        <summary>🦺 산업안전산업기사 — 2027 필기 개편 <span class="ntag">변경</span></summary>
+      <details style="--fc:var(--c-safe)">
+        <summary><span class="fdot"></span>🦺 산업안전산업기사 — 2027 필기 개편 <span class="ntag">변경</span></summary>
         <div class="nbody">
           <ul>
             <li><b>5과목 100문항 2시간30분 → 4과목 80문항 2시간</b> (과목당 20문항, 2027.1.1~2029.12.31 출제기준).</li>
@@ -549,8 +595,8 @@ label.srow{justify-content:flex-start;cursor:pointer}
         </div>
       </details>
 
-      <details>
-        <summary>🔥 가스기능사 — 2027 변경 없음, 수소 신설 구간 <span class="ntag ok">유지</span></summary>
+      <details style="--fc:var(--c-gas)">
+        <summary><span class="fdot"></span>🔥 가스기능사 — 2027 변경 없음, 수소 신설 구간 <span class="ntag ok">유지</span></summary>
         <div class="nbody">
           <ul>
             <li>2027년 별도 개편은 없어요. <b>2025.1.1~2028.12.31 출제기준</b>이 그대로 적용돼요. (2027 과목 개편은 가스기사·가스산업기사 쪽 이야기예요.)</li>
@@ -574,8 +620,8 @@ label.srow{justify-content:flex-start;cursor:pointer}
         </div>
       </details>
 
-      <details>
-        <summary>⚡ 전기기사 — 필기 동일, 실기에 ESS·접지피뢰 신설 <span class="ntag">일부 변경</span></summary>
+      <details style="--fc:var(--c-elec)">
+        <summary><span class="fdot"></span>⚡ 전기기사 — 필기 동일, 실기에 ESS·접지피뢰 신설 <span class="ntag">일부 변경</span></summary>
         <div class="nbody">
           <ul>
             <li>2027.1.1~2029.12.31 출제기준 적용. <b>필기는 5과목(전기자기학·전력공학·전기기기·회로이론 및 제어공학·전기설비기술기준) 100문항 2시간30분 그대로</b>예요. 전기설비기술기준 첫 주요항목 이름만 「총칙」으로 정리됐어요.</li>
@@ -598,9 +644,11 @@ label.srow{justify-content:flex-start;cursor:pointer}
       </details>
 
       <p class="nsrc">출처(2026-12-17 확인): Q-Net 공지 2건(위 링크) · 고용노동부 공고 제2026-518호 · 한국산업인력공단 공고 제2026-195호를 인용한 일정 정리 자료 · Q-Net 출제기준(산업안전산업기사 2027~2029, 가스기능사 2025~2028, 전기기사 2027~2029)을 인용한 종목 정리 자료. 정리 자료끼리 어긋나는 수치는 넣지 않았고, 확인 못 한 것은 「미확인」으로 표시했어요. 새 공지가 뜨면 이 칸의 확인일·출처를 갱신해 반영해요 — 항목마다 확인일을 적어두니, 날짜가 오래된 항목부터 다시 확인하면 돼요.</p>
-    </section>
-    <section class="panel" aria-label="teach 수업">
-      <h3>🎓 teach 수업 만들기</h3>
+      </div>
+    </details>
+    <details class="fold" style="--fc:var(--c-teach)" aria-label="teach 수업">
+      <summary>🎓 teach 수업 만들기<span class="fsub">과목·범위·목표로 수업 만들기</span></summary>
+      <div class="fbody">
       <p class="help">과목·범위·목표만 정하면 카드 자료에서 수업을 만들고, 바로 채점·복습 일정·게임 퀘스트까지 이어줘요. 틀린 부분부터 다시 가르쳐요.</p>
       <div class="grid2">
         <div class="field"><label for="teach-subject">과목</label><select id="teach-subject"></select></div>
@@ -614,9 +662,11 @@ label.srow{justify-content:flex-start;cursor:pointer}
       </div>
       <div id="teach-out" class="optrows" style="gap:12px"></div>
       <p class="teachsrc">수업 방식 참고: mattpocock/skills의 teach 개념(MIT) — 원문 복제 없이 단답카드 자료로 재구성했어요. 수치·법령은 시험 전 Q-Net 출제기준과 대조하세요.</p>
-    </section>
-    <section class="panel" aria-label="모의고사">
-      <h3>🏆 모의고사 30문제</h3>
+      </div>
+    </details>
+    <details class="fold" style="--fc:var(--c-exam)" aria-label="모의고사">
+      <summary>🏆 모의고사 30문제<span class="fsub">무작위 30문제 한 번씩</span></summary>
+      <div class="fbody">
       <p class="help">무작위 30문제를 한 번씩만 풀어요.</p>
       <div class="grid2">
         <div class="field"><label for="x-folder">범위</label><select id="x-folder"></select></div>
@@ -627,7 +677,8 @@ label.srow{justify-content:flex-start;cursor:pointer}
       <button type="button" class="primary" id="x-start">모의고사 시작</button>
       <p class="msg" id="x-msg" role="status"></p>
       <p class="help" id="x-best" style="margin:0"></p>
-    </section>
+      </div>
+    </details>
     <button type="button" class="ghost" id="go-tools" style="min-height:48px;font-weight:600">⚙ 문제 만들기 · 관리 · 백업</button>
   </section>
 
@@ -663,7 +714,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
         <a class="ghost" href="game.html" style="justify-content:center;font-weight:700;display:flex;align-items:center">🎮 3D 현장 게임</a>
       </div>
       <div>
-        <h2>차시</h2>
+        <h2>차시 · 색깔별 폴더</h2>
         <div class="chapters" id="chapters"></div>
       </div>
       <div>
@@ -2244,12 +2295,14 @@ label.srow{justify-content:flex-start;cursor:pointer}
   }
 
   /* ================= home ================= */
+  var SUBJ_COLOR={elec:"#d2a43a",haz:"#c4554a",haz2:"#a83a5c",gas:"#e07a1f",safe:"#4f8a3c"};
+  function subjColor(id){return SUBJ_COLOR[id]||["#5b86b0","#7c5cbf","#b04a7a","#2a9d8f"][parseInt(hash(String(id)),36)%4]}
   function renderTabs(){
     var box=$("#tabs"),c=cur(),F=curFolder();box.textContent="";
     F.subs.forEach(function(id){
       var s=subj(id);if(!s)return;
-      box.appendChild(h("button",{type:"button",class:"tab",role:"tab","aria-selected":s.id===c.id?"true":"false",
-        onclick:function(){S.prefs.subject=s.id;saveLocal();renderHome()}},s.name));
+      box.appendChild(h("button",{type:"button",class:"tab",role:"tab","aria-selected":s.id===c.id?"true":"false",style:"--fc:"+subjColor(s.id),
+        onclick:function(){S.prefs.subject=s.id;saveLocal();renderHome()}},h("span",{class:"fdot","aria-hidden":"true"}),s.name));
     });
     if(F.subs.length)box.appendChild(h("button",{type:"button",class:"tab add",onclick:function(){makeInFolder(F.id)}},"+ 과목"));
     box.hidden=!F.subs.length;
@@ -2260,7 +2313,8 @@ label.srow{justify-content:flex-start;cursor:pointer}
       var tot=0,kn=0,wr=0;
       F.subs.forEach(function(id){var x=subj(id);if(!x)return;x.cards.forEach(function(c){tot++;if(S.status[c.id]==="know")kn++;if(S.marks.wrong[c.id])wr++})});
       var pct=tot?Math.round(kn/tot*100):0,img=h("img",{class:"petimg lg",alt:""});setCover(img,F,2);
-      box.appendChild(h("button",{type:"button",class:"ftile",style:"--tab:"+(F.pet==="dog"?"color-mix(in srgb, var(--accent) 22%, var(--surface))":F.pet==="cheese"?"color-mix(in srgb, #e0a35a 32%, var(--surface))":"var(--sage-soft)"),
+      var fc=F.subs.length?subjColor(F.subs[0]):["#5b86b0","#7c5cbf","#b04a7a","#2a9d8f"][fi%4];
+      box.appendChild(h("button",{type:"button",class:"ftile",style:"--fc:"+fc+";--tab:color-mix(in srgb, "+fc+" 26%, var(--surface))",
         onclick:function(){openFolder(F.id)}},
         h("div",{class:"ftop"},img,h("span",{class:"fpct"},pct+"%")),
         h("h3",null,F.name),
@@ -2306,7 +2360,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
       var tot=0,kn=0;
       s.cards.forEach(function(c){if(c.ch===ch.id){tot++;if(S.status[c.id]==="know")kn++}});
       if(!tot)return;
-      box.appendChild(h("button",{type:"button",class:"chap",onclick:function(){openSheet(ch.id)}},
+      box.appendChild(h("button",{type:"button",class:"chap",style:"--fc:var(--k"+(i%6)+")",onclick:function(){openSheet(ch.id)}},
         h("span",{class:"ficon","aria-hidden":"true"},"📂"),
         h("span",{class:"cmain"},h("span",{class:"name"},ch.name),h("span",{class:"cbar"},h("i",{style:"width:"+Math.round(kn/tot*100)+"%"}))),
         h("span",{class:"cnt"},kn+" / "+tot),
@@ -3697,11 +3751,27 @@ label.srow{justify-content:flex-start;cursor:pointer}
     $("#l-count").textContent=all.length+"문제";
     var box=$("#l-items");box.textContent="";
     if(!all.length)box.appendChild(h("p",{class:"empty"},q?"'"+raw+"'에 맞는 문제가 없어요.":"이 보기에 해당하는 문제가 없어요."));
-    all.slice(0,L.limit).forEach(function(x){box.appendChild(listItem(x.s,x.c,raw))});
+    var shown=all.slice(0,L.limit),groups=[],gmap={};
+    shown.forEach(function(x){
+      var key=x.s.id+"|"+x.c.ch;
+      if(!gmap[key]){gmap[key]={s:x.s,ch:x.c.ch,items:[]};groups.push(gmap[key])}
+      gmap[key].items.push(x);
+    });
+    groups.forEach(function(g,gi){
+      var ci=chapterInfo(g.s,g.ch);
+      var det=h("details",{class:"lgroup",style:"--fc:"+subjColor(g.s.id)});
+      if(q||f!=="all"||groups.length===1||gi===0)det.open=true;
+      det.appendChild(h("summary",null,h("span",{class:"fdot","aria-hidden":"true"}),
+        ($("#l-all").checked?g.s.name+" · ":"")+ci.name,
+        h("span",{class:"gcnt"},g.items.length+"문제")));
+      var inner=h("div",{class:"litems"});
+      g.items.forEach(function(x){inner.appendChild(listItem(x.s,x.c,raw))});
+      det.appendChild(inner);box.appendChild(det);
+    });
     $("#l-more").hidden=all.length<=L.limit;
   }
   function listItem(s,c,q){
-    var ci=chapterInfo(s,c.ch),el=h("article",{class:"litem"});
+    var ci=chapterInfo(s,c.ch),el=h("article",{class:"litem",style:"--fc:"+subjColor(s.id)});
     var st=S.status[c.id];
     el.appendChild(h("div",{class:"lmeta"},h("i",{class:"dot "+ci.k}),
       ($("#l-all").checked?s.name+" · ":"")+ci.name,
@@ -3833,7 +3903,7 @@ label.srow{justify-content:flex-start;cursor:pointer}
     }
     if(d.room&&d.room.best)S.prefs.examBest=Math.max(S.prefs.examBest||0,d.room.best);
     saveLocal();queue("progress");queue("edits");queue("marks");
-    renderHome();
+  renderHome();
     return n;
   }
   $("#bk-file").onchange=async function(){
@@ -4634,6 +4704,30 @@ label.srow{justify-content:flex-start;cursor:pointer}
   }
 
 
+    (function foldNotice(){
+    var nb=document.querySelector(".notice .fbody");
+    if(nb){var intro=nb.querySelector(".nsub"),src=nb.querySelector(":scope > .nsrc");
+      if(intro){var d0=document.createElement("details");d0.className="sub";d0.style.setProperty("--fc","var(--c-sched)");
+        var s0=document.createElement("summary");s0.textContent="ℹ️ 안내 · 출처 (확인일 2026-12-17)";d0.appendChild(s0);
+        var i0=document.createElement("div");i0.className="nbody";i0.appendChild(intro);if(src)i0.appendChild(src);
+        d0.appendChild(i0);nb.insertBefore(d0,nb.firstChild);}}
+    document.querySelectorAll(".notice .nbody").forEach(function(body){
+      Array.prototype.slice.call(body.children).forEach(function(el){
+        if(el.tagName!=="P")return;
+        var b=el.querySelector("b");if(!b)return;
+        var t=b.textContent.trim();
+        if(t.indexOf("출제유형")!==0&&t!=="전략")return;
+        var next=el.nextElementSibling;
+        if(!next||next.tagName!=="UL")return;
+        var det=document.createElement("details");det.className="sub";
+        var sum=document.createElement("summary");sum.textContent=t==="전략"?"🎯 전략":"📌 출제유형 · 알아둘 점";
+        det.appendChild(sum);
+        var inner=document.createElement("div");inner.className="nbody";
+        inner.appendChild(next);det.appendChild(inner);
+        body.replaceChild(det,el);
+      });
+    });
+  })();
   renderHome();
   teachInit();
   renderSplash();
