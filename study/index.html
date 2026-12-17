@@ -35,6 +35,7 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
 .row button,.row a{border:2px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
 .row .on{border-color:var(--ok);color:var(--ok);background:var(--okb)}
+.svg{background:var(--soft);border-radius:10px;padding:8px;overflow-x:auto}.svg svg{display:block;min-width:440px}
 .empty{color:var(--mut);padding:24px 4px}
 </style>
 </head>
@@ -63,6 +64,7 @@ function render(){
  ${list.map(({u,i})=>{const k=ex.id+':'+i;return `<details data-k="${k}"><summary><span class="a">${esc(u.area)}</span>${esc(u.title)}<span class="d">${done[k]?'✓':''}</span></summary>
  <h3>📌 시험에 이렇게 나와요</h3><p style="margin:0">${esc(u.ask)}</p>
  <h3>🧠 외울 것</h3><ul class="memo${hide?' hide':''}">${u.memo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${u.svg?`<h3>📐 회로도 (KS 기호)</h3><div class="svg">${u.svg}</div>`:''}
  <h3>💡 왜 그런가요</h3><p style="margin:0">${esc(u.why)}</p>
  <h3>✍️ 답안은 이렇게</h3><div class="ans">${esc(u.ans)}</div>
  ${u.chk?`<div class="chk">⚠ ${esc(u.chk)}</div>`:''}
