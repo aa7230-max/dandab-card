@@ -438,6 +438,21 @@ label.srow{justify-content:flex-start;cursor:pointer}
 .teachq .opts button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px}
 .teachq .opts button.ok{border-color:var(--know);background:var(--sage-soft)}
 .teachq .opts button.bad{border-color:var(--dont)}
+
+.notice .nsub{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.notice details{border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg)}
+.notice summary{padding:13px 0;cursor:pointer;font-weight:800;font-size:15px}
+.notice .nbody{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;font-size:14px;line-height:1.65}
+.notice .nbody p{margin:0}
+.notice .nbody ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.notice .ntag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--accent);color:#fff;vertical-align:2px}
+.notice .ntag.warn{background:#b45309}
+.notice .ntag.ok{background:#15803d}
+.notice table{border-collapse:collapse;width:100%;font-size:13px}
+.notice th,.notice td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.notice th{background:var(--surface);white-space:nowrap}
+.notice .nsrc{font-size:12px;color:var(--muted);line-height:1.6}
+.notice a{color:var(--accent);font-weight:700}
 .teachsrc{font-size:13px;color:var(--muted);line-height:1.6}
 </style></head><body><div class="wrap">
 
@@ -487,6 +502,103 @@ label.srow{justify-content:flex-start;cursor:pointer}
     <a class="ghost" href="widget.html" style="min-height:50px;justify-content:center;font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;color:var(--fg)">🃏 오늘의 카드 한 장</a>
     <a class="ghost" href="game.html" style="min-height:56px;justify-content:center;font-weight:800;font-size:16px;text-decoration:none;display:flex;align-items:center;color:var(--fg)">🎮 3D 현장 공부 게임 (가스·산업안전·전기)</a>
 
+
+    <section class="panel notice" aria-label="2027 공지·전략">
+      <h3>📢 2027 공지 · 전략</h3>
+      <p class="nsub">출제기준 변경사항과 참고사항, 종목별 2027 전략을 모아둔 칸이에요. 카드 본문에는 시험 개념만 넣고, 시험 구조·일정 이야기는 여기에만 둬요.<br>
+      확인일 <b>2026-12-17</b> · 공식 출처 우선: <a href="https://www.q-net.or.kr/man004.do?ARTL_SEQ=5283125&BOARD_ID=Q001" target="_blank" rel="noopener">Q-Net 2027년도 국가기술자격검정 시행계획 공고(2026-11-27)</a>,
+      <a href="https://www.q-net.or.kr/man004.do?ARTL_SEQ=5278328&BOARD_ID=Q001" target="_blank" rel="noopener">Q-Net 2027년부터 변경되는 자격종목 안내(2026-10-08)</a>,
+      고용노동부 공고 제2026-518호. Q-Net 원문 파일은 이 기기에서 직접 열리지 않아, 공고를 인용한 정리 자료와 대조했어요 — 접수 전 Q-Net에서 한 번 더 확인하세요.</p>
+
+      <details open>
+        <summary>🗓 2027 공통 일정 (내 계획 기준)</summary>
+        <div class="nbody">
+          <table>
+            <tr><th>구분</th><th>일정</th></tr>
+            <tr><td>산업안전산업기사 · 전기기사 제1회</td><td>필기 접수 1/18(월)~1/21(목) · 필기 2/12(금)~3/2(화) · 필기 발표 3/10(수) · 실기 접수 3/22(월)~3/25(목) · 실기 4/17(토)~5/4(화), 필답형 4/18(일)</td></tr>
+            <tr><td>가스기능사 제2회</td><td>필기 접수 3/15(월)~3/19(금, 3/18 제외) · 필기 4/3(토)~4/8(목) · 발표 4/21(수) · 실기 접수 4/26~4/29 · 실기 5/29~6/13</td></tr>
+            <tr><td>가스기능사 제3회</td><td>필기 접수 6/7(월)~6/10(목) · 필기 6/26(토)~6/30(수) · 발표 7/7(수) · 실기 접수 7/26~7/29 · 실기 8/28~9/17</td></tr>
+            <tr><td>Q-Net 중단</td><td>2027.10.8(금) 18:00 ~ 10.18(월) 09:00 원서접수·환불·자격증 발급 중단 예정</td></tr>
+          </table>
+          <p><span class="ntag warn">미확인</span> 종목별 시행 회차·시험장·접수 인원 제한은 공고 별첨과 접수 시점 Q-Net 공지가 최종 기준이에요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>🦺 산업안전산업기사 — 2027 필기 개편 <span class="ntag">변경</span></summary>
+        <div class="nbody">
+          <ul>
+            <li><b>5과목 100문항 2시간30분 → 4과목 80문항 2시간</b> (과목당 20문항, 2027.1.1~2029.12.31 출제기준).</li>
+            <li>구 3과목 기계·기구 및 설비 안전관리 + 구 5과목 건설공사 안전관리 → <b>「기계·기구 및 건설공사 안전관리」 한 과목</b>으로 통합. 주요항목은 기계 5개+건설 6개=11개가 그대로 이어져요. 나머지 3과목(산업재해 예방 및 안전보건교육 / 인간공학 및 위험성 평가·관리 / 전기 및 화학설비 안전관리)은 유지.</li>
+            <li>합격기준은 과목당 40점 이상·전 과목 평균 60점 이상으로 안내돼요. 통합 과목은 기계+건설 합산 20문항으로 과락을 판정해요.</li>
+            <li>실기(산업안전 실무, 복합형)는 출제기준이 바뀌지 않았다고 정리돼 있어요.</li>
+          </ul>
+          <p><b>출제유형 · 알아둘 점</b> <span class="nsrc">(확인일 2026-12-17 · Q-Net 출제기준 인용 자료)</span></p>
+          <ul>
+            <li>필기: 객관식 4지선다, 4과목 각 20문항. 법령 수치(교육시간·안전보건관리비 요율 등)와 계산(재해율·강도율 등)이 섞여 나와요.</li>
+            <li>실기: 복합형(필답형+작업형). 필답은 단답·계산 서술, 작업형은 사진·영상 보고 위험요인·대책 쓰기 유형이에요.</li>
+            <li>법령 수치는 개정될 수 있어요. 시험 직전 국가법령정보센터와 Q-Net 공고로 최신 수치를 대조하세요.</li>
+          </ul>
+          <p><b>전략</b></p>
+          <ul>
+            <li>범위는 줄지 않았는데 통합 과목 문항만 40→20으로 줄었어요. 기계·건설 둘 다 버리지 말고, 주요항목 11개를 얇고 넓게 회독하세요.</li>
+            <li><span class="ntag warn">미확인</span> 통합 20문항이 기계 몇·건설 몇으로 나뉘는지는 공지된 바 없어요. 한쪽만 파는 건 위험해요.</li>
+            <li>구 5과목 교재·기출은 과목 구성만 다르고 내용은 재활용 가능해요. 모의고사는 4과목 80문항 2시간으로 맞춰 푸세요.</li>
+            <li>제1회 필기(2/12~3/2)와 전기기사 필기가 같은 기간이라, 두 종목 병행 시 과목별 과락선(8/20)부터 확보하는 순서가 안전해요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>🔥 가스기능사 — 2027 변경 없음, 수소 신설 구간 <span class="ntag ok">유지</span></summary>
+        <div class="nbody">
+          <ul>
+            <li>2027년 별도 개편은 없어요. <b>2025.1.1~2028.12.31 출제기준</b>이 그대로 적용돼요. (2027 과목 개편은 가스기사·가스산업기사 쪽 이야기예요.)</li>
+            <li>필기: 가스법령 활용 · 가스사고 예방·관리 · 가스시설 유지관리 · 가스특성 활용 <b>4영역 통합 60문항 1시간</b>, 과목별 과락 없이 60점(36문항) 이상 합격.</li>
+            <li>2025 기준부터 <b>수소 제조·충전·저장·사용시설과 수소법</b>이 신설됐어요. 옛 기출에 없는 구간이라 출제기준 원문으로 따로 봐야 해요. 단답카드 5차시(수소·신 출제기준)가 이 구간이에요.</li>
+            <li>2025년 필기 합격률 19.5%(2024년 30.8%)로 낮아졌다고 Q-Net 검정현황 인용 자료가 전해요. 쉬운 기능사로 보면 안 돼요.</li>
+            <li>실기: 가스 안전 실무 복합형(필답형 1시간 + 작업형/동영상 1시간 정도), 60점 이상.</li>
+          </ul>
+          <p><b>출제유형 · 알아둘 점</b> <span class="nsrc">(확인일 2026-12-17 · Q-Net 출제기준 인용 자료)</span></p>
+          <ul>
+            <li>필기: 과목 구분 없이 60문항 혼합 CBT, 60분. 계산형(압력·부피·연소·저장능력)과 법령 수치, 가스별 성질·취급이 골고루 나와요.</li>
+            <li>실기: 필답형 1시간 + 동영상(작업형) 1시간. 동영상은 설비·안전장치 보고 명칭·기능·조치 쓰기 유형이에요. 배점·문항 수는 공식 안내에 없어요 <span class="ntag warn">미확인</span>.</li>
+            <li>CBT 필기 문제는 공개되지 않아요. 복원 기출은 실제와 다를 수 있으니 출제기준 항목으로 범위를 잡으세요.</li>
+          </ul>
+          <p><b>전략</b></p>
+          <ul>
+            <li>제2회 필기(4/3~4/8)는 산업안전·전기 실기 필답(4/18) 바로 앞이라 겹쳐요. 무리하면 <b>제3회(필기 6/26~6/30)가 안전한 선택</b>이에요.</li>
+            <li>계산형(압력·부피·연소·저장능력)이 약 20%라는 정리 자료가 있어요. 공식에 숫자 대입하는 연습을 카드·게임으로 반복하세요.</li>
+            <li>법령 거리·수치는 오래된 해설을 믿지 말고 현행 기준과 대조하세요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>⚡ 전기기사 — 필기 동일, 실기에 ESS·접지피뢰 신설 <span class="ntag">일부 변경</span></summary>
+        <div class="nbody">
+          <ul>
+            <li>2027.1.1~2029.12.31 출제기준 적용. <b>필기는 5과목(전기자기학·전력공학·전기기기·회로이론 및 제어공학·전기설비기술기준) 100문항 2시간30분 그대로</b>예요. 전기설비기술기준 첫 주요항목 이름만 「총칙」으로 정리됐어요.</li>
+            <li>실기(전기설비설계 및 관리) 신설 2가지: ① 설계도서 작성에 <b>접지 및 피뢰설비의 설계도서 작성</b> ② 예비전원설비 운용에 <b>전기저장장치(ESS) 특성 이해·정상 작동 판단</b>.</li>
+            <li>전기설비기술기준·KEC는 시험일 기준 최근 고시본으로 준비하라고 Q-Net이 안내해요.</li>
+          </ul>
+          <p><b>출제유형 · 알아둘 점</b> <span class="nsrc">(확인일 2026-12-17 · Q-Net 출제기준 인용 자료)</span></p>
+          <ul>
+            <li>필기: 5과목 각 20문항 객관식. 계산(회로·기기·전력)과 규정(전기설비기술기준·KEC) 암기가 함께 나와요.</li>
+            <li>실기: 필답형 서술·계산(설계, 감리, 운용·유지관리). 도면·시방서·내역서 같은 설계도서 작성 항목이 있어요.</li>
+            <li>규정 과목은 시험일 기준 최근 고시본이 기준이에요. 오래된 교재의 KEC 수치는 대조가 필요해요.</li>
+          </ul>
+          <p><b>전략</b></p>
+          <ul>
+            <li>필기는 기존 교재·기출 그대로 써도 돼요. 대신 실기 준비 때 ESS와 접지·피뢰(접지시스템 구분·시설, 등전위본딩, 외부/내부 피뢰시스템)를 설계도서 작성과 연결해 보강하세요.</li>
+            <li>산업안전산업기사와 제1회 동시 응시면 필기 기간이 겹쳐요. 전기기사는 과목당 과락(40점) 방어가 먼저예요.</li>
+            <li>2026년 결과에 따라 재시험 여부가 갈리니, 발표 후 이 칸의 전략을 다시 맞추세요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <p class="nsrc">출처(2026-12-17 확인): Q-Net 공지 2건(위 링크) · 고용노동부 공고 제2026-518호 · 한국산업인력공단 공고 제2026-195호를 인용한 일정 정리 자료 · Q-Net 출제기준(산업안전산업기사 2027~2029, 가스기능사 2025~2028, 전기기사 2027~2029)을 인용한 종목 정리 자료. 정리 자료끼리 어긋나는 수치는 넣지 않았고, 확인 못 한 것은 「미확인」으로 표시했어요. 새 공지가 뜨면 이 칸의 확인일·출처를 갱신해 반영해요 — 항목마다 확인일을 적어두니, 날짜가 오래된 항목부터 다시 확인하면 돼요.</p>
+    </section>
     <section class="panel" aria-label="teach 수업">
       <h3>🎓 teach 수업 만들기</h3>
       <p class="help">과목·범위·목표만 정하면 카드 자료에서 수업을 만들고, 바로 채점·복습 일정·게임 퀘스트까지 이어줘요. 틀린 부분부터 다시 가르쳐요.</p>
