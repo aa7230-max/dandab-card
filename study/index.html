@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>실기 학습 노트</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101317);--soft:light-dark(#f3f7fd,#171d26);--card:light-dark(#fff,#1a2029);--ink:light-dark(#16191f,#e9edf3);--mut:light-dark(#6b7480,#98a2ae);--line:light-dark(#e3e7ee,#2a323d);--blue:#1a7de6;--blueb:light-dark(#dcecff,#173252);--ok:light-dark(#11804a,#4ccf8a);--okb:light-dark(#e2f6eb,#123222);--warn:light-dark(#9a5b00,#ffc266);--warnb:light-dark(#fff4dc,#3a2a0c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:max(12px,env(safe-area-inset-top,0px)) 0 60px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+a{color:var(--blue)}button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.top h1{font-size:24px;margin:0;font-weight:800}
+.home{text-decoration:none;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);margin-bottom:12px}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 12px;font-weight:700;color:var(--mut);min-height:44px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.intro{background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:12px}.intro p{margin:4px 0}
+.chk{background:var(--warnb);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:14px;margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chips button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;min-height:40px}
+.chips button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--blueb)}
+.prog{font-size:14px;color:var(--mut);margin:0 0 8px}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 14px}
+details[open]{border-color:var(--blue)}
+summary{list-style:none;display:flex;gap:10px;align-items:center;padding:12px 0;font-weight:800;font-size:17px;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary .a{font-size:12px;font-weight:700;color:var(--blue);background:var(--blueb);border-radius:6px;padding:1px 7px;flex:none}
+summary .d{margin-left:auto;color:var(--ok);flex:none}
+h3{font-size:14px;color:var(--mut);margin:10px 0 4px;font-weight:800}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.memo.hide li{color:transparent;background:var(--soft);border-radius:6px;text-shadow:0 0 0 transparent;cursor:pointer;user-select:none}
+.memo.hide li.show{color:inherit;background:none}
+.ans{background:var(--okb);border-radius:10px;padding:8px 12px;white-space:pre-wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.row button,.row a{border:2px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.row .on{border-color:var(--ok);color:var(--ok);background:var(--okb)}
+.empty{color:var(--mut);padding:24px 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="home" href="../">← 홈</a><h1>실기 학습 노트</h1></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="main"></div>
+</div>
+<script>
+const K='study-done', done=JSON.parse(localStorage.getItem(K)||'{}');
+let data=null, exam=localStorage.getItem('study-exam')||'safe', area='', hide=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gai=(ex,u)=>'https://www.google.com/search?udm=50&hl=ko&q='+encodeURIComponent(('['+ex.name+'] '+u.title+' — 시험에 무엇이 나오고, 무엇을 왜 외워야 하는지 쉬운 예와 함께 설명해 주세요. 핵심: '+u.memo.join(' / ')).slice(0,1500));
+function render(){
+ const ex=data.exams.find(e=>e.id===exam)||data.exams[0];
+ document.getElementById('tabs').innerHTML=data.exams.map(e=>`<button aria-pressed="${e.id===ex.id}" data-ex="${e.id}">${esc(e.name)}${e.ready?'':' · 준비 중'}</button>`).join('');
+ const m=document.getElementById('main');
+ if(!ex.ready){m.innerHTML=`<p class="empty">${esc(ex.name)} 노트는 곧 들어와요. 그동안 궁금한 건 <a href="https://www.google.com/search?udm=50&hl=ko&q=${encodeURIComponent(ex.name+' 시험 구성과 자주 나오는 내용, 외울 것을 정리해 주세요')}" target="_blank" rel="noopener">구글 AI에게 물어보기</a>로 확인하세요.</p>`;return}
+ const areas=[...new Set(ex.units.map(u=>u.area))];
+ const list=ex.units.map((u,i)=>({u,i})).filter(x=>!area||x.u.area===area);
+ const n=ex.units.filter((u,i)=>done[ex.id+':'+i]).length;
+ m.innerHTML=`<div class="intro">${ex.intro.map(p=>`<p>${esc(p)}</p>`).join('')}${ex.introChk?`<div class="chk">⚠ ${esc(ex.introChk)}</div>`:''}</div>
+ <div class="chips"><button data-area="" aria-pressed="${!area}">전체</button>${areas.map(a=>`<button data-area="${esc(a)}" aria-pressed="${a===area}">${esc(a)}</button>`).join('')}<button data-hide aria-pressed="${hide}">🙈 외울 것 가리기</button></div>
+ <p class="prog">외운 단원 ${n} / ${ex.units.length}</p>
+ ${list.map(({u,i})=>{const k=ex.id+':'+i;return `<details data-k="${k}"><summary><span class="a">${esc(u.area)}</span>${esc(u.title)}<span class="d">${done[k]?'✓':''}</span></summary>
+ <h3>📌 시험에 이렇게 나와요</h3><p style="margin:0">${esc(u.ask)}</p>
+ <h3>🧠 외울 것</h3><ul class="memo${hide?' hide':''}">${u.memo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3>💡 왜 그런가요</h3><p style="margin:0">${esc(u.why)}</p>
+ <h3>✍️ 답안은 이렇게</h3><div class="ans">${esc(u.ans)}</div>
+ ${u.chk?`<div class="chk">⚠ ${esc(u.chk)}</div>`:''}
+ <div class="row"><button data-done="${k}" class="${done[k]?'on':''}">${done[k]?'✓ 외웠어요':'외웠어요'}</button><a href="${gai(ex,u)}" target="_blank" rel="noopener">🔎 구글 AI에게 더 묻기</a></div></details>`}).join('')}
+ <p class="prog">노트는 Claude가 정리했어요. 법령 숫자는 교재·최신 법령으로 한 번 더 확인하세요.</p>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,li');if(!t)return;
+ if(t.dataset.ex){exam=t.dataset.ex;localStorage.setItem('study-exam',exam);area='';render()}
+ else if(t.dataset.area!==undefined){area=t.dataset.area;render()}
+ else if(t.hasAttribute('data-hide')){hide=!hide;render()}
+ else if(t.dataset.done){const k=t.dataset.done;done[k]=!done[k];if(!done[k])delete done[k];localStorage.setItem(K,JSON.stringify(done));const o=t.closest('details');render();const d=document.querySelector(`details[data-k="${k}"]`);if(d&&o)d.open=true}
+ else if(t.tagName==='LI'&&t.parentNode.classList.contains('hide'))t.classList.toggle('show');
+});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{data=j;render()}).catch(()=>{document.getElementById('main').innerHTML='<p class="empty">노트를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</p>'});
+</script>
+</body>
+</html>
