@@ -357,14 +357,423 @@
   {
    "id": "gas",
    "name": "가스기능사 실기",
-   "ready": false,
-   "units": []
+   "ready": true,
+   "units": [
+    {
+     "area": "가스 성질",
+     "title": "비점과 가스 구분",
+     "ask": "가스를 비점(끓는점) 낮은 순서로 쓰거나, 가연성·독성·불활성을 구분하게 해요.",
+     "memo": [
+      "헬륨 −269℃ < 수소 −252℃ < 질소 −196℃ < 산소 −183℃",
+      "메탄 −162℃ < 프로판 −42.1℃ < 암모니아 −33.3℃ < 부탄 −0.5℃",
+      "가연성: 폭발하한 10% 이하 또는 상한−하한 20% 이상",
+      "독성: LC50 5,000ppm 이하 또는 TLV-TWA 200ppm 이하",
+      "불활성(희가스): 헬륨·네온·아르곤·크립톤·제논·라돈"
+     ],
+     "why": "비점이 낮을수록 상온에서 액체로 두기 어려워요. 그래서 수소·질소·산소는 압축가스로, 프로판·부탄은 액화가스로 다뤄요.",
+     "ans": "비점이 낮은 순서: 헬륨 → 수소 → 질소 → 산소",
+     "chk": "독성가스 정의 수치는 고압가스 안전관리법 시행규칙으로 확인하세요."
+    },
+    {
+     "area": "가스 성질",
+     "title": "폭발범위와 위험도",
+     "ask": "폭발범위를 주고 위험도를 계산하거나, 위험도가 큰 순서를 쓰게 해요.",
+     "memo": [
+      "위험도 H = (U − L) ÷ L",
+      "아세틸렌 2.5~81, 수소 4~75, 일산화탄소 12.5~74, 메탄 5~15, 프로판 2.1~9.5, 부탄 1.8~8.4, 암모니아 15~28",
+      "수소 H = (75−4)÷4 = 17.75",
+      "메탄 H = (15−5)÷5 = 2"
+     ],
+     "why": "하한이 낮을수록 조금만 새도 터지고, 범위가 넓을수록 넓은 농도에서 터지니 둘을 묶은 값이 위험도예요.",
+     "ans": "H = (75 − 4) ÷ 4 = 17.75",
+     "chk": "폭발범위는 자료마다 조금 달라요. 문제에 주어진 값을 쓰세요."
+    },
+    {
+     "area": "용기·저장",
+     "title": "용기 도색",
+     "ask": "가스 이름을 보고 용기 색을 쓰게 하는 단골 문제예요. 동영상에 용기가 나오면 거의 물어요.",
+     "memo": [
+      "공업용: 산소 녹색, 수소 주황색, 아세틸렌 황색, 액화암모니아 백색, 액화염소 갈색, 이산화탄소 청색, 그 밖 회색",
+      "의료용: 산소 백색, 질소 흑색, 헬륨 갈색, 에틸렌 자색, 액화탄산 회색, 아산화질소 청색",
+      "가연성가스 용기엔 '연'자(적색), 독성가스엔 '독'자(흑색) 표시"
+     ],
+     "why": "의료용 산소는 공업용과 헷갈리면 사고가 나니 아예 다른 색(백색)을 써요. 수소는 불이 잘 붙어 눈에 띄는 주황색이에요.",
+     "ans": "산소: 녹색, 수소: 주황색, 아세틸렌: 황색",
+     "chk": ""
+    },
+    {
+     "area": "용기·저장",
+     "title": "저장능력 계산",
+     "ask": "압축가스·액화가스·저장탱크의 저장능력 계산이 자주 나와요.",
+     "memo": [
+      "압축가스: Q = (10P + 1) × V1  (Q: m³, P: MPa, V1: 내용적 m³)",
+      "액화가스 용기: W = V2 ÷ C  (W: kg, V2: L, C: 충전상수, 프로판 2.35)",
+      "액화가스 저장탱크: W = 0.9 × d × V2  (d: 비중)"
+     ],
+     "why": "탱크는 온도가 오르면 액체가 팽창하니 꽉 채우지 않고 90%까지만 쳐요(0.9).",
+     "ans": "W = 47 ÷ 2.35 = 20kg",
+     "chk": ""
+    },
+    {
+     "area": "용기·저장",
+     "title": "아세틸렌 충전",
+     "ask": "아세틸렌 용기 속 다공물질·용제, 압축할 때 희석제를 묻는 문제예요.",
+     "memo": [
+      "다공물질 다공도 75% 이상 92% 미만",
+      "용제: 아세톤, DMF",
+      "2.5MPa 넘게 압축할 때 희석제: 질소, 메탄, 일산화탄소, 에틸렌",
+      "충전 후 15℃에서 1.5MPa 이하",
+      "폭발 형태: 분해폭발, 화합폭발(구리·은 등과 아세틸라이드), 산화폭발"
+     ],
+     "why": "아세틸렌은 압력만 높여도 혼자 분해·폭발해서, 스펀지 같은 다공물질에 아세톤으로 녹여 넣고 압력도 낮게 둬요.",
+     "ans": "희석제: 질소, 메탄, 일산화탄소, 에틸렌",
+     "chk": ""
+    },
+    {
+     "area": "설비·장치",
+     "title": "압력계·안전밸브·시험압력",
+     "ask": "내압·기밀시험 압력과 안전밸브 작동 압력을 묻는 문제예요.",
+     "memo": [
+      "내압시험압력 TP = 상용압력 × 1.5 이상",
+      "기밀시험압력 = 상용압력 이상",
+      "안전밸브 작동압력 = 내압시험압력의 8/10 이하",
+      "안전밸브 종류: 스프링식, 파열판식, 가용전식, 중추식"
+     ],
+     "why": "평소 압력보다 1.5배를 견디는지 확인하고, 그 전에(80%) 안전밸브가 먼저 열려야 용기가 터지지 않아요.",
+     "ans": "상용압력 2MPa → TP = 3MPa, 안전밸브 작동 = 3 × 0.8 = 2.4MPa 이하",
+     "chk": ""
+    },
+    {
+     "area": "설비·장치",
+     "title": "정압기와 이상연소",
+     "ask": "정압기 점검 주기, 역화·선화·황염 원인을 묻는 문제예요.",
+     "memo": [
+      "정압기 분해점검: 2년에 1회 이상(사업자 정압기)",
+      "정압기 작동상황 점검: 주 1회 이상",
+      "역화: 가스 유출속도 < 연소속도 (불이 노즐 안으로)",
+      "선화(리프팅): 가스 유출속도 > 연소속도 (불꽃이 떠오름)",
+      "황염: 공기(1차 공기) 부족"
+     ],
+     "why": "불꽃은 가스가 나오는 속도와 타는 속도가 맞아야 제자리에 있어요. 느리면 안으로 들어가고(역화), 빠르면 떠올라요(선화).",
+     "ans": "선화의 원인: 가스 유출속도가 연소속도보다 빠를 때, 염공이 막혀 유효면적이 작을 때",
+     "chk": "정압기 점검 주기는 시설 구분에 따라 달라요. 도시가스사업법 기준을 확인하세요."
+    },
+    {
+     "area": "설비·장치",
+     "title": "펌프 이상현상",
+     "ask": "캐비테이션·서징·수격작용의 뜻과 방지법을 쓰게 해요.",
+     "memo": [
+      "캐비테이션: 흡입 쪽 압력이 낮아 액체가 끓어 기포 발생 → 흡입양정 줄이기, 회전수 낮추기, 양흡입 펌프",
+      "서징: 압력·유량이 주기적으로 흔들림 → 배관 중 공기탱크 피하기, 유량조절",
+      "수격작용: 밸브 급폐쇄로 압력 충격 → 유속 낮추기, 밸브 천천히 닫기, 서지탱크·플라이휠"
+     ],
+     "why": "세 현상 모두 '압력이 갑자기 변해서' 생겨요. 그래서 대책도 압력 변화를 부드럽게 만드는 쪽이에요.",
+     "ans": "캐비테이션 방지: ① 흡입양정을 짧게 ② 회전수를 낮게 ③ 양흡입 펌프 사용",
+     "chk": ""
+    },
+    {
+     "area": "설비·장치",
+     "title": "가스 분석과 비파괴검사",
+     "ask": "오르사트 흡수 순서, 비파괴검사 약호를 묻는 문제예요.",
+     "memo": [
+      "오르사트: CO₂(KOH 30%) → O₂(알칼리성 피로갈롤) → CO(암모니아성 염화제1동)",
+      "헴펠: CO₂ → CmHn(발연황산) → O₂ → CO",
+      "비파괴검사: RT 방사선, UT 초음파, MT 자분, PT 침투, ET 와류, VT 육안"
+     ],
+     "why": "흡수제가 다른 가스까지 먹지 않도록, 잘 흡수되는 것부터 차례로 빼내요.",
+     "ans": "CO₂ → O₂ → CO",
+     "chk": ""
+    },
+    {
+     "area": "안전기준",
+     "title": "가스누출 검지",
+     "ask": "가스검지기 설치 위치, 누출 시험지 색 변화를 묻는 문제예요.",
+     "memo": [
+      "공기보다 무거운 가스(LPG): 바닥에서 30cm 이내",
+      "공기보다 가벼운 가스(도시가스·수소): 천장에서 30cm 이내",
+      "경보농도: 가연성은 폭발하한의 1/4 이하",
+      "시험지: 암모니아 적색리트머스→청색, 염소 KI전분지→청갈색, 일산화탄소 염화팔라듐지→흑색, 황화수소 연당지→흑색, 시안화수소 질산구리벤젠지→청색"
+     ],
+     "why": "새는 가스가 모이는 쪽에 검지기를 둬야 빨리 알아채요. LPG는 가라앉고 도시가스는 떠요.",
+     "ans": "LPG 검지기: 바닥면에서 30cm 이내에 설치",
+     "chk": "검지기 설치 높이·경보농도는 KGS 코드로 확인하세요."
+    },
+    {
+     "area": "안전기준",
+     "title": "제독제와 방류둑",
+     "ask": "독성가스별 제독제, 방류둑 설치 기준을 묻는 문제예요.",
+     "memo": [
+      "염소: 가성소다 수용액, 탄산소다 수용액, 소석회",
+      "포스겐: 가성소다 수용액, 소석회",
+      "시안화수소: 가성소다 수용액",
+      "암모니아·산화에틸렌: 물",
+      "방류둑: 저장탱크에서 샌 액화가스가 퍼지지 않게 막는 둑"
+     ],
+     "why": "산성 가스(염소·포스겐)는 알칼리(가성소다)로 중화하고, 물에 잘 녹는 가스(암모니아)는 물로 흡수해요.",
+     "ans": "염소 제독제: 가성소다 수용액, 탄산소다 수용액, 소석회",
+     "chk": "방류둑 설치 대상 저장능력(톤 기준)은 시설 종류마다 달라요. 교재로 확인하세요."
+    },
+    {
+     "area": "안전기준",
+     "title": "배관 매설과 표시",
+     "ask": "배관 매설 깊이, 다른 시설과의 거리, 표지 기준을 묻는 문제예요.",
+     "memo": [
+      "건축물과 수평거리 1.5m 이상",
+      "다른 시설물과 0.3m 이상",
+      "매설 깊이: 산·들 1m 이상, 그 밖의 지역 1.2m 이상",
+      "배관 위 보호판·보호포 설치, 배관 표지판 설치"
+     ],
+     "why": "땅을 파는 공사 중에 배관이 찍히지 않도록 충분히 깊게 묻고, 보호포로 '여기 배관 있어요'를 미리 알려요.",
+     "ans": "건축물: 1.5m 이상, 그 밖의 시설물: 0.3m 이상",
+     "chk": "매설 깊이·이격거리는 가스 종류·법령마다 달라요. 교재로 확인하세요."
+    },
+    {
+     "area": "안전기준",
+     "title": "방폭구조 기호",
+     "ask": "방폭 전기기기 기호를 쓰게 해요(산안산기와 같아요).",
+     "memo": [
+      "d 내압, p 압력, o 유입, e 안전증, ia·ib 본질안전, s 특수",
+      "폭발등급: 안전간격 0.4mm 미만이 가장 위험(수소·아세틸렌)"
+     ],
+     "why": "틈이 좁아야 화염이 못 빠져나가는 가스일수록(수소·아세틸렌) 폭발등급이 높아요.",
+     "ans": "d: 내압방폭구조",
+     "chk": ""
+    },
+    {
+     "area": "동영상 답안",
+     "title": "동영상 답안 쓰는 법",
+     "ask": "가스기능사 실기는 동영상을 보고 답을 쓰는 작업형이에요. 장면과 질문이 반복돼요.",
+     "memo": [
+      "장면을 보면 '무슨 설비인지 → 명칭·역할 → 기준 숫자' 순서로 떠올리기",
+      "단골 장면: LPG 충전소, 용기 보관실, 도시가스 정압기실, 배관 용접·비파괴검사, 가스누출 검사(비눗물·검지기), 용기 각인",
+      "답은 명칭을 정확히: '긴급차단장치', '역화방지장치', '정전기 제거 접지'"
+     ],
+     "why": "채점은 정확한 명칭과 숫자로 해요. 비슷한 말보다 교재 용어 그대로가 점수를 받아요.",
+     "ans": "명칭: 역화방지장치 / 역할: 가연성가스의 화염이 역류하는 것을 막는다",
+     "chk": "시험 시간·배점은 큐넷 공고로 확인하세요."
+    }
+   ],
+   "intro": [
+    "가스기능사 실기는 동영상을 보고 답을 쓰는 작업형이에요. 설비 사진·영상이 나오고 명칭, 역할, 기준 숫자를 묻습니다.",
+    "같은 장면이 회차마다 반복돼서, 명칭과 숫자를 정확히 외우면 점수가 잘 나와요."
+   ],
+   "introChk": "시험 시간·문항 수는 큐넷 공고로 확인하세요."
   },
   {
    "id": "elec",
    "name": "전기기사 실기",
-   "ready": false,
-   "units": []
+   "ready": true,
+   "units": [
+    {
+     "area": "수변전 설비",
+     "title": "수변전 기기 약호와 역할",
+     "ask": "단선결선도에서 기기 이름과 역할을 쓰게 해요. 거의 매회 나와요.",
+     "memo": [
+      "VCB 진공차단기, ACB 기중차단기, GCB 가스차단기, OCB 유입차단기",
+      "DS 단로기: 무부하일 때만 개폐",
+      "LA 피뢰기, PF 전력퓨즈, MOF 계기용 변성기(전력량계용)",
+      "CT 계기용 변류기, PT 계기용 변압기, ZCT 영상변류기(지락 검출)",
+      "COS 컷아웃 스위치(변압기 1차 보호)"
+     ],
+     "why": "차단기는 고장전류까지 끊고, 단로기는 전류가 없을 때 선만 떼는 장치예요. 그래서 조작 순서가 중요해요.",
+     "ans": "DS: 무부하 상태에서 회로를 개폐하며, 부하전류·고장전류는 차단할 수 없다",
+     "chk": ""
+    },
+    {
+     "area": "수변전 설비",
+     "title": "CT·PT 다루는 법과 조작 순서",
+     "ask": "CT 2차 개방, PT 2차 단락이 왜 안 되는지, 차단기·단로기 조작 순서를 묻는 문제예요.",
+     "memo": [
+      "CT 2차 개방 금지 → 2차에 고전압이 유기되어 절연 파괴",
+      "CT 점검 시 2차 단락 후 계기 분리",
+      "PT 2차 단락 금지 → 과전류로 소손",
+      "투입: DS 먼저 → CB 나중",
+      "차단: CB 먼저 → DS 나중"
+     ],
+     "why": "CT는 1차 전류가 정해져 있어서 2차를 열면 흐를 길이 없어 전압이 치솟아요. PT는 반대로 전압원이라 2차를 이으면 큰 전류가 흘러요.",
+     "ans": "CT 2차측을 개방하면 2차측에 고전압이 유기되어 절연이 파괴될 수 있다",
+     "chk": ""
+    },
+    {
+     "area": "수변전 설비",
+     "title": "단락전류와 차단용량",
+     "ask": "%Z를 주고 단락전류·차단용량을 구하는 계산이에요.",
+     "memo": [
+      "단락전류 Is = (100 ÷ %Z) × In",
+      "차단용량 Ps = (100 ÷ %Z) × Pn",
+      "정격전류 In = Pn ÷ (√3 × V)",
+      "%Z는 같은 기준용량으로 환산 후 합산"
+     ],
+     "why": "%Z가 작을수록 고장 때 막아 주는 임피던스가 작아 단락전류가 커져요.",
+     "ans": "Ps = 100 ÷ 5 × 10,000kVA = 200,000kVA = 200MVA",
+     "chk": ""
+    },
+    {
+     "area": "변압기·역률",
+     "title": "수용률·부등률·부하율과 변압기 용량",
+     "ask": "설비용량을 주고 변압기 용량을 고르게 하는 계산이에요.",
+     "memo": [
+      "수용률 = 최대수용전력 ÷ 설비용량 × 100",
+      "부등률 = 각 최대수용전력의 합 ÷ 합성최대전력 (1 이상)",
+      "부하율 = 평균전력 ÷ 최대전력 × 100",
+      "변압기 용량 = Σ(설비용량 × 수용률) ÷ (부등률 × 역률)"
+     ],
+     "why": "모든 기기가 동시에 최대로 쓰이지 않으니 수용률로 줄이고, 최대가 몰리는 시간이 다르니 부등률로 나눠요.",
+     "ans": "용량 = (100×0.6 + 80×0.5) ÷ (1.2 × 0.8) ≒ 104kVA → 표준용량 112.5kVA 선정",
+     "chk": "표준용량 목록은 문제에 주어진 표를 따르세요."
+    },
+    {
+     "area": "변압기·역률",
+     "title": "역률 개선 콘덴서",
+     "ask": "필요한 콘덴서 용량 계산과 역률 개선 효과, 직렬리액터·방전코일을 묻는 문제예요.",
+     "memo": [
+      "Qc = P × (tanθ1 − tanθ2) [kVA]",
+      "tanθ = sinθ ÷ cosθ, sinθ = √(1 − cos²θ)",
+      "효과: 전력손실 감소, 전압강하 감소, 설비용량 여유, 전기요금 절감",
+      "직렬리액터: 제5고조파 제거, 용량 이론상 4%·실제 6%",
+      "방전코일: 개방 후 잔류전하 방전"
+     ],
+     "why": "역률이 낮으면 일을 안 하는 무효전류가 선로를 차지해요. 콘덴서가 그 무효전력을 대신 공급해 선로 전류가 줄어요.",
+     "ans": "Qc = 100 × (0.75 − 0.329) ≒ 42.1kVA  (cos 0.8 → 0.95)",
+     "chk": ""
+    },
+    {
+     "area": "변압기·역률",
+     "title": "변압기 효율과 V결선",
+     "ask": "최대효율 조건, 전일효율, V결선 출력비·이용률을 묻는 문제예요.",
+     "memo": [
+      "최대효율 조건: 철손 = 동손",
+      "최대효율이 되는 부하율 m = √(철손 ÷ 전부하동손)",
+      "V결선 출력 = √3 × 변압기 1대 용량",
+      "출력비 = 57.7%, 이용률 = 86.6%",
+      "병렬운전 조건: 극성·권수비·%임피던스·저항과 리액턴스 비 같을 것"
+     ],
+     "why": "Δ결선에서 1대가 빠지면 V결선으로 계속 쓸 수 있지만, 남은 2대가 다 못 써서 이용률이 86.6%예요.",
+     "ans": "V결선 출력 = √3 × 100 ≒ 173.2kVA",
+     "chk": ""
+    },
+    {
+     "area": "전동기·시퀀스",
+     "title": "유도전동기 기본식",
+     "ask": "동기속도·슬립·회전수, Y-Δ 기동 효과를 계산하게 해요.",
+     "memo": [
+      "동기속도 Ns = 120f ÷ P",
+      "슬립 s = (Ns − N) ÷ Ns",
+      "회전수 N = (1 − s) × Ns",
+      "Y-Δ 기동: 기동전류·기동토크 모두 1/3",
+      "회전방향 바꾸기: 3선 중 2선 바꿔 연결"
+     ],
+     "why": "Y로 기동하면 각 권선 전압이 1/√3이 되고, 전류와 토크는 전압 제곱에 비례해 1/3이 돼요.",
+     "ans": "Ns = 120×60÷4 = 1,800rpm, N = (1−0.04)×1,800 = 1,728rpm",
+     "chk": ""
+    },
+    {
+     "area": "전동기·시퀀스",
+     "title": "시퀀스: 자기유지 회로",
+     "ask": "PB-ON을 눌렀다 놓아도 MC가 계속 동작하는 회로를 그리거나 빈칸을 채우게 해요.",
+     "memo": [
+      "PB-ON(a접점)과 MC-a 접점을 병렬로",
+      "PB-OFF(b접점)와 THR(b접점)은 직렬로",
+      "MC-a: 자기유지 접점",
+      "THR: 과부하 시 열려 회로 차단"
+     ],
+     "why": "누르는 순간 MC가 붙고, 그 MC의 a접점이 PB-ON 대신 길을 열어 둬서 손을 떼도 유지돼요. 끄는 버튼과 보호계전기는 어느 하나만 열려도 끊어지게 직렬로 둬요.",
+     "ans": "PB-ON과 병렬로 MC-a 접점을 접속하여 자기유지 회로를 구성한다",
+     "chk": "",
+     "svg": "<svg viewBox=\"0 0 460 150\" role=\"img\" aria-label=\"자기유지 회로\" style=\"max-width:100%;height:auto\"><line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"440\" y1=\"20\" x2=\"440\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"20\" y=\"14\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">L</text><text x=\"440\" y=\"14\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">N</text><line x1=\"20\" y1=\"50\" x2=\"40\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"40\" y1=\"50\" x2=\"52\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"68\" y1=\"50\" x2=\"80\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"68\" y1=\"50\" x2=\"68\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"52\" y1=\"50\" x2=\"72\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"60\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">THR</text><line x1=\"80\" y1=\"50\" x2=\"100\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"100\" y1=\"50\" x2=\"112\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"128\" y1=\"50\" x2=\"140\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"128\" y1=\"50\" x2=\"128\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"112\" y1=\"50\" x2=\"132\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"121\" y1=\"43\" x2=\"121\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"3 3\"/><line x1=\"115\" y1=\"26\" x2=\"127\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"115\" y1=\"26\" x2=\"115\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"127\" y1=\"26\" x2=\"127\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"120\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">PB-OFF</text><line x1=\"140\" y1=\"50\" x2=\"160\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"160\" y1=\"50\" x2=\"172\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"172\" y1=\"50\" x2=\"190\" y2=\"39\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"188\" y1=\"50\" x2=\"200\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"181\" y1=\"44\" x2=\"181\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"3 3\"/><line x1=\"175\" y1=\"28\" x2=\"187\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"175\" y1=\"28\" x2=\"175\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"187\" y1=\"28\" x2=\"187\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"180\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">PB-ON</text><line x1=\"200\" y1=\"50\" x2=\"330\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"344\" cy=\"50\" r=\"14\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"344\" y=\"54\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">MC</text><line x1=\"358\" y1=\"50\" x2=\"440\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"150\" y1=\"50\" x2=\"150\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"150\" y1=\"110\" x2=\"160\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"160\" y1=\"110\" x2=\"172\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"172\" y1=\"110\" x2=\"190\" y2=\"99\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"188\" y1=\"110\" x2=\"200\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"180\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">MC-a</text><line x1=\"200\" y1=\"110\" x2=\"210\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"210\" y1=\"110\" x2=\"210\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"240\" y=\"134\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">PB-ON을 놓아도 MC-a가 전류 길을 붙잡아 MC가 계속 동작</text></svg>"
+    },
+    {
+     "area": "전동기·시퀀스",
+     "title": "시퀀스: 인터록(정역운전)",
+     "ask": "정·역 회로가 동시에 동작하지 않도록 하는 인터록 회로를 그리게 해요.",
+     "memo": [
+      "MCF 회로에 MCR-b, MCR 회로에 MCF-b를 직렬로",
+      "목적: 두 전자접촉기 동시 투입 방지 → 상간 단락 방지",
+      "정역운전은 주회로에서 3선 중 2선을 바꿔 연결"
+     ],
+     "why": "정회전과 역회전이 동시에 붙으면 전원이 단락돼요. 서로의 b접점을 끼워 넣어 한쪽이 붙으면 다른 쪽 길이 끊기게 해요.",
+     "ans": "인터록: MCF가 동작 중일 때 MCR이 동작하지 못하도록 MCF-b 접점을 MCR 코일 회로에 직렬로 넣는다",
+     "chk": "",
+     "svg": "<svg viewBox=\"0 0 540 250\" role=\"img\" aria-label=\"정역운전 인터록 회로\" style=\"max-width:100%;height:auto\"><line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"245\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"520\" y1=\"20\" x2=\"520\" y2=\"245\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"20\" y=\"14\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">L</text><text x=\"520\" y=\"14\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">N</text><line x1=\"20\" y1=\"50\" x2=\"40\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"40\" y1=\"50\" x2=\"52\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"68\" y1=\"50\" x2=\"80\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"68\" y1=\"50\" x2=\"68\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"52\" y1=\"50\" x2=\"72\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"60\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">THR</text><line x1=\"80\" y1=\"50\" x2=\"90\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"90\" y1=\"50\" x2=\"102\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"118\" y1=\"50\" x2=\"130\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"118\" y1=\"50\" x2=\"118\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"102\" y1=\"50\" x2=\"122\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"111\" y1=\"43\" x2=\"111\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"3 3\"/><line x1=\"105\" y1=\"26\" x2=\"117\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"105\" y1=\"26\" x2=\"105\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"117\" y1=\"26\" x2=\"117\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"110\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">PB-OFF</text><line x1=\"130\" y1=\"50\" x2=\"140\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"140\" y1=\"50\" x2=\"140\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"140\" y1=\"50\" x2=\"160\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"160\" y1=\"50\" x2=\"172\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"172\" y1=\"50\" x2=\"190\" y2=\"39\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"188\" y1=\"50\" x2=\"200\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"181\" y1=\"44\" x2=\"181\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"3 3\"/><line x1=\"175\" y1=\"28\" x2=\"187\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"175\" y1=\"28\" x2=\"175\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"187\" y1=\"28\" x2=\"187\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"180\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">PB-F</text><line x1=\"200\" y1=\"50\" x2=\"280\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"280\" y1=\"50\" x2=\"292\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"308\" y1=\"50\" x2=\"320\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"308\" y1=\"50\" x2=\"308\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"292\" y1=\"50\" x2=\"312\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"300\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">MCR-b</text><line x1=\"320\" y1=\"50\" x2=\"410\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"424\" cy=\"50\" r=\"14\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"424\" y=\"54\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">MCF</text><line x1=\"438\" y1=\"50\" x2=\"520\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"150\" y1=\"50\" x2=\"150\" y2=\"105\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"150\" y1=\"105\" x2=\"160\" y2=\"105\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"160\" y1=\"105\" x2=\"172\" y2=\"105\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"172\" y1=\"105\" x2=\"190\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"188\" y1=\"105\" x2=\"200\" y2=\"105\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"180\" y=\"123\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">MCF-a</text><line x1=\"200\" y1=\"105\" x2=\"210\" y2=\"105\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"210\" y1=\"105\" x2=\"210\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"140\" y1=\"165\" x2=\"160\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"160\" y1=\"165\" x2=\"172\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"172\" y1=\"165\" x2=\"190\" y2=\"154\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"188\" y1=\"165\" x2=\"200\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"181\" y1=\"159\" x2=\"181\" y2=\"143\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"3 3\"/><line x1=\"175\" y1=\"143\" x2=\"187\" y2=\"143\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"175\" y1=\"143\" x2=\"175\" y2=\"147\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"187\" y1=\"143\" x2=\"187\" y2=\"147\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"180\" y=\"183\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">PB-R</text><line x1=\"200\" y1=\"165\" x2=\"280\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"280\" y1=\"165\" x2=\"292\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"308\" y1=\"165\" x2=\"320\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"308\" y1=\"165\" x2=\"308\" y2=\"155\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"292\" y1=\"165\" x2=\"312\" y2=\"153\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"300\" y=\"183\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">MCF-b</text><line x1=\"320\" y1=\"165\" x2=\"410\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"424\" cy=\"165\" r=\"14\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"424\" y=\"169\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">MCR</text><line x1=\"438\" y1=\"165\" x2=\"520\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"150\" y1=\"165\" x2=\"150\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"150\" y1=\"220\" x2=\"160\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"160\" y1=\"220\" x2=\"172\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"172\" y1=\"220\" x2=\"190\" y2=\"209\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"188\" y1=\"220\" x2=\"200\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text x=\"180\" y=\"238\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">MCR-a</text><line x1=\"200\" y1=\"220\" x2=\"210\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><line x1=\"210\" y1=\"220\" x2=\"210\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/></svg>"
+    },
+    {
+     "area": "송배전·접지",
+     "title": "전압강하와 전선 굵기",
+     "ask": "전압강하 공식, 전선 굵기 계산이 매회 나와요.",
+     "memo": [
+      "단상 2선식: e = 2I(Rcosθ + Xsinθ)",
+      "3상 3선식: e = √3 I(Rcosθ + Xsinθ)",
+      "전선 굵기(간이식) 단상 2선: A = 35.6LI ÷ (1000e)",
+      "3상 3선: A = 30.8LI ÷ (1000e)",
+      "단상 3선·3상 4선: A = 17.8LI ÷ (1000e)"
+     ],
+     "why": "선이 왕복 두 가닥이면 2배, 3상이면 √3배만큼 전압이 떨어져요. 간이식은 이걸 구리 저항까지 넣어 숫자로 정리한 거예요.",
+     "ans": "A = 35.6 × 50 × 20 ÷ (1000 × 4) = 8.9mm² → 10mm² 선정",
+     "chk": "선정 굵기는 문제의 공칭단면적 표를 따르세요."
+    },
+    {
+     "area": "송배전·접지",
+     "title": "KEC 접지와 측정",
+     "ask": "계통접지 방식, 접지저항·절연저항 측정 계기를 묻는 문제예요.",
+     "memo": [
+      "계통접지: TN(TN-S, TN-C, TN-C-S), TT, IT",
+      "첫 글자: 전원 쪽(T 접지, I 비접지·임피던스), 둘째: 기기 쪽(T 독립접지, N 중성선 연결)",
+      "접지저항: 접지저항계(어스테스터), 콜라우시 브리지",
+      "절연저항: 절연저항계(메거)",
+      "등전위본딩: 도전부 사이 전위차를 없애 감전 방지"
+     ],
+     "why": "기호만 풀어 읽으면 외울 게 줄어요. TT는 전원도 기기도 각자 땅에 묻은 방식이에요.",
+     "ans": "TT 계통: 전원의 한 점을 직접 접지하고, 설비의 노출도전부는 전원 접지와 별도의 접지극에 접속",
+     "chk": ""
+    },
+    {
+     "area": "송배전·접지",
+     "title": "조명 계산",
+     "ask": "광속법으로 등 개수를 구하는 계산이에요.",
+     "memo": [
+      "FUN = EAD (D = 1/M, 감광보상률)",
+      "N = EAD ÷ (FU) = EA ÷ (FUM)",
+      "광속 F(lm), 광도 I(cd), 조도 E(lx), 휘도(cd/m²)",
+      "실지수 RI = XY ÷ H(X + Y)"
+     ],
+     "why": "필요한 빛의 양(면적×조도)을 등 하나가 실제로 바닥에 주는 양(광속×이용률×보수율)으로 나누면 개수가 나와요.",
+     "ans": "N = 300 × 200 ÷ (3,000 × 0.6 × 0.8) ≒ 41.7 → 42개",
+     "chk": ""
+    },
+    {
+     "area": "계산 답안",
+     "title": "축전지·ESS",
+     "ask": "축전지 용량 계산, ESS 구성을 묻는 문제예요(2027 출제기준에서 ESS 비중 증가).",
+     "memo": [
+      "축전지 용량 C = (1 ÷ L) × K × I  (L 보수율 0.8)",
+      "ESS 구성: 배터리, PCS(전력변환), BMS(배터리 관리), EMS(에너지 관리)",
+      "PCS: 직류↔교류 변환, 충·방전 제어",
+      "BMS: 전압·전류·온도·SOC 감시"
+     ],
+     "why": "축전지는 쓰다 보면 성능이 떨어지니 보수율로 나눠 넉넉히 잡아요.",
+     "ans": "C = 1 ÷ 0.8 × 5 × 10 = 62.5Ah",
+     "chk": "2027 개정 출제기준은 큐넷 공고로 확인하세요."
+    },
+    {
+     "area": "계산 답안",
+     "title": "계산 답안 쓰는 법",
+     "ask": "전기기사 실기는 필답형이고 계산이 점수의 큰 몫이에요. 과정과 단위가 채점돼요.",
+     "memo": [
+      "계산: 공식 → 숫자 대입 → 답(단위) 순서로 한 줄씩",
+      "답란에 단위 꼭 쓰기 (kVA, A, mm² 등)",
+      "소수 처리: 문제 지시 우선, 없으면 셋째 자리에서 반올림",
+      "전선·변압기는 계산값보다 큰 표준값 선정"
+     ],
+     "why": "답만 맞고 과정이 없으면 감점되거나 0점이에요. 공식을 먼저 쓰면 틀려도 부분점수를 받을 수 있어요.",
+     "ans": "계산: Qc = 100×(0.75−0.329) = 42.1  답: 42.1kVA",
+     "chk": "부분점수 기준은 공개되지 않아요. 과정을 꼭 남기세요."
+    }
+   ],
+   "intro": [
+    "전기기사 실기는 필답형(서술·계산) 한 번으로 치르고 60점 이상이면 합격이에요.",
+    "계산 문제가 많고 과정과 단위까지 채점돼요. 시퀀스 회로는 그림으로 나오니 기호를 정확히 알아야 해요."
+   ],
+   "introChk": "2027년부터 바뀌는 출제기준(ESS·접지 비중)은 큐넷 공고로 확인하세요."
   }
  ]
 }
