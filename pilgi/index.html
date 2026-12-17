@@ -497,6 +497,15 @@ function timer() { $('sTime').textContent = S.mode === 'real' && !S.done ? hms(M
 function closeSolve() { save('ssib-open', null); setMemo(false); persist(); clearInterval(tick); $('solve').classList.remove('on'); $('omr').classList.remove('on'); document.body.style.overflow = ''; S = null; render(); }
 
 const gaiUrl = q => 'https://www.google.com/search?udm=50&hl=ko&q=' + encodeURIComponent(('[산업안전산업기사 필기] ' + String(q.q || '').replace(/==|\*\*/g, '') + '\n' + (q.choices || []).map((c, i) => NUM[i] + ' ' + c).join('\n')).slice(0, 1800));
+/* 고른 보기가 왜 답이 아닌지: data.json의 q.why[보기번호-1]이 있으면 그 글을, 없으면 구글 AI에게 바로 묻는 버튼을 보여요 (무료, 앞으로 추가될 문제도 자동) */
+const whyUrl = (q, n) => 'https://www.google.com/search?udm=50&hl=ko&q=' + encodeURIComponent(('[산업안전산업기사 필기] 다음 문제에서 정답은 ' + NUM[q.answer - 1] + '이에요. ' + NUM[n - 1] + '은 왜 답이 아닌지 짧게 설명해 주세요.\n' + String(q.q || '').replace(/==|\*\*/g, '') + '\n' + (q.choices || []).map((c, i) => NUM[i] + ' ' + c).join('\n')).slice(0, 1800));
+function wrongWhy(q, pick) {
+  if (pick == null || !q.answer || pick === q.answer) return '';
+  const w = Array.isArray(q.why) ? q.why[pick - 1] : '';
+  const head = `<div class="ans no" style="margin-top:16px">${NUM[pick - 1]}은 왜 답이 아닐까요?</div>`;
+  if (w) return head + `<div>${markup(w)}</div>` + (q.whyBy === 'ai' ? '<small style="color:var(--mut)">AI가 정리한 설명이에요. 법령 수치는 교재로 한 번 더 확인하세요.</small>' : '');
+  return head + `<a class="sb gai" href="${whyUrl(q, pick)}" target="_blank" rel="noopener">🔎 구글 AI에게 ${NUM[pick - 1]}이 왜 틀렸는지 묻기</a>`;
+}
 function draw() {
   const q = qOf(S.ids[S.idx]); if (!q) return;
   const e = exOf(q.exam), tot = S.ids.length, pick = S.ans[q.id];
@@ -532,7 +541,7 @@ function draw() {
   else {
     const v = pick == null || !q.answer ? '' : pick === q.answer ? '<div class="ans ok">맞았어요</div>' : '<div class="ans no">틀렸어요</div>';
     const whyRow = pick != null && q.answer && pick !== q.answer ? `<div class="chips" style="margin:0 0 8px">${WHY.map(w => `<button class="chip" data-why="${w}" aria-pressed="${whys[q.id] === w}">${w}</button>`).join('')}</div>` : '';
-    body = v + whyRow + `<div class="ans">정답 ${q.answer ? NUM[q.answer - 1] : '미확인'}${hq !== q && hq.exp ? ` <small style="color:var(--mut);font-weight:500">(${esc(shortEx(exOf(hq.exam)))} 해설)</small>` : ''}</div>` + (panel === 'exp' ? (hq.exp || q.exp ? markup(hq.exp || q.exp) : '<span style="color:var(--mut)">해설 없음</span>') : '');
+    body = v + whyRow + `<div class="ans">정답 ${q.answer ? NUM[q.answer - 1] : '미확인'}${hq !== q && hq.exp ? ` <small style="color:var(--mut);font-weight:500">(${esc(shortEx(exOf(hq.exam)))} 해설)</small>` : ''}</div>` + (panel === 'exp' ? (hq.exp || q.exp ? markup(hq.exp || q.exp) : '<span style="color:var(--mut)">해설 없음</span>') : '') + (panel === 'exp' ? wrongWhy(q, pick) : '');
   }
   $('sRight').innerHTML = `<div class="rh"><button class="tb" data-panel="exp" aria-pressed="${panel !== 'hist'}">해설</button><span class="div"></span>
       <button class="tb cnt" data-panel="hist" aria-pressed="${panel === 'hist'}">출제연도<b>총 ${esc(q.cnt || hist.length)}회</b></button><span class="div"></span>
