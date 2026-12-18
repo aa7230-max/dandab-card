@@ -1,29 +1,31 @@
-/* 오늘의 학습지 (v60) — 전기기사 실기 + 산업안전 실기, 2027 제1회(필답 4/18).
+/* 오늘의 학습지 (v61) — 전기기사 실기 + 산업안전 실기, 2027 제1회(필답 4/18).
    매일 추가법: 아래 WORKSHEETS 배열 맨 뒤에 하루치 객체 하나만 append 하면 된다.
    q 종류: num(숫자, tol 허용오차) / text(키워드 그룹 keys 중 need개 이상 포함이면 정답).
-   진도·오답은 localStorage "dandab-worksheet-v1"에 기기별로 저장된다. */
+   진도·오답은 localStorage "dandab-worksheet-v1"에 기기별로 저장된다.
+   영상: day.video={b64:"media/dayN-video.mp4.b64.txt",posterB64:"...",label:"..."} — 누를 때만 받아 디코딩해 재생(초기 로딩 무부담, SW 캐시 제외). 역률 설명은 전력 삼각형(P-Q-S)으로 한다. */
 (function(){
 "use strict";
 var WORKSHEETS=[
 {
  id:"2026-12-18-day1", day:1, date:"2026-12-18", title:"역률과 재해지표", mins:15,
- goal:"콘덴서 용량 계산 + 도수율·강도율, 0 개수 함정 잡기",
- scene:"🏭 공장 부하 100 kW, 역률이 0.8이라 요금이 아까워요. 콘덴서를 달아 0.95로 올리면 몇 kvar가 필요할까요?",
+ goal:"전력 삼각형(P-Q-S)으로 콘덴서 용량 계산 + 도수율·강도율, 0 개수 함정 잡기",
+ video:{b64:"media/day1-video.mp4.b64.txt",posterB64:"media/day1-poster.jpg.b64.txt",label:"🎬 영상 강의 보기 · 1분 54초 (역률 삼각형부터)"},
+ scene:"🏭 공장 부하 100 kW, 역률 0.8. 전력 삼각형으로 봐요 — 가로 P는 고정, 세로 Q를 콘덴서가 줄여요. 역률을 0.95로 올리면 Q를 몇 kvar 줄여야 할까요?",
  anim:{type:"pf", steps:[
-  {t:"지금: 역률 0.8 — 전류가 필요보다 많이 흘러요", v:0.8},
-  {t:"콘덴서 투입! 무효전력을 콘덴서가 대신 맡아요", v:0.88},
+  {t:"삼각형: 가로 P 고정, 세로 Q가 길어요 (역률 0.8)", v:0.8},
+  {t:"콘덴서 투입! 세로 Q가 짧아져요 — 줄어든 만큼이 Qc", v:0.88},
   {t:"역률 0.95 달성 — 같은 일, 더 적은 전류", v:0.95},
   {t:"재해지표: 도수율 6 · 강도율 0.18 → 종합재해지수 약 1.04", v:0.95, bars:[["도수율",6,6],["강도율",0.18,6],["종합",1.04,6]]}
  ]},
  qs:[
   {id:"qc1",tag:"⚡ 전기 계산",q:"Qc = P (tanθ₁ − tanθ₂) [kvar]\nP=100 kW, tanθ₁(0.8)=0.75, tanθ₂(0.95)=0.329\nQc = 100 × (0.75 − 0.329) = ? kvar",
    type:"num",ans:42.1,tol:0.6,unit:"kvar",
-   hints:["괄호 먼저: 0.75 − 0.329 = 0.421","0.421 × 100"],
-   sol:"Qc = 100 × 0.421 = 42.1 kvar. 역률을 0.8→0.95로 올리려면 콘덴서 약 42.1 kvar가 필요해요."},
+   hints:["삼각형 세로: Q1=100×0.75=75, Q2=100×0.329=32.9","줄어든 세로 Qc = 75 − 32.9"],
+   sol:"삼각형으로: Q1=100×0.75=75, Q2=100×0.329=32.9, Qc=Q1−Q2=42.1 kvar. 가로 P는 그대로, 세로 Q를 42.1만큼 줄이는 거예요."},
   {id:"qc2",tag:"⚡ 기출 변형",q:"P=200 kW, 역률 0.75→0.9, tanθ₁=0.882, tanθ₂=0.484\nQc = 200 × (0.882 − 0.484) = ? kvar",
    type:"num",ans:79.5,tol:0.8,unit:"kvar",
    hints:["괄호 먼저: 0.882 − 0.484 = 0.398","0.398 × 200"],
-   sol:"Qc = 200 × 0.398 = 79.6 ≈ 79.5 kvar (tan 값 반올림 차이)."},
+   sol:"삼각형으로: Q1=200×0.882=176.4, Q2=200×0.484=96.8, Qc=176.4−96.8=79.6 ≈ 79.5 kvar (tan 반올림 차이)."},
   {id:"pfeff",tag:"⚡ 단답 말하기",q:"역률 개선 효과 4가지를 적어보세요. (쉼표로 구분)",
    type:"text",need:4,keys:[["손실"],["전압강하","전압 강하"],["여유","용량"],["요금","전기요금"]],
    hints:["손실·전압·용량·돈, 네 방향으로 떠올려요"],
@@ -67,6 +69,7 @@ var css=".ws-day{border:1px solid var(--line);border-radius:14px;padding:14px;ba
 +".ws-scene{font-size:16px;line-height:1.6;background:var(--sage-soft);border-radius:12px;padding:12px}"
 +".ws-anim{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}"
 +".ws-gauge{height:22px;border-radius:999px;background:var(--surface-2);overflow:hidden}.ws-gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c-elec,#d2a43a),var(--know));border-radius:999px;transition:width 1s ease}"
++".ws-video{display:flex;flex-direction:column;gap:8px}.ws-video video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:none}.ws-video button{font-size:16px;padding:12px}"
 +".ws-cap{font-size:15px;margin:8px 0 0;min-height:1.5em}.ws-bar{display:grid;grid-template-columns:64px 1fr 48px;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:6px}"
 +".ws-bar i{display:block;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}.ws-bar i b{display:block;height:100%;background:var(--c-safe,#4f8a3c);border-radius:999px;transition:width .9s ease}"
 +".ws-q{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}"
@@ -97,12 +100,37 @@ function renderAnim(day,box){
   timer=setInterval(function(){if(i>=steps.length-1){clearInterval(timer);timer=null;play.textContent="▶ 다시 보기"}else show(i+1)},2200);
  };
 }
+function b64ToBlobUrl(text,type){
+ var clean=text.replace(/\s/g,""),bin=atob(clean),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return URL.createObjectURL(new Blob([bytes],{type:type}));
+}
+function renderVideo(day,box){
+ if(!day.video)return;
+ var wrap=el("div","ws-video");
+ var btn=el("button","primary",esc(day.video.label||"🎬 영상 강의 보기"));btn.type="button";
+ var vid=document.createElement("video");
+ vid.controls=true;vid.preload="metadata";vid.playsInline=true;
+ vid.setAttribute("aria-label",day.title+" 영상 강의");
+ wrap.appendChild(btn);wrap.appendChild(vid);box.appendChild(wrap);
+ if(day.video.src){vid.src=day.video.src;vid.style.display="block";btn.style.display="none";return}
+ var loading=false;
+ btn.onclick=function(){
+  if(loading)return;loading=true;btn.textContent="영상 불러오는 중…";
+  var posterP=day.video.posterB64?fetch(day.video.posterB64).then(function(r){return r.text()}).then(function(t){vid.poster="data:image/jpeg;base64,"+t.replace(/\s/g,"")}).catch(function(){}):Promise.resolve();
+  Promise.all([posterP,fetch(day.video.b64).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})])
+   .then(function(res){vid.src=b64ToBlobUrl(res[1],"video/mp4");vid.style.display="block";btn.style.display="none";var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});})
+   .catch(function(){loading=false;btn.textContent="영상을 못 불러왔어요 · 다시 눌러보세요"});
+ };
+}
+
 function renderDay(day,box){
  var st=load(),rec=st[day.id]||{answers:{},correct:{},wrong:[],reviewDue:[]};
  var card=el("div","ws-day");
  card.appendChild(el("div","ws-head","<b>Day "+day.day+" · "+esc(day.title)+"</b><span class='ws-meta'>"+esc(day.date)+" · "+day.mins+"분</span>"));
  card.appendChild(el("p","help","오늘 목표: "+esc(day.goal)));
  card.appendChild(el("div","ws-scene",esc(day.scene)));
+ renderVideo(day,card);
  renderAnim(day,card);
  var prog=el("p","ws-prog");card.appendChild(prog);
  function updateProg(){
