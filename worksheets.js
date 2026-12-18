@@ -1,8 +1,12 @@
-/* 오늘의 학습지 (v61) — 전기기사 실기 + 산업안전 실기, 2027 제1회(필답 4/18).
+/* 오늘의 학습지 (v62) — 전기기사 실기 + 산업안전 실기, 2027 제1회(필답 4/18).
    매일 추가법: 아래 WORKSHEETS 배열 맨 뒤에 하루치 객체 하나만 append 하면 된다.
    q 종류: num(숫자, tol 허용오차) / text(키워드 그룹 keys 중 need개 이상 포함이면 정답).
    진도·오답은 localStorage "dandab-worksheet-v1"에 기기별로 저장된다.
-   영상: day.video={b64:"media/dayN-video.mp4.b64.txt",posterB64:"...",label:"..."} — 누를 때만 받아 디코딩해 재생(초기 로딩 무부담, SW 캐시 제외). 역률 설명은 전력 삼각형(P-Q-S)으로 한다. */
+   영상: day.video={b64:"media/dayN-video.mp4.b64.txt",posterB64:"...",label:"..."} — 누를 때만 받아 디코딩해 재생(초기 로딩 무부담, SW 캐시 제외). 역률 설명은 전력 삼각형(P-Q-S)으로 한다.
+   기출문제식 운영(2026-12-19 확정): 하루 6~8문제를 실제 실기 필답 문체로 낸다("다음 물음에 답하시오"·조건 제시·소문항).
+   각 문제에 src(출처: 연도·회차가 단답카드/복원 데이터로 확인될 때만 표기, 아니면 "기출 유형 · 단답카드 챕터")와 vt(하루 영상 1편 안 해당 풀이 시작 초)를 넣는다.
+   영상은 문제마다 따로 만들지 않는다 — 하루 1편(45~75초)에 문제별 풀이 구간을 넣고, 문제의 "🎬 이 문제 영상 풀이" 버튼이 그 구간으로 점프한다(토큰·용량 절약).
+   기출 원문은 문제 자체만 활용하고 해설은 새로 쓴다. 공식은 보여주고 숫자만 대입하게 한다. */
 (function(){
 "use strict";
 var WORKSHEETS=[
@@ -18,36 +22,36 @@ var WORKSHEETS=[
   {t:"재해지표: 도수율 6 · 강도율 0.18 → 종합재해지수 약 1.04", v:0.95, bars:[["도수율",6,6],["강도율",0.18,6],["종합",1.04,6]]}
  ]},
  qs:[
-  {id:"qc1",tag:"⚡ 전기 계산",q:"Qc = P (tanθ₁ − tanθ₂) [kvar]\nP=100 kW, tanθ₁(0.8)=0.75, tanθ₂(0.95)=0.329\nQc = 100 × (0.75 − 0.329) = ? kvar",
+  {id:"qc1",tag:"⚡ 전기기사 실기 · 계산",src:"기출 유형 · 단답카드 전기 c2 (연도·회차 미확인)",vt:19,q:"어느 공장의 부하가 100 kW, 역률 0.8이다. 전력용 콘덴서를 설치하여 역률을 0.95로 개선하고자 한다. 다음 물음에 답하시오.\n콘덴서 용량 Qc = P (tanθ₁ − tanθ₂) [kvar]\n(tanθ₁=0.75, tanθ₂=0.329)\nQc = 100 × (0.75 − 0.329) = ? kvar",
    type:"num",ans:42.1,tol:0.6,unit:"kvar",
    hints:["삼각형 세로: Q1=100×0.75=75, Q2=100×0.329=32.9","줄어든 세로 Qc = 75 − 32.9"],
    sol:"삼각형으로: Q1=100×0.75=75, Q2=100×0.329=32.9, Qc=Q1−Q2=42.1 kvar. 가로 P는 그대로, 세로 Q를 42.1만큼 줄이는 거예요."},
-  {id:"qc2",tag:"⚡ 기출 변형",q:"P=200 kW, 역률 0.75→0.9, tanθ₁=0.882, tanθ₂=0.484\nQc = 200 × (0.882 − 0.484) = ? kvar",
+  {id:"qc2",tag:"⚡ 전기기사 실기 · 기출 변형",src:"기출 변형 · 단답카드 전기 c2",vt:41,q:"부하 200 kW, 역률 0.75인 설비의 역률을 0.9로 개선하고자 한다. 콘덴서 용량을 구하시오.\nQc = 200 × (0.882 − 0.484) = ? kvar (tanθ₁=0.882, tanθ₂=0.484)",
    type:"num",ans:79.5,tol:0.8,unit:"kvar",
    hints:["괄호 먼저: 0.882 − 0.484 = 0.398","0.398 × 200"],
    sol:"삼각형으로: Q1=200×0.882=176.4, Q2=200×0.484=96.8, Qc=176.4−96.8=79.6 ≈ 79.5 kvar (tan 반올림 차이)."},
-  {id:"pfeff",tag:"⚡ 단답 말하기",q:"역률 개선 효과 4가지를 적어보세요. (쉼표로 구분)",
+  {id:"pfeff",tag:"⚡ 전기기사 실기 · 단답",src:"기출 유형 · 단답카드 전기 c2 (연도·회차 미확인)",vt:52,q:"전력용 콘덴서를 설치하여 역률을 개선할 때의 효과 4가지를 쓰시오. (쉼표로 구분)",
    type:"text",need:4,keys:[["손실"],["전압강하","전압 강하"],["여유","용량"],["요금","전기요금"]],
    hints:["손실·전압·용량·돈, 네 방향으로 떠올려요"],
    sol:"전력손실 감소 / 전압강하 경감 / 설비용량 여유 증가 / 전기요금 절감."},
-  {id:"freq",tag:"🦺 산업안전 계산",q:"도수율 = 재해건수 ÷ 연근로시간 × 1,000,000\n재해 3건, 연근로시간 500,000시간\n도수율 = 3 ÷ 500,000 × 1,000,000 = ?",
+  {id:"freq",tag:"🦺 산업안전 실기 · 계산",src:"기출 유형 · 단답카드 산업안전 sc1 (연도·회차 미확인)",vt:60,q:"연근로시간 500,000시간인 사업장에서 재해가 3건 발생하였다. 도수율을 구하시오.\n도수율 = 재해건수 ÷ 연근로시간 × 1,000,000\n= 3 ÷ 500,000 × 1,000,000 = ?",
    type:"num",ans:6,tol:0.05,unit:"",
    hints:["1,000,000 ÷ 500,000 = 2","3 × 2"],
    sol:"도수율 = 6. 근로자 100만 시간당 재해 6건이라는 뜻이에요."},
-  {id:"sev",tag:"🦺 산업안전 계산",q:"강도율 = 근로손실일수 ÷ 연근로시간 × 1,000\n손실 90일, 연근로시간 500,000시간\n강도율 = 90 ÷ 500,000 × 1,000 = ?",
+  {id:"sev",tag:"🦺 산업안전 실기 · 계산",src:"기출 유형 · 단답카드 산업안전 sc1 (연도·회차 미확인)",vt:71,q:"위 사업장의 근로손실일수가 90일일 때 강도율을 구하시오.\n강도율 = 근로손실일수 ÷ 연근로시간 × 1,000\n= 90 ÷ 500,000 × 1,000 = ?",
    type:"num",ans:0.18,tol:0.01,unit:"",
    hints:["함정: 도수율은 ×1,000,000, 강도율은 ×1,000 — 0 개수!","90 × 1,000 = 90,000, ÷ 500,000"],
    sol:"강도율 = 0.18. 도수율(×100만)과 강도율(×1천)의 0 개수를 섞지 않는 게 핵심이에요."},
-  {id:"fsi",tag:"🦺 총정리",q:"종합재해지수 = √(도수율 × 강도율) = √(6 × 0.18) = √1.08 ≈ ?",
+  {id:"fsi",tag:"🦺 산업안전 실기 · 계산",src:"기출 유형 · 단답카드 산업안전 sc1 (연도·회차 미확인)",vt:85,q:"도수율 6, 강도율 0.18인 사업장의 종합재해지수를 구하시오.\n종합재해지수 = √(도수율 × 강도율) = √(6 × 0.18) = √1.08 ≈ ?",
    type:"num",ans:1.04,tol:0.03,unit:"",
    hints:["1.04² = 1.0816, 거의 1.08"],
    sol:"종합재해지수 ≈ 1.04."},
-  {id:"risk",tag:"🦺 단답 말하기",q:"위험성평가 절차 6단계를 순서대로 적어보세요. (쉼표로 구분)",
+  {id:"risk",tag:"🦺 산업안전 실기 · 단답",src:"기출 유형 · 단답카드 산업안전 sc2 (연도·회차 미확인)",vt:92,q:"위험성평가의 실시 절차 6단계를 순서대로 쓰시오. (쉼표로 구분)",
    type:"text",need:5,keys:[["사전준비","준비"],["요인","유해"],["결정","추정"],["감소","대책"],["공유","교육"],["기록","보존"]],
    hints:["준비 → 파악 → 결정 → 대책 → 공유 → 기록"],
    sol:"사전준비 → 유해·위험요인 파악 → 위험성 결정 → 감소대책 수립·실행 → 근로자 공유 → 기록·보존."}
  ],
- source:"원본 카드: 전기 c2 · 산업안전 sc1·sc2. Q-Net 출제기준 원문 대조는 아직 미완료예요."
+ source:"출처: 단답카드 전기 c2 · 산업안전 sc1·sc2의 기출 유형 문제 (연도·회차는 카드에 없어 미표기 — 확인되는 문제부터 표기해요). 해설은 새로 썼어요. Q-Net 출제기준 원문 대조는 아직 미완료예요."
 }
 ];
 /* ===== 아래는 엔진 — 매일 추가할 때 건드리지 않아도 돼요 ===== */
@@ -73,7 +77,7 @@ var css=".ws-day{border:1px solid var(--line);border-radius:14px;padding:14px;ba
 +".ws-cap{font-size:15px;margin:8px 0 0;min-height:1.5em}.ws-bar{display:grid;grid-template-columns:64px 1fr 48px;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:6px}"
 +".ws-bar i{display:block;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}.ws-bar i b{display:block;height:100%;background:var(--c-safe,#4f8a3c);border-radius:999px;transition:width .9s ease}"
 +".ws-q{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}"
-+".ws-q .tag{font-size:13px;font-weight:700;color:var(--accent)}.ws-q .qt{font-size:18px;line-height:1.65;white-space:pre-line;word-break:keep-all}"
++".ws-q .tag{font-size:13px;font-weight:700;color:var(--accent)}.ws-src{font-size:12px;color:var(--muted)}.ws-q .qt{font-size:18px;line-height:1.65;white-space:pre-line;word-break:keep-all}"
 +".ws-q input{font-size:18px;padding:12px}.ws-row{display:flex;gap:8px;flex-wrap:wrap}.ws-row button{flex:1;min-height:48px}"
 +".ws-fb{font-size:15px;line-height:1.6;border-radius:10px;padding:10px 12px;display:none}.ws-fb.ok{display:block;background:var(--sage-soft)}.ws-fb.bad{display:block;background:color-mix(in srgb,var(--dont) 12%,var(--surface))}"
 +".ws-hint{font-size:14px;color:var(--muted);line-height:1.6;display:none}.ws-sol{font-size:15px;line-height:1.65}.ws-sol summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:32px}"
@@ -105,6 +109,7 @@ function b64ToBlobUrl(text,type){
  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  return URL.createObjectURL(new Blob([bytes],{type:type}));
 }
+var videoCtl={};
 function renderVideo(day,box){
  if(!day.video)return;
  var wrap=el("div","ws-video");
@@ -113,13 +118,15 @@ function renderVideo(day,box){
  vid.controls=true;vid.preload="metadata";vid.playsInline=true;
  vid.setAttribute("aria-label",day.title+" 영상 강의");
  wrap.appendChild(btn);wrap.appendChild(vid);box.appendChild(wrap);
+ var seekTo=null;
+ videoCtl[day.id]={seek:function(t){seekTo=t;if(vid.src){vid.currentTime=t;vid.style.display="block";btn.style.display="none";var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){})}else btn.onclick();}};
  if(day.video.src){vid.src=day.video.src;vid.style.display="block";btn.style.display="none";return}
  var loading=false;
  btn.onclick=function(){
   if(loading)return;loading=true;btn.textContent="영상 불러오는 중…";
   var posterP=day.video.posterB64?fetch(day.video.posterB64).then(function(r){return r.text()}).then(function(t){vid.poster="data:image/jpeg;base64,"+t.replace(/\s/g,"")}).catch(function(){}):Promise.resolve();
   Promise.all([posterP,fetch(day.video.b64).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})])
-   .then(function(res){vid.src=b64ToBlobUrl(res[1],"video/mp4");vid.style.display="block";btn.style.display="none";var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});})
+   .then(function(res){vid.src=b64ToBlobUrl(res[1],"video/mp4");vid.style.display="block";btn.style.display="none";if(seekTo!=null){vid.addEventListener("loadedmetadata",function(){vid.currentTime=seekTo;seekTo=null},{once:true})}var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});})
    .catch(function(){loading=false;btn.textContent="영상을 못 불러왔어요 · 다시 눌러보세요"});
  };
 }
@@ -141,6 +148,7 @@ function renderDay(day,box){
  day.qs.forEach(function(q,qi){
   var qbox=el("div","ws-q");
   qbox.appendChild(el("span","tag",(qi+1)+". "+esc(q.tag)));
+  if(q.src)qbox.appendChild(el("span","ws-src","출처: "+esc(q.src)));
   qbox.appendChild(el("div","qt",esc(q.q)));
   var input=document.createElement("input");input.type=q.type==="num"?"number":"text";
   if(q.type==="num"){input.step="any";input.inputMode="decimal";input.placeholder="숫자만 적어요"+(q.unit?" ("+q.unit+")":"")}
@@ -150,6 +158,9 @@ function renderDay(day,box){
   var fb=el("div","ws-fb"),hint=el("p","ws-hint"),row=el("div","ws-row");
   var check=el("button","primary","답 확인"),hintBtn=el("button","ghost","막혔어요 · 힌트");
   check.type=hintBtn.type="button";row.appendChild(check);row.appendChild(hintBtn);
+  if(day.video&&q.vt!=null){var vBtn=el("button","ghost","🎬 이 문제 영상 풀이");vBtn.type="button";
+   vBtn.onclick=function(){var c=videoCtl[day.id];if(c)c.seek(q.vt);card.scrollIntoView({behavior:"smooth",block:"start"})};
+   row.appendChild(vBtn)}
   qbox.appendChild(row);qbox.appendChild(hint);qbox.appendChild(fb);
   var sol=el("details","ws-sol","<summary>풀이 보기</summary><p>"+esc(q.sol)+"</p>");qbox.appendChild(sol);
   var hi=0;
@@ -181,7 +192,7 @@ function init(){
  var st=load(),doneDays=WORKSHEETS.filter(function(d){return st[d.id]&&st[d.id].doneAt}).length;
  det.innerHTML="<summary>📝 오늘의 학습지<span class='fsub'>전기기사 실기 + 산업안전 실기 · 매일 15분 · 완료 "+doneDays+"/"+WORKSHEETS.length+"일</span></summary>";
  var body=el("div","fbody");
- body.appendChild(el("p","help","2027 제1회 실기(4/18)까지 두 과목만 파요. 공식은 보여주니 숫자만 대입하세요. 매일 새 학습지가 여기에 추가돼요."));
+ body.appendChild(el("p","help","2027 제1회 실기(4/18)까지 두 과목만 파요. 실제 실기 기출문제식으로 내요. 공식은 보여주니 숫자만 대입하고, 막히면 문제마다 영상 풀이 구간으로 바로 점프해요."));
  var list=el("div");body.appendChild(list);
  WORKSHEETS.slice().reverse().forEach(function(day){renderDay(day,list)});
  det.appendChild(body);
