@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" width="240" height="250" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="30,20 210,20"/>
+<polyline points="30,230 210,230"/>
+<circle cx="60" cy="20" r="3" fill="#000" stroke="none"/>
+<circle cx="110" cy="20" r="3" fill="#000" stroke="none"/>
+<circle cx="170" cy="20" r="3" fill="#000" stroke="none"/>
+<polyline points="60,20 60,30"/>
+<polyline points="60,30 60,38.8"/>
+<circle cx="60" cy="42" r="3.2"/>
+<circle cx="60" cy="62" r="3.2"/>
+<polyline points="60,65.2 60,74"/>
+<polyline points="66.2,39 66.2,65"/>
+<polyline points="66.2,52 73.2,52"/>
+<polyline points="73.2,49 73.2,55"/>
+<text x="76.2" y="52" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">ON</text>
+<polyline points="110,20 110,30"/>
+<polyline points="110,30 110,38.8"/>
+<circle cx="110" cy="42" r="3.2"/>
+<circle cx="110" cy="62" r="3.2"/>
+<polyline points="110,65.2 110,74"/>
+<polyline points="116.2,39 116.2,65"/>
+<text x="126.2" y="52" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="60,74 60,90"/>
+<polyline points="110,74 110,90"/>
+<polyline points="60,90 110,90"/>
+<circle cx="60" cy="90" r="3" fill="#000" stroke="none"/>
+<polyline points="60,90 60,98.8"/>
+<circle cx="60" cy="102" r="3.2"/>
+<circle cx="60" cy="122" r="3.2"/>
+<polyline points="60,125.2 60,134"/>
+<polyline points="56.8,99 56.8,125"/>
+<polyline points="56.8,112 49.8,112"/>
+<polyline points="49.8,109 49.8,115"/>
+<text x="73.2" y="112" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OFF</text>
+<polyline points="60,134 60,178"/>
+<circle cx="60" cy="190" r="12"/>
+<text x="60" y="190" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="60,202 60,230"/>
+<circle cx="60" cy="230" r="3" fill="#000" stroke="none"/>
+<polyline points="170,20 170,30"/>
+<polyline points="170,30 170,38.8"/>
+<circle cx="170" cy="42" r="3.2"/>
+<circle cx="170" cy="62" r="3.2"/>
+<polyline points="170,65.2 170,74"/>
+<polyline points="176.2,39 176.2,65"/>
+<text x="186.2" y="52" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="170,74 170,178"/>
+<circle cx="170" cy="190" r="14"/>
+<text x="170" y="190" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">출력</text>
+<polyline points="170,204 170,230"/>
+<circle cx="170" cy="230" r="3" fill="#000" stroke="none"/>
+</svg>
