@@ -60,7 +60,7 @@ var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all";
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function num(v){return parseFloat(String(v).replace(/,/g,"").replace(/[^0-9.\-]/g,""))}
+function num(v){var t=String(v).replace(/,/g,"").replace(/\s/g,""),m=t.match(/^(-?[0-9.]+)\/([0-9.]+)/);if(m)return parseFloat(m[1])/parseFloat(m[2]);return parseFloat(t.replace(/[^0-9.\-]/g,""))}
 function trapOf(q,v){var n=num(v);if(isNaN(n)||!q.traps)return null;for(var i=0;i<q.traps.length;i++){var t=q.traps[i];if(Math.abs(n-t.v)<=(t.tol||0.01))return t}return null}
 function grade(q,v){if(v==null||String(v).trim()==="")return null;
  if(q.type==="num"){var n=num(v);return !isNaN(n)&&Math.abs(n-q.ans)<=(q.tol||0.01)}
