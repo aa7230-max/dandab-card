@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>실기 기출 풀이</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101317);--soft:light-dark(#f3f7fd,#171d26);--card:light-dark(#fff,#1a2029);--ink:light-dark(#16191f,#e9edf3);--mut:light-dark(#6b7480,#98a2ae);--line:light-dark(#e3e7ee,#2a323d);--blue:#1a7de6;--blueb:light-dark(#dcecff,#173252);--ok:light-dark(#11804a,#4ccf8a);--okb:light-dark(#e2f6eb,#123222);--warn:light-dark(#9a5b00,#ffc266);--warnb:light-dark(#fff4dc,#3a2a0c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:max(12px,env(safe-area-inset-top,0px)) 0 60px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+a{color:var(--blue)}button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.top h1{font-size:24px;margin:0;font-weight:800}
+.home{text-decoration:none;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);margin-bottom:12px}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 12px;font-weight:700;color:var(--mut);min-height:44px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.intro{background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:12px}.intro p{margin:4px 0}
+.chk{background:var(--warnb);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:14px;margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chips button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;min-height:40px}
+.chips button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--blueb)}
+.prog{font-size:14px;color:var(--mut);margin:0 0 8px}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 14px}
+details[open]{border-color:var(--blue)}
+summary{list-style:none;display:flex;gap:10px;align-items:center;padding:12px 0;font-weight:800;font-size:17px;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary .a{font-size:12px;font-weight:700;color:var(--blue);background:var(--blueb);border-radius:6px;padding:1px 7px;flex:none}
+summary .d{margin-left:auto;color:var(--ok);flex:none}
+h3{font-size:14px;color:var(--mut);margin:10px 0 4px;font-weight:800}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.memo.hide li{color:transparent;background:var(--soft);border-radius:6px;text-shadow:0 0 0 transparent;cursor:pointer;user-select:none}
+.memo.hide li.show{color:inherit;background:none}
+.ans{background:var(--okb);border-radius:10px;padding:8px 12px;white-space:pre-wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.row button,.row a{border:2px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.row .on{border-color:var(--ok);color:var(--ok);background:var(--okb)}
+.svg{background:var(--soft);border-radius:10px;padding:8px;overflow-x:auto}.svg svg{display:block;min-width:440px}
+.empty{color:var(--mut);padding:24px 4px}
+.qt{white-space:pre-line;font-size:17px;line-height:1.7;word-break:keep-all;margin:4px 0 10px}
+.inp{display:flex;gap:8px;flex-wrap:wrap}.inp input{flex:1;min-width:160px;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.fb{border-radius:10px;padding:8px 12px;margin:8px 0;display:none;white-space:pre-line}.fb.ok{display:block;background:var(--okb)}.fb.bad{display:block;background:var(--warnb)}
+.hint{color:var(--mut);font-size:15px;margin:6px 0;display:none}
+.meta{font-size:13px;color:var(--mut);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="home" href="../">← 홈</a><h1>실기 기출 풀이</h1></div>
+<div class="intro"><p>실제 실기 기출을 그대로 풀어요. 문제에는 공식이 없어요 — 시험장처럼 조건을 읽고 공식을 직접 고르세요.</p><p>막히면 힌트가 <b>① 무엇을 구하나 → ② 공식 → ③ 대입</b> 순서로 열려요. 자주 나오는 오답을 적으면 왜 틀렸는지 바로 짚어줘요.</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="chips" id="chips"></div>
+<p class="prog" id="prog"></p>
+<div id="list"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(v){return parseFloat(String(v).replace(/,/g,"").replace(/[^0-9.\-]/g,""))}
+function trapOf(q,v){var n=num(v);if(isNaN(n)||!q.traps)return null;for(var i=0;i<q.traps.length;i++){var t=q.traps[i];if(Math.abs(n-t.v)<=(t.tol||0.01))return t}return null}
+function grade(q,v){if(v==null||String(v).trim()==="")return null;
+ if(q.type==="num"){var n=num(v);return !isNaN(n)&&Math.abs(n-q.ans)<=(q.tol||0.01)}
+ var t=String(v).replace(/\s/g,""),hit=0;q.keys.forEach(function(g){if(g.some(function(k){return t.indexOf(k.replace(/\s/g,""))>=0}))hit++});return hit>=(q.need||q.keys.length)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)})}
+function render(){
+ var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
+ tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;topic="all";render()};tabs.appendChild(b)});
+ var tps=[];D.items.forEach(function(x){if(x.exam===exam&&tps.indexOf(x.topic)<0)tps.push(x.topic)});
+ chips.innerHTML="";["all"].concat(tps).forEach(function(t){var b=el("button",null,t==="all"?"전체":esc(t));b.type="button";b.setAttribute("aria-pressed",t===topic);b.onclick=function(){topic=t;render()};chips.appendChild(b)});
+ var its=items(),ok=its.filter(function(x){return st[x.id]===true}).length;
+ document.getElementById("prog").textContent="맞힌 문제 "+ok+" / "+its.length;
+ list.innerHTML="";
+ its.forEach(function(q){
+  var d=el("details");var rd=q.round.split("-");
+  d.appendChild(el("summary",null,"<span class='a'>"+esc(rd[0])+"년 "+esc(rd[1])+"회 "+q.no+"번</span>"+esc(q.topic)+"<span class='d'>"+(st[q.id]===true?"✓":"")+"</span>"));
+  d.appendChild(el("div","meta",[q.pts?q.pts+"점":"",q.src||"",q.cnt?"출제 "+q.cnt+"회":""].filter(Boolean).map(esc).join(" · ")));
+  d.appendChild(el("div","qt",esc(q.q)));
+  var inp=el("div","inp"),input=document.createElement("input");input.type="text";input.inputMode=q.type==="num"?"decimal":"text";
+  input.placeholder=q.type==="num"?"답 (숫자"+(q.unit?", 단위 "+q.unit:"")+")":"답을 쉼표로 구분해 적어요";input.setAttribute("aria-label","답");
+  var chk=el("button",null,"답 확인");chk.type="button";chk.style.cssText="border:2px solid var(--blue);background:var(--blueb);color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px";
+  inp.appendChild(input);inp.appendChild(chk);d.appendChild(inp);
+  var fb=el("div","fb"),hint=el("p","hint"),row=el("div","row"),hb=el("button",null,"막혔어요 · 힌트"),sb=el("button",null,"풀이 보기");hb.type=sb.type="button";
+  row.appendChild(hb);row.appendChild(sb);d.appendChild(fb);d.appendChild(hint);d.appendChild(row);
+  var sol=el("div","ans",esc(q.sol));sol.style.display="none";d.appendChild(sol);
+  var hi=0;hb.onclick=function(){var n=Math.min(hi,q.hints.length-1);hint.style.display="block";hint.textContent="힌트 "+(n+1)+"/"+q.hints.length+": "+q.hints[n];hi++};
+  sb.onclick=function(){sol.style.display=sol.style.display==="none"?"block":"none"};
+  function go(){var r=grade(q,input.value);if(r===null){fb.className="fb bad";fb.textContent="답을 적어 주세요. 모르겠으면 힌트부터 열어 보세요.";return}
+   var s=load();s[q.id]=r;save(s);
+   if(r){fb.className="fb ok";fb.textContent="⭕ 맞았어요!\n"+q.sol}
+   else{var tp=q.type==="num"?trapOf(q,input.value):null;fb.className="fb bad";fb.textContent=tp?"❌ 함정에 걸렸어요. "+tp.why:"❌ 아쉬워요. 힌트를 하나씩 열어 보고 다시 풀어 보세요."}
+   d.querySelector(".d").textContent=r?"✓":"";var its2=items();document.getElementById("prog").textContent="맞힌 문제 "+its2.filter(function(x){return load()[x.id]===true}).length+" / "+its2.length}
+  chk.onclick=go;input.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+  list.appendChild(d);
+ });
+ if(!its.length)list.appendChild(el("p","empty","아직 풀이가 붙은 문제가 없어요."));
+}
+fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){D=d;render()})
+ .catch(function(){document.getElementById("list").innerHTML="<p class='empty'>기출을 못 불러왔어요. 인터넷 연결 후 다시 열어 보세요.</p>"});
+})();
+</script>
+</body>
+</html>
