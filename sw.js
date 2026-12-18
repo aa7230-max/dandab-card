@@ -1,4 +1,4 @@
-const C="dandab-v60";
+const C="dandab-v61";
 const ASSETS=["./","index.html","widget.html","game.html","integrations.js","worksheets.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.allSettled(ASSETS.map(a=>c.add(a)))));
@@ -10,6 +10,7 @@ self.addEventListener("activate",e=>{
 });
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET")return;
+  if(/\/media\/[^/]+\.b64\.txt$/.test(new URL(e.request.url).pathname))return; // 영상 b64는 캐시에 쌓지 않음
   const isNav=e.request.mode==="navigate";
   const timeoutMs=isNav?4000:6000;
   const network=fetch(e.request).then(r=>{
