@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 255" width="480" height="255" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="10" y="14" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">단위: mm</text>
+<polyline points="235,20 187,235"/>
+<polyline points="235,20 283,235"/>
+<polyline points="235,20 235,235" stroke-dasharray="5 4"/>
+<polyline points="151.2,60 318.8,60"/>
+<text x="145.2" y="60" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">A상</text>
+<polyline points="235,72 318.8,72"/>
+<polyline points="312.8,68 318.8,72 312.8,76"/>
+<polyline points="241,68 235,72 241,76"/>
+<text x="323.8" y="72" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">6700</text>
+<polyline points="143.8,120 326.2,120"/>
+<text x="137.8" y="120" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">B상</text>
+<polyline points="235,132 326.2,132"/>
+<polyline points="320.2,128 326.2,132 320.2,136"/>
+<polyline points="241,128 235,132 241,136"/>
+<text x="331.2" y="132" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">7300</text>
+<polyline points="131.2,180 338.8,180"/>
+<text x="125.2" y="180" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">C상</text>
+<polyline points="235,192 338.8,192"/>
+<polyline points="332.8,188 338.8,192 332.8,196"/>
+<polyline points="241,188 235,192 241,196"/>
+<text x="343.8" y="192" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">8300</text>
+<polyline points="20,60 60,60"/>
+<polyline points="20,120 60,120"/>
+<polyline points="20,180 60,180"/>
+<polyline points="30,63 30,117"/>
+<polyline points="26,69 30,63 34,69"/>
+<polyline points="26,111 30,117 34,111"/>
+<text x="36" y="90" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">8600</text>
+<polyline points="30,123 30,177"/>
+<polyline points="26,129 30,123 34,129"/>
+<polyline points="26,171 30,177 34,171"/>
+<text x="36" y="150" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">7700</text>
+<text x="235" y="247" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">그림(1)</text>
+<circle cx="395" cy="110" r="6"/>
+<circle cx="395" cy="165" r="6"/>
+<circle cx="450" cy="110" r="6"/>
+<circle cx="450" cy="165" r="6"/>
+<polyline points="401,110 444,110" stroke-dasharray="5 4"/>
+<polyline points="401,165 444,165" stroke-dasharray="5 4"/>
+<polyline points="395,116 395,159" stroke-dasharray="5 4"/>
+<polyline points="450,116 450,159" stroke-dasharray="5 4"/>
+<polyline points="395,88 450,88"/>
+<polyline points="395,82 395,96"/>
+<polyline points="450,82 450,96"/>
+<text x="422.5" y="76" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">500</text>
+<text x="422.5" y="247" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">그림(2)</text>
+</svg>

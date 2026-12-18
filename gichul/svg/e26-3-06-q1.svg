@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="400" height="340" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="50" y="12" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">L₁</text>
+<polyline points="50,22 50,60"/>
+<text x="80" y="12" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">L₂</text>
+<polyline points="80,22 80,60"/>
+<text x="110" y="12" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">L₃</text>
+<polyline points="110,22 110,60"/>
+<circle cx="50" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="80" cy="30" r="3" fill="#000" stroke="none"/>
+<polyline points="80,30 260,30"/>
+<polyline points="50,40 170,40"/>
+<circle cx="50" cy="60" r="3.2"/>
+<circle cx="50" cy="90" r="3.2"/>
+<polyline points="50,86.8 59,64"/>
+<circle cx="80" cy="60" r="3.2"/>
+<circle cx="80" cy="90" r="3.2"/>
+<polyline points="80,86.8 89,64"/>
+<circle cx="110" cy="60" r="3.2"/>
+<circle cx="110" cy="90" r="3.2"/>
+<polyline points="110,86.8 119,64"/>
+<polyline points="54,75 116,75" stroke-dasharray="5 4"/>
+<text x="40" y="75" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="50,93.2 50,110"/>
+<polyline points="80,93.2 80,110"/>
+<polyline points="110,93.2 110,110"/>
+<polyline points="50,110 50,116 58,116 58,130 50,130 50,136"/>
+<polyline points="80,110 80,116 88,116 88,130 80,130 80,136"/>
+<polyline points="110,110 110,116 118,116 118,130 110,130 110,136"/>
+<polyline points="58,123 118,123" stroke-dasharray="5 4"/>
+<text x="40" y="123" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">THR</text>
+<polyline points="50,136 50,220"/>
+<polyline points="50,220 66.5,237.2"/>
+<polyline points="80,136 80,220"/>
+<polyline points="80,220 80,237.2"/>
+<polyline points="110,136 110,220"/>
+<polyline points="110,220 93.5,237.2"/>
+<circle cx="80" cy="250" r="16"/>
+<text x="80" y="250" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">M</text>
+<polyline points="170,40 170,325"/>
+<polyline points="170,325 260,325"/>
+<polyline points="260,325 260,312"/>
+<circle cx="260" cy="300" r="12"/>
+<text x="260" y="300" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="260,30 260,50"/>
+<polygon points="200,50 360,50 360,270 200,270" stroke-dasharray="5 4"/>
+<text x="280" y="150" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">여기에</text>
+<text x="280" y="170" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">자기유지회로</text>
+<polyline points="260,270 260,288"/>
+</svg>

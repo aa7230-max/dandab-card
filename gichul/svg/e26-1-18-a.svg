@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" height="200" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="18" y="30" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polyline points="28,30 72,30"/>
+<text x="18" y="48" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="28,48 72,48"/>
+<text x="18" y="66" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">C</text>
+<polyline points="28,66 72,66"/>
+<text x="18" y="108" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">D</text>
+<polyline points="28,108 72,108"/>
+<text x="18" y="126" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">E</text>
+<polyline points="28,126 72,126"/>
+<text x="18" y="144" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">F</text>
+<polyline points="28,144 72,144"/>
+<polyline points="66,23 70.2,23.1 74.3,23.6 78.2,24.2 81.9,25.1 85.5,26.3 88.8,27.6 92,29.1 95,30.8 97.9,32.6 100.5,34.6 102.9,36.7 105.1,38.8 107.2,41.1 109,43.3 110.6,45.7 112,48 112,48 110.6,50.3 109,52.7 107.2,54.9 105.1,57.2 102.9,59.3 100.5,61.4 97.9,63.4 95,65.2 92,66.9 88.8,68.4 85.5,69.7 81.9,70.9 78.2,71.8 74.3,72.4 70.2,72.9 66,73 67.6,70.1 68.9,67 70,63.5 70.9,59.8 71.5,56 71.9,52 72,48 71.9,44 71.5,40 70.9,36.2 70,32.5 68.9,29 67.6,25.9 66,23"/>
+<polyline points="66,101 70.2,101.1 74.3,101.6 78.2,102.2 81.9,103.1 85.5,104.3 88.8,105.6 92,107.1 95,108.8 97.9,110.6 100.5,112.6 102.9,114.7 105.1,116.8 107.2,119.1 109,121.3 110.6,123.7 112,126 112,126 110.6,128.3 109,130.7 107.2,132.9 105.1,135.2 102.9,137.3 100.5,139.4 97.9,141.4 95,143.2 92,144.9 88.8,146.4 85.5,147.7 81.9,148.9 78.2,149.8 74.3,150.4 70.2,150.9 66,151 67.6,148.1 68.9,145 70,141.5 70.9,137.8 71.5,134 71.9,130 72,126 71.9,122 71.5,118 70.9,114.2 70,110.5 68.9,107 67.6,103.9 66,101"/>
+<text x="18" y="176" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">G</text>
+<polyline points="28,176 120,176"/>
+<polygon points="120,167 142,176 120,185"/>
+<circle cx="145.5" cy="176" r="3.5"/>
+<polyline points="112,48 236,48"/>
+<polyline points="236,48 236,108"/>
+<polyline points="236,108 266,108"/>
+<polyline points="112,126 266,126"/>
+<polyline points="149,176 236,176"/>
+<polyline points="236,176 236,144"/>
+<polyline points="236,144 266,144"/>
+<polyline points="288.5,98 266,98 266,154 288.5,154 288.5,154 292.1,153.8 295.6,153 299,151.9 302.2,150.2 305.2,148.2 307.9,145.8 310.3,143 312.3,140 313.9,136.7 315.1,133.2 315.8,129.7 316,126 315.8,122.3 315.1,118.8 313.9,115.3 312.3,112 310.3,109 307.9,106.2 305.2,103.8 302.2,101.8 299,100.1 295.6,99 292.1,98.2 288.5,98"/>
+<polyline points="316,126 340,126"/>
+<text x="352" y="126" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X</text>
+</svg>

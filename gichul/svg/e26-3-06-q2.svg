@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="150" y="14" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₁</text>
+<polyline points="150,24 150,160" stroke-dasharray="5 4"/>
+<text x="180" y="14" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₂</text>
+<polyline points="180,24 180,160" stroke-dasharray="5 4"/>
+<text x="270" y="14" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₃</text>
+<polyline points="270,24 270,160" stroke-dasharray="5 4"/>
+<text x="360" y="14" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₄</text>
+<polyline points="360,24 360,160" stroke-dasharray="5 4"/>
+<text x="36" y="42" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">PB₁</text>
+<polyline points="60,50 400,50" stroke-width="1"/>
+<text x="36" y="87" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">THR</text>
+<polyline points="60,95 400,95" stroke-width="1"/>
+<text x="36" y="132" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="60,140 400,140" stroke-width="1"/>
+<polyline points="60,50 150,50 150,32 180,32 180,50 400,50" stroke-width="2.6"/>
+<polyline points="60,77 270,77 270,95 360,95 360,77 400,77" stroke-width="2.6"/>
+</svg>
