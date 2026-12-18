@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 745 380" width="745" height="380" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<circle cx="40" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="40" cy="350" r="3" fill="#000" stroke="none"/>
+<polyline points="40,350 700,350"/>
+<text x="8" y="40" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">L₁</text>
+<text x="8" y="350" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">L₂</text>
+<polyline points="22,40 80,40"/>
+<polyline points="22,350 40,350"/>
+<polyline points="30,40 30,288"/>
+<circle cx="30" cy="300" r="12"/>
+<text x="30" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">EOCR</text>
+<polyline points="30,312 30,350"/>
+<circle cx="30" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="30" cy="350" r="3" fill="#000" stroke="none"/>
+<polyline points="80,40 88.8,40"/>
+<circle cx="92" cy="40" r="3.2"/>
+<circle cx="114" cy="40" r="3.2"/>
+<polyline points="117.2,40 126,40"/>
+<polyline points="89,43.2 117,43.2"/>
+<text x="103" y="32.2" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">EOCR</text>
+<polyline points="100,40.2 106,46.2"/>
+<polyline points="100,46.2 106,40.2"/>
+<polyline points="140,40 148.8,40"/>
+<circle cx="152" cy="40" r="3.2"/>
+<circle cx="174" cy="40" r="3.2"/>
+<polyline points="177.2,40 186,40"/>
+<polyline points="149,43.2 177,43.2"/>
+<polyline points="163,43.2 163,37.2"/>
+<polyline points="160,37.2 166,37.2"/>
+<text x="163" y="27.2" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">PB₀</text>
+<polyline points="126,40 140,40"/>
+<circle cx="66" cy="40" r="3" fill="#000" stroke="none"/>
+<polyline points="66,40 66,150"/>
+<polyline points="66,150 66,158.8"/>
+<circle cx="66" cy="162" r="3.2"/>
+<circle cx="66" cy="182" r="3.2"/>
+<polyline points="66,185.2 66,194"/>
+<polyline points="72.2,159 72.2,185"/>
+<polyline points="69.2,169 75.2,175"/>
+<polyline points="69.2,175 75.2,169"/>
+<text x="82.2" y="172" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">EOCR</text>
+<polyline points="66,194 66,288"/>
+<circle cx="66" cy="300" r="12"/>
+<text x="66" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">WL</text>
+<polyline points="66,312 66,350"/>
+<circle cx="66" cy="350" r="3" fill="#000" stroke="none"/>
+<polyline points="186,40 650,40"/>
+<circle cx="220" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="285" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="350" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="415" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="535" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="600" cy="40" r="3" fill="#000" stroke="none"/>
+<polyline points="220,40 220,48.8"/>
+<circle cx="220" cy="52" r="3.2"/>
+<circle cx="220" cy="72" r="3.2"/>
+<polyline points="220,75.2 220,84"/>
+<polyline points="226.2,49 226.2,75"/>
+<polyline points="226.2,62 233.2,62"/>
+<polyline points="233.2,59 233.2,65"/>
+<text x="236.2" y="62" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">PB₁</text>
+<polyline points="220,100 220,108.8"/>
+<circle cx="220" cy="112" r="3.2"/>
+<circle cx="220" cy="132" r="3.2"/>
+<polyline points="220,135.2 220,144"/>
+<polyline points="216.8,109 216.8,135"/>
+<text x="233.2" y="122" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC₂</text>
+<polyline points="285,40 285,48.8"/>
+<circle cx="285" cy="52" r="3.2"/>
+<circle cx="285" cy="72" r="3.2"/>
+<polyline points="285,75.2 285,84"/>
+<polyline points="291.2,49 291.2,75"/>
+<text x="297.2" y="62" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC₁</text>
+<polyline points="350,40 350,48.8"/>
+<circle cx="350" cy="52" r="3.2"/>
+<circle cx="350" cy="72" r="3.2"/>
+<polyline points="350,75.2 350,84"/>
+<polyline points="356.2,49 356.2,75"/>
+<polyline points="356.2,58 361.2,62 356.2,66"/>
+<text x="362.2" y="62" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">T₁</text>
+<polyline points="350,100 350,108.8"/>
+<circle cx="350" cy="112" r="3.2"/>
+<circle cx="350" cy="132" r="3.2"/>
+<polyline points="350,135.2 350,144"/>
+<polyline points="346.8,109 346.8,135"/>
+<polyline points="346.8,118 341.8,122 346.8,126"/>
+<text x="359.2" y="122" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">T₂</text>
+<polyline points="415,40 415,48.8"/>
+<circle cx="415" cy="52" r="3.2"/>
+<circle cx="415" cy="72" r="3.2"/>
+<polyline points="415,75.2 415,84"/>
+<polyline points="421.2,49 421.2,75"/>
+<text x="427.2" y="62" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC₂</text>
+<polyline points="535,40 535,48.8"/>
+<circle cx="535" cy="52" r="3.2"/>
+<circle cx="535" cy="72" r="3.2"/>
+<polyline points="535,75.2 535,84"/>
+<polyline points="541.2,49 541.2,75"/>
+<text x="547.2" y="62" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC₁</text>
+<polyline points="600,40 600,48.8"/>
+<circle cx="600" cy="52" r="3.2"/>
+<circle cx="600" cy="72" r="3.2"/>
+<polyline points="600,75.2 600,84"/>
+<polyline points="606.2,49 606.2,75"/>
+<text x="612.2" y="62" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC₂</text>
+<polyline points="650,180 650,188.8"/>
+<circle cx="650" cy="192" r="3.2"/>
+<circle cx="650" cy="212" r="3.2"/>
+<polyline points="650,215.2 650,224"/>
+<polyline points="646.8,189 646.8,215"/>
+<polygon points="646.8,198 650.8,202 646.8,206 642.8,202"/>
+<text x="659.2" y="202" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">FR</text>
+<polyline points="700,180 700,188.8"/>
+<circle cx="700" cy="192" r="3.2"/>
+<circle cx="700" cy="212" r="3.2"/>
+<polyline points="700,215.2 700,224"/>
+<polyline points="706.2,189 706.2,215"/>
+<polygon points="706.2,198 710.2,202 706.2,206 702.2,202"/>
+<text x="712.2" y="202" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">FR</text>
+<polyline points="220,84 220,100"/>
+<polyline points="220,92 285,92"/>
+<circle cx="220" cy="92" r="3" fill="#000" stroke="none"/>
+<circle cx="285" cy="92" r="3" fill="#000" stroke="none"/>
+<polyline points="285,84 285,288"/>
+<polyline points="220,144 220,288"/>
+<polyline points="350,84 350,100"/>
+<polyline points="350,92 415,92"/>
+<circle cx="350" cy="92" r="3" fill="#000" stroke="none"/>
+<circle cx="415" cy="92" r="3" fill="#000" stroke="none"/>
+<polyline points="415,84 415,288"/>
+<polyline points="350,144 350,288"/>
+<circle cx="415" cy="170" r="3" fill="#000" stroke="none"/>
+<polyline points="415,170 470,170"/>
+<polyline points="470,170 470,288"/>
+<polyline points="535,84 535,288"/>
+<polyline points="600,84 600,288"/>
+<circle cx="600" cy="165" r="3" fill="#000" stroke="none"/>
+<polyline points="600,165 700,165"/>
+<circle cx="650" cy="165" r="3" fill="#000" stroke="none"/>
+<polyline points="650,165 650,180"/>
+<polyline points="700,165 700,180"/>
+<polyline points="650,224 650,288"/>
+<polyline points="700,224 700,290"/>
+<circle cx="220" cy="300" r="12"/>
+<text x="220" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC₁</text>
+<polyline points="220,312 220,350"/>
+<circle cx="220" cy="350" r="3" fill="#000" stroke="none"/>
+<circle cx="285" cy="300" r="12"/>
+<text x="285" y="300" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">T₁</text>
+<polyline points="285,312 285,350"/>
+<circle cx="285" cy="350" r="3" fill="#000" stroke="none"/>
+<circle cx="350" cy="300" r="12"/>
+<text x="350" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC₂</text>
+<polyline points="350,312 350,350"/>
+<circle cx="350" cy="350" r="3" fill="#000" stroke="none"/>
+<circle cx="415" cy="300" r="12"/>
+<text x="415" y="300" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">T₂</text>
+<polyline points="415,312 415,350"/>
+<circle cx="415" cy="350" r="3" fill="#000" stroke="none"/>
+<circle cx="470" cy="300" r="12"/>
+<text x="470" y="300" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">FR</text>
+<polyline points="470,312 470,350"/>
+<circle cx="470" cy="350" r="3" fill="#000" stroke="none"/>
+<circle cx="535" cy="300" r="12"/>
+<text x="535" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">GL</text>
+<polyline points="535,312 535,350"/>
+<circle cx="535" cy="350" r="3" fill="#000" stroke="none"/>
+<circle cx="600" cy="300" r="12"/>
+<text x="600" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">RL</text>
+<polyline points="600,312 600,350"/>
+<circle cx="600" cy="350" r="3" fill="#000" stroke="none"/>
+<circle cx="650" cy="300" r="12"/>
+<text x="650" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">YL</text>
+<polyline points="650,312 650,350"/>
+<circle cx="650" cy="350" r="3" fill="#000" stroke="none"/>
+<polygon points="687,290 713,290 713,310 687,310"/>
+<text x="700" y="300" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">BZ</text>
+<polyline points="700,310 700,350"/>
+<text x="20" y="372" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">주회로(MCCB·MC1·MC2·EOCR 히터·M1·M2)는 생략</text>
+</svg>

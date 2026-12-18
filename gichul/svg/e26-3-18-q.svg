@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520" width="440" height="520" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="200" y="12" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">3φ 4W 22900[V]</text>
+<polyline points="200,22 200,30"/>
+<circle cx="200" cy="30" r="3.2"/>
+<circle cx="200" cy="60" r="3.2"/>
+<polyline points="200,56.8 209,34"/>
+<polyline points="200,63.2 200,80"/>
+<circle cx="200" cy="80" r="3" fill="#000" stroke="none"/>
+<polyline points="200,80 110,80"/>
+<polyline points="110,80 110,96"/>
+<circle cx="110" cy="96" r="3.2"/>
+<circle cx="110" cy="126" r="3.2"/>
+<polyline points="110,122.8 119,100"/>
+<text x="92" y="111" font-size="13" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">①</text>
+<polyline points="110,129.2 110,138"/>
+<polygon points="103,138 117,138 117,166 103,166"/>
+<polyline points="110,142 110,162"/>
+<polygon points="107,147 110,142 113,147" fill="#111"/>
+<polygon points="107,157 110,162 113,157" fill="#111"/>
+<text x="92" y="152" font-size="13" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">②</text>
+<polyline points="110,166 110,172"/>
+<polyline points="110,172 110,180"/>
+<polyline points="98,180 122,180"/>
+<polyline points="102,184 118,184"/>
+<polyline points="106,188 114,188"/>
+<text x="124" y="196" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">E</text>
+<polygon points="150,96 270,96 270,182 150,182" stroke-dasharray="5 4"/>
+<text x="210" y="88" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">③</text>
+<polyline points="200,80 200,200"/>
+<circle cx="200" cy="118" r="3" fill="#000" stroke="none"/>
+<polyline points="200,118 224,118"/>
+<polyline points="224,108 227,110.5 221,115.5 227,120.5 221,125.5 224,128"/>
+<polyline points="233,108 236,110.5 230,115.5 236,120.5 230,125.5 233,128"/>
+<polyline points="233,118 320,118"/>
+<circle cx="250" cy="118" r="3" fill="#000" stroke="none"/>
+<polyline points="200,140 205,142 195,146 205,150 195,154 200,156"/>
+<polyline points="206,150 250,150"/>
+<polyline points="250,150 250,118"/>
+<polygon points="320,106 378,106 378,130 320,130"/>
+<text x="349" y="92" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">전력량계</text>
+<circle cx="200" cy="200" r="3" fill="#000" stroke="none"/>
+<polyline points="200,200 226,200"/>
+<circle cx="229" cy="200" r="3.2"/>
+<circle cx="259" cy="200" r="3.2"/>
+<polyline points="232,200 234.4,198.5 236.8,198 239.2,198.2 241.6,199 244,200 246.4,201 248.8,201.8 251.2,202 253.6,201.5 256,200"/>
+<polyline points="262.2,200 286,200"/>
+<polyline points="286,190 289,192.5 283,197.5 289,202.5 283,207.5 286,210"/>
+<polyline points="295,190 298,192.5 292,197.5 298,202.5 292,207.5 295,210"/>
+<text x="290" y="182" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">④</text>
+<polyline points="295,200 318,200"/>
+<circle cx="328" cy="200" r="10"/>
+<polyline points="318,200 338,200"/>
+<polyline points="328,190 328,210"/>
+<text x="328" y="182" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">⑤</text>
+<polyline points="338,200 352,200"/>
+<circle cx="363" cy="200" r="11"/>
+<text x="363" y="200" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">V</text>
+<polyline points="200,200 200,236"/>
+<polyline points="200,236 205,238 195,242 205,246 195,250 200,252"/>
+<polyline points="200,252 200,274"/>
+<polyline points="206,244 262,244"/>
+<polygon points="262,232 308,232 308,256 262,256"/>
+<text x="285" y="244" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">OCR</text>
+<polyline points="308,244 320,244"/>
+<circle cx="330" cy="244" r="10"/>
+<polyline points="330,244 330,234"/>
+<polyline points="330,244 321.3,249"/>
+<polyline points="330,244 338.7,249"/>
+<text x="330" y="266" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">⑥</text>
+<polyline points="340,244 352,244"/>
+<circle cx="363" cy="244" r="11"/>
+<text x="363" y="244" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polygon points="191,274 209,274 209,312 191,312"/>
+<circle cx="198" cy="281" r="2.6"/>
+<circle cx="198" cy="305" r="2.6"/>
+<polyline points="204,280 204,306"/>
+<polyline points="285,256 285,280"/>
+<polyline points="285,280 226,280"/>
+<polyline points="226,280 226,284"/>
+<polyline points="222,284 223.3,284.3 224.5,285 225.2,286.2 225.5,287.5 225.2,288.8 224.5,290 223.3,290.7 222,291 222,291 223.3,291.3 224.5,292 225.2,293.2 225.5,294.5 225.2,295.8 224.5,297 223.3,297.7 222,298 222,298 223.3,298.3 224.5,299 225.2,300.2 225.5,301.5 225.2,302.8 224.5,304 223.3,304.7 222,305 222,305 223.3,305.3 224.5,306 225.2,307.2 225.5,308.5 225.2,309.8 224.5,311 223.3,311.7 222,312 222,312 223.3,312.3 224.5,313 225.2,314.2 225.5,315.5 225.2,316.8 224.5,318 223.3,318.7 222,319"/>
+<polyline points="200,312 200,345"/>
+<circle cx="200" cy="345" r="3" fill="#000" stroke="none"/>
+<polyline points="110,345 290,345"/>
+<polyline points="110,345 110,360"/>
+<circle cx="110" cy="360" r="3.2"/>
+<circle cx="110" cy="394" r="3.2"/>
+<polyline points="110,390.8 110.5,388.4 111.2,386.3 112,384.4 112.8,382.7 113.7,381.2 114.6,379.7 115.5,378.2 116.3,376.7 117,375.1 117.6,373.3 118.1,371.2 118.3,368.8 118.3,366.1 118,363"/>
+<polyline points="110,397.2 110,404"/>
+<circle cx="110" cy="417" r="13"/>
+<circle cx="110" cy="437.8" r="13"/>
+<text x="88" y="377" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">⑦ COS</text>
+<text x="88" y="425" font-size="13" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">⑧</text>
+<polyline points="104,439 116,439"/>
+<polyline points="104,443 116,443"/>
+<polyline points="104,447 116,447"/>
+<polyline points="110,450.8 110,476.8"/>
+<polygon points="106,469.8 110,476.8 114,469.8" fill="#111"/>
+<text x="110" y="488.8" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">부하</text>
+<polyline points="200,345 200,360"/>
+<circle cx="200" cy="360" r="3.2"/>
+<circle cx="200" cy="394" r="3.2"/>
+<polyline points="200,390.8 200.5,388.4 201.2,386.3 202,384.4 202.8,382.7 203.7,381.2 204.6,379.7 205.5,378.2 206.3,376.7 207,375.1 207.6,373.3 208.1,371.2 208.3,368.8 208.3,366.1 208,363"/>
+<polyline points="200,397.2 200,404"/>
+<circle cx="200" cy="417" r="13"/>
+<circle cx="200" cy="437.8" r="13"/>
+<polyline points="200,450.8 200,476.8"/>
+<polygon points="196,469.8 200,476.8 204,469.8" fill="#111"/>
+<text x="200" y="488.8" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">부하</text>
+<polyline points="290,345 290,360"/>
+<circle cx="290" cy="360" r="3.2"/>
+<circle cx="290" cy="394" r="3.2"/>
+<polyline points="290,390.8 290.5,388.4 291.2,386.3 292,384.4 292.8,382.7 293.7,381.2 294.6,379.7 295.5,378.2 296.3,376.7 297,375.1 297.6,373.3 298.1,371.2 298.3,368.8 298.3,366.1 298,363"/>
+<polyline points="290,397.2 290,404"/>
+<circle cx="290" cy="417" r="13"/>
+<circle cx="290" cy="437.8" r="13"/>
+<polyline points="290,450.8 290,476.8"/>
+<polygon points="286,469.8 290,476.8 294,469.8" fill="#111"/>
+<text x="290" y="488.8" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">부하</text>
+</svg>

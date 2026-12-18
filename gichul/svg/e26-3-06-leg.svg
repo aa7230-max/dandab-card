@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 80" width="330" height="80" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="30,10 30,18.8"/>
+<circle cx="30" cy="22" r="3.2"/>
+<circle cx="30" cy="42" r="3.2"/>
+<polyline points="30,45.2 30,54"/>
+<polyline points="36.2,19 36.2,45"/>
+<polyline points="36.2,32 43.2,32"/>
+<polyline points="43.2,29 43.2,35"/>
+<text x="46.2" y="32" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">PB₁</text>
+<text x="50" y="68" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">a접점</text>
+<polyline points="110,10 110,18.8"/>
+<circle cx="110" cy="22" r="3.2"/>
+<circle cx="110" cy="42" r="3.2"/>
+<polyline points="110,45.2 110,54"/>
+<polyline points="106.8,19 106.8,45"/>
+<polyline points="106.8,32 99.8,32"/>
+<polyline points="99.8,29 99.8,35"/>
+<text x="123.2" y="32" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">PB₂</text>
+<text x="130" y="68" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">b접점</text>
+<polyline points="190,10 190,18.8"/>
+<circle cx="190" cy="22" r="3.2"/>
+<circle cx="190" cy="42" r="3.2"/>
+<polyline points="190,45.2 190,54"/>
+<polyline points="196.2,19 196.2,45"/>
+<text x="206.2" y="32" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<text x="210" y="68" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">a접점</text>
+<polyline points="270,10 270,18.8"/>
+<circle cx="270" cy="22" r="3.2"/>
+<circle cx="270" cy="42" r="3.2"/>
+<polyline points="270,45.2 270,54"/>
+<polyline points="266.8,19 266.8,45"/>
+<polyline points="263.8,29 269.8,35"/>
+<polyline points="263.8,35 269.8,29"/>
+<text x="283.2" y="32" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">THR</text>
+<text x="290" y="68" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">b접점</text>
+</svg>

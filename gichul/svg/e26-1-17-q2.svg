@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="93,20 121,20"/>
+<polyline points="99,16 93,20 99,24"/>
+<polyline points="115,16 121,20 115,24"/>
+<text x="107" y="9" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₁</text>
+<polyline points="127,20 173,20"/>
+<polyline points="133,16 127,20 133,24"/>
+<polyline points="167,16 173,20 167,24"/>
+<text x="150" y="9" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₂</text>
+<polyline points="179,20 207,20"/>
+<polyline points="185,16 179,20 185,24"/>
+<polyline points="201,16 207,20 201,24"/>
+<text x="193" y="9" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₁</text>
+<polyline points="213,20 259,20"/>
+<polyline points="219,16 213,20 219,24"/>
+<polyline points="253,16 259,20 253,24"/>
+<text x="236" y="9" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₂</text>
+<polyline points="265,20 293,20"/>
+<polyline points="271,16 265,20 271,24"/>
+<polyline points="287,16 293,20 287,24"/>
+<text x="279" y="9" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₁</text>
+<polyline points="299,20 345,20"/>
+<polyline points="305,16 299,20 305,24"/>
+<polyline points="339,16 345,20 339,24"/>
+<text x="322" y="9" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">t₂</text>
+<polyline points="90,24 90,210" stroke-dasharray="5 4"/>
+<polyline points="124,24 124,210" stroke-dasharray="5 4"/>
+<polyline points="176,24 176,210" stroke-dasharray="5 4"/>
+<polyline points="210,24 210,210" stroke-dasharray="5 4"/>
+<polyline points="262,24 262,210" stroke-dasharray="5 4"/>
+<polyline points="296,24 296,210" stroke-dasharray="5 4"/>
+<polyline points="348,24 348,210" stroke-dasharray="5 4"/>
+<polyline points="326,24 326,210" stroke-dasharray="5 4"/>
+<text x="30" y="66" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">P</text>
+<polyline points="50,75 430,75" stroke-width="1"/>
+<text x="30" y="126" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X</text>
+<polyline points="50,135 430,135" stroke-width="1"/>
+<text x="30" y="186" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">PL</text>
+<polyline points="50,195 430,195" stroke-width="1"/>
+<text x="64" y="57" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">H</text>
+<text x="64" y="75" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">L</text>
+<polyline points="50,75 90,75 90,57 326,57 326,75 430,75" stroke-width="2.6"/>
+</svg>

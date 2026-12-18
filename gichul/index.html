@@ -41,6 +41,9 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 .inp{display:flex;gap:8px;flex-wrap:wrap}.inp input{flex:1;min-width:160px;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .fb{border-radius:10px;padding:8px 12px;margin:8px 0;display:none;white-space:pre-line}.fb.ok{display:block;background:var(--okb)}.fb.bad{display:block;background:var(--warnb)}
 .hint{color:var(--mut);font-size:15px;margin:6px 0;display:none}
+.fig{display:block;width:100%;max-width:760px;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px}
+.chk{margin:6px 0 8px;padding-left:22px}.chk li{margin:2px 0}
+.selfrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.selfrow button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px}
 .meta{font-size:13px;color:var(--mut);font-weight:700}
 </style>
 </head>
@@ -67,6 +70,23 @@ function grade(q,v){if(v==null||String(v).trim()==="")return null;
  if(q.type==="exact"){var z=String(v).replace(/\s/g,"").toUpperCase();return q.accept.some(function(x){return x.replace(/\s/g,"").toUpperCase()===z})}
  var t=String(v).replace(/\s/g,""),hit=0;q.keys.forEach(function(g){if(g.some(function(k){return t.indexOf(k.replace(/\s/g,""))>=0}))hit++});return hit>=(q.need||q.keys.length)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function fig(f,alt){var i=document.createElement("img");i.className="fig";i.src="svg/"+f;i.alt=alt;i.loading="lazy";i.decoding="async";return i}
+function setProg(){var its2=items(),s=load();document.getElementById("prog").textContent="맞힌 문제 "+its2.filter(function(x){return s[x.id]===true}).length+" / "+its2.length}
+function selfCard(q,d){
+ var cmp=el("button",null,"답안과 비교하기");cmp.type="button";cmp.style.cssText="border:2px solid var(--blue);background:var(--blueb);color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px";
+ var hint=el("p","hint"),hb=el("button",null,"막혔어요 · 힌트"),row=el("div","row");hb.type="button";row.appendChild(cmp);row.appendChild(hb);
+ d.appendChild(el("p","meta","종이에 먼저 그려 보고, 답안과 비교해서 스스로 채점해요."));d.appendChild(row);d.appendChild(hint);
+ var hi=0;hb.onclick=function(){var n=Math.min(hi,q.hints.length-1);hint.style.display="block";hint.textContent="힌트 "+(n+1)+"/"+q.hints.length+": "+q.hints[n];hi++};
+ var box=el("div");box.style.display="none";
+ (q.afigs||[]).forEach(function(f){box.appendChild(fig(f,"답안 그림"))});
+ box.appendChild(el("div","ans",esc(q.sol)));
+ if(q.checks&&q.checks.length){box.appendChild(el("p","meta","이것만 확인해요"));var ul=el("ul","chk");q.checks.forEach(function(c){ul.appendChild(el("li",null,esc(c)))});box.appendChild(ul)}
+ var fb=el("div","fb"),sr=el("div","selfrow"),ok=el("button",null,"⭕ 맞았어요"),ng=el("button",null,"❌ 틀렸어요");ok.type=ng.type="button";sr.appendChild(ok);sr.appendChild(ng);box.appendChild(sr);box.appendChild(fb);
+ d.appendChild(box);
+ cmp.onclick=function(){box.style.display=box.style.display==="none"?"block":"none"};
+ function mark(r){var s=load();s[q.id]=r;save(s);fb.className=r?"fb ok":"fb bad";fb.textContent=r?"⭕ 맞음으로 적어 뒀어요.":"❌ 틀림으로 적어 뒀어요. 힌트를 보고 다시 그려 보세요.";d.querySelector(".d").textContent=r?"✓":"";setProg()}
+ ok.onclick=function(){mark(true)};ng.onclick=function(){mark(false)};
+}
 function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)}).sort(function(p,q){return p.round<q.round?1:p.round>q.round?-1:(p.no-q.no)||(p.id<q.id?-1:1)})}
 function render(){
  var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
@@ -81,13 +101,15 @@ function render(){
   d.appendChild(el("summary",null,"<span class='a'>"+esc(rd[0])+"년 "+esc(rd[1])+"회 "+q.no+"번</span>"+esc(q.topic)+"<span class='d'>"+(st[q.id]===true?"✓":"")+"</span>"));
   d.appendChild(el("div","meta",[q.pts?q.pts+"점":"",q.src||"",q.cnt?"출제 "+q.cnt+"회":""].filter(Boolean).map(esc).join(" · ")));
   d.appendChild(el("div","qt",esc(q.q)));
+  (q.figs||[]).forEach(function(f){d.appendChild(fig(f,"문제 그림"))});
+  if(q.type==="self"){selfCard(q,d);list.appendChild(d);return}
   var inp=el("div","inp"),input=document.createElement("input");input.type="text";input.inputMode=q.type==="num"?"decimal":"text";
   input.placeholder=q.type==="num"?"답 (숫자"+(q.unit?", 단위 "+q.unit:"")+")":q.type==="exact"?"답 (예: AB+C)":"답을 쉼표로 구분해 적어요";input.setAttribute("aria-label","답");
   var chk=el("button",null,"답 확인");chk.type="button";chk.style.cssText="border:2px solid var(--blue);background:var(--blueb);color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px";
   inp.appendChild(input);inp.appendChild(chk);d.appendChild(inp);
   var fb=el("div","fb"),hint=el("p","hint"),row=el("div","row"),hb=el("button",null,"막혔어요 · 힌트"),sb=el("button",null,"풀이 보기");hb.type=sb.type="button";
   row.appendChild(hb);row.appendChild(sb);d.appendChild(fb);d.appendChild(hint);d.appendChild(row);
-  var sol=el("div","ans",esc(q.sol));sol.style.display="none";d.appendChild(sol);
+  var sol=el("div","ans",esc(q.sol));sol.style.display="none";(q.afigs||[]).forEach(function(f){sol.appendChild(fig(f,"답안 그림"))});d.appendChild(sol);
   var hi=0;hb.onclick=function(){var n=Math.min(hi,q.hints.length-1);hint.style.display="block";hint.textContent="힌트 "+(n+1)+"/"+q.hints.length+": "+q.hints[n];hi++};
   sb.onclick=function(){sol.style.display=sol.style.display==="none"?"block":"none"};
   function go(){var r=grade(q,input.value);if(r===null){fb.className="fb bad";fb.textContent="답을 적어 주세요. 모르겠으면 힌트부터 열어 보세요.";return}
