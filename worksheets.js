@@ -1,0 +1,164 @@
+/* 오늘의 학습지 (v60) — 전기기사 실기 + 산업안전 실기, 2027 제1회(필답 4/18).
+   매일 추가법: 아래 WORKSHEETS 배열 맨 뒤에 하루치 객체 하나만 append 하면 된다.
+   q 종류: num(숫자, tol 허용오차) / text(키워드 그룹 keys 중 need개 이상 포함이면 정답).
+   진도·오답은 localStorage "dandab-worksheet-v1"에 기기별로 저장된다. */
+(function(){
+"use strict";
+var WORKSHEETS=[
+{
+ id:"2026-12-18-day1", day:1, date:"2026-12-18", title:"역률과 재해지표", mins:15,
+ goal:"콘덴서 용량 계산 + 도수율·강도율, 0 개수 함정 잡기",
+ scene:"🏭 공장 부하 100 kW, 역률이 0.8이라 요금이 아까워요. 콘덴서를 달아 0.95로 올리면 몇 kvar가 필요할까요?",
+ anim:{type:"pf", steps:[
+  {t:"지금: 역률 0.8 — 전류가 필요보다 많이 흘러요", v:0.8},
+  {t:"콘덴서 투입! 무효전력을 콘덴서가 대신 맡아요", v:0.88},
+  {t:"역률 0.95 달성 — 같은 일, 더 적은 전류", v:0.95},
+  {t:"재해지표: 도수율 6 · 강도율 0.18 → 종합재해지수 약 1.04", v:0.95, bars:[["도수율",6,6],["강도율",0.18,6],["종합",1.04,6]]}
+ ]},
+ qs:[
+  {id:"qc1",tag:"⚡ 전기 계산",q:"Qc = P (tanθ₁ − tanθ₂) [kvar]\nP=100 kW, tanθ₁(0.8)=0.75, tanθ₂(0.95)=0.329\nQc = 100 × (0.75 − 0.329) = ? kvar",
+   type:"num",ans:42.1,tol:0.6,unit:"kvar",
+   hints:["괄호 먼저: 0.75 − 0.329 = 0.421","0.421 × 100"],
+   sol:"Qc = 100 × 0.421 = 42.1 kvar. 역률을 0.8→0.95로 올리려면 콘덴서 약 42.1 kvar가 필요해요."},
+  {id:"qc2",tag:"⚡ 기출 변형",q:"P=200 kW, 역률 0.75→0.9, tanθ₁=0.882, tanθ₂=0.484\nQc = 200 × (0.882 − 0.484) = ? kvar",
+   type:"num",ans:79.5,tol:0.8,unit:"kvar",
+   hints:["괄호 먼저: 0.882 − 0.484 = 0.398","0.398 × 200"],
+   sol:"Qc = 200 × 0.398 = 79.6 ≈ 79.5 kvar (tan 값 반올림 차이)."},
+  {id:"pfeff",tag:"⚡ 단답 말하기",q:"역률 개선 효과 4가지를 적어보세요. (쉼표로 구분)",
+   type:"text",need:4,keys:[["손실"],["전압강하","전압 강하"],["여유","용량"],["요금","전기요금"]],
+   hints:["손실·전압·용량·돈, 네 방향으로 떠올려요"],
+   sol:"전력손실 감소 / 전압강하 경감 / 설비용량 여유 증가 / 전기요금 절감."},
+  {id:"freq",tag:"🦺 산업안전 계산",q:"도수율 = 재해건수 ÷ 연근로시간 × 1,000,000\n재해 3건, 연근로시간 500,000시간\n도수율 = 3 ÷ 500,000 × 1,000,000 = ?",
+   type:"num",ans:6,tol:0.05,unit:"",
+   hints:["1,000,000 ÷ 500,000 = 2","3 × 2"],
+   sol:"도수율 = 6. 근로자 100만 시간당 재해 6건이라는 뜻이에요."},
+  {id:"sev",tag:"🦺 산업안전 계산",q:"강도율 = 근로손실일수 ÷ 연근로시간 × 1,000\n손실 90일, 연근로시간 500,000시간\n강도율 = 90 ÷ 500,000 × 1,000 = ?",
+   type:"num",ans:0.18,tol:0.01,unit:"",
+   hints:["함정: 도수율은 ×1,000,000, 강도율은 ×1,000 — 0 개수!","90 × 1,000 = 90,000, ÷ 500,000"],
+   sol:"강도율 = 0.18. 도수율(×100만)과 강도율(×1천)의 0 개수를 섞지 않는 게 핵심이에요."},
+  {id:"fsi",tag:"🦺 총정리",q:"종합재해지수 = √(도수율 × 강도율) = √(6 × 0.18) = √1.08 ≈ ?",
+   type:"num",ans:1.04,tol:0.03,unit:"",
+   hints:["1.04² = 1.0816, 거의 1.08"],
+   sol:"종합재해지수 ≈ 1.04."},
+  {id:"risk",tag:"🦺 단답 말하기",q:"위험성평가 절차 6단계를 순서대로 적어보세요. (쉼표로 구분)",
+   type:"text",need:5,keys:[["사전준비","준비"],["요인","유해"],["결정","추정"],["감소","대책"],["공유","교육"],["기록","보존"]],
+   hints:["준비 → 파악 → 결정 → 대책 → 공유 → 기록"],
+   sol:"사전준비 → 유해·위험요인 파악 → 위험성 결정 → 감소대책 수립·실행 → 근로자 공유 → 기록·보존."}
+ ],
+ source:"원본 카드: 전기 c2 · 산업안전 sc1·sc2. Q-Net 출제기준 원문 대조는 아직 미완료예요."
+}
+];
+/* ===== 아래는 엔진 — 매일 추가할 때 건드리지 않아도 돼요 ===== */
+var KEY="dandab-worksheet-v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmtDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return fmtDate(d)}
+function grade(q,val){
+ if(val==null||String(val).trim()==="")return null;
+ if(q.type==="num"){var n=parseFloat(String(val).replace(/,/g,""));if(isNaN(n))return false;return Math.abs(n-q.ans)<=(q.tol||0.01)}
+ var t=String(val).replace(/\s/g,""),hit=0;
+ q.keys.forEach(function(g){if(g.some(function(k){return t.indexOf(k.replace(/\s/g,""))>=0}))hit++});
+ return hit>=(q.need||q.keys.length);
+}
+var css=".ws-day{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px;margin-top:10px}"
++".ws-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}.ws-head b{font-size:19px}.ws-meta{font-size:13px;color:var(--muted)}"
++".ws-scene{font-size:16px;line-height:1.6;background:var(--sage-soft);border-radius:12px;padding:12px}"
++".ws-anim{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}"
++".ws-gauge{height:22px;border-radius:999px;background:var(--surface-2);overflow:hidden}.ws-gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c-elec,#d2a43a),var(--know));border-radius:999px;transition:width 1s ease}"
++".ws-cap{font-size:15px;margin:8px 0 0;min-height:1.5em}.ws-bar{display:grid;grid-template-columns:64px 1fr 48px;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:6px}"
++".ws-bar i{display:block;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}.ws-bar i b{display:block;height:100%;background:var(--c-safe,#4f8a3c);border-radius:999px;transition:width .9s ease}"
++".ws-q{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}"
++".ws-q .tag{font-size:13px;font-weight:700;color:var(--accent)}.ws-q .qt{font-size:18px;line-height:1.65;white-space:pre-line;word-break:keep-all}"
++".ws-q input{font-size:18px;padding:12px}.ws-row{display:flex;gap:8px;flex-wrap:wrap}.ws-row button{flex:1;min-height:48px}"
++".ws-fb{font-size:15px;line-height:1.6;border-radius:10px;padding:10px 12px;display:none}.ws-fb.ok{display:block;background:var(--sage-soft)}.ws-fb.bad{display:block;background:color-mix(in srgb,var(--dont) 12%,var(--surface))}"
++".ws-hint{font-size:14px;color:var(--muted);line-height:1.6;display:none}.ws-sol{font-size:15px;line-height:1.65}.ws-sol summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:32px}"
++".ws-prog{font-size:14px;color:var(--muted);line-height:1.7}@media(min-width:900px){.ws-q .qt{font-size:20px}}";
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function renderAnim(day,box){
+ if(!day.anim)return;
+ var wrap=el("div","ws-anim"),gauge=el("div","ws-gauge","<i></i>"),cap=el("p","ws-cap","▶ 재생을 누르면 단계별로 보여줘요"),bars=el("div"),row=el("div","ws-row");
+ var play=el("button","ghost","▶ 영상처럼 보기"),step=el("button","ghost","다음 단계");
+ play.type=step.type="button";row.appendChild(play);row.appendChild(step);
+ wrap.appendChild(gauge);wrap.appendChild(bars);wrap.appendChild(cap);wrap.appendChild(row);box.appendChild(wrap);
+ var i=-1,timer=null,steps=day.anim.steps;
+ function show(n){
+  i=Math.max(0,Math.min(steps.length-1,n));var s=steps[i];
+  gauge.firstChild.style.width=Math.round((s.v||0)*100)+"%";
+  cap.textContent=(i+1)+"/"+steps.length+" · "+s.t+(s.v?" (역률 "+s.v+")":"");
+  bars.innerHTML="";
+  (s.bars||[]).forEach(function(b){var r=el("div","ws-bar","<span>"+esc(b[0])+"</span><i><b style='width:"+Math.round(b[1]/b[2]*100)+"%'></b></i><span>"+b[1]+"</span>");bars.appendChild(r)});
+ }
+ step.onclick=function(){clearInterval(timer);play.textContent="▶ 영상처럼 보기";show(i+1)};
+ play.onclick=function(){
+  if(timer){clearInterval(timer);timer=null;play.textContent="▶ 영상처럼 보기";return}
+  play.textContent="⏸ 일시정지";show(0);
+  timer=setInterval(function(){if(i>=steps.length-1){clearInterval(timer);timer=null;play.textContent="▶ 다시 보기"}else show(i+1)},2200);
+ };
+}
+function renderDay(day,box){
+ var st=load(),rec=st[day.id]||{answers:{},correct:{},wrong:[],reviewDue:[]};
+ var card=el("div","ws-day");
+ card.appendChild(el("div","ws-head","<b>Day "+day.day+" · "+esc(day.title)+"</b><span class='ws-meta'>"+esc(day.date)+" · "+day.mins+"분</span>"));
+ card.appendChild(el("p","help","오늘 목표: "+esc(day.goal)));
+ card.appendChild(el("div","ws-scene",esc(day.scene)));
+ renderAnim(day,card);
+ var prog=el("p","ws-prog");card.appendChild(prog);
+ function updateProg(){
+  var done=Object.keys(rec.correct).length,ok=Object.values(rec.correct).filter(Boolean).length;
+  prog.innerHTML="진도 "+done+" / "+day.qs.length+" · 맞힘 "+ok+(rec.doneAt?" · 완료 "+esc(rec.doneAt):"")
+   +(rec.wrong.length?"<br>복습 예약: "+rec.wrong.map(function(w){return esc(w.qid)+" ("+w.due.join(" · ")+")"}).join(", "):"");
+ }
+ day.qs.forEach(function(q,qi){
+  var qbox=el("div","ws-q");
+  qbox.appendChild(el("span","tag",(qi+1)+". "+esc(q.tag)));
+  qbox.appendChild(el("div","qt",esc(q.q)));
+  var input=document.createElement("input");input.type=q.type==="num"?"number":"text";
+  if(q.type==="num"){input.step="any";input.inputMode="decimal";input.placeholder="숫자만 적어요"+(q.unit?" ("+q.unit+")":"")}
+  else input.placeholder="말로 외운 뒤 적어보세요";
+  input.value=rec.answers[q.id]||"";input.setAttribute("aria-label",q.tag+" 답");
+  qbox.appendChild(input);
+  var fb=el("div","ws-fb"),hint=el("p","ws-hint"),row=el("div","ws-row");
+  var check=el("button","primary","답 확인"),hintBtn=el("button","ghost","막혔어요 · 힌트");
+  check.type=hintBtn.type="button";row.appendChild(check);row.appendChild(hintBtn);
+  qbox.appendChild(row);qbox.appendChild(hint);qbox.appendChild(fb);
+  var sol=el("details","ws-sol","<summary>풀이 보기</summary><p>"+esc(q.sol)+"</p>");qbox.appendChild(sol);
+  var hi=0;
+  hintBtn.onclick=function(){hint.style.display="block";hint.textContent="힌트 "+Math.min(hi+1,q.hints.length)+"/"+q.hints.length+": "+q.hints[Math.min(hi,q.hints.length-1)];hi++};
+  function doCheck(){
+   var r=grade(q,input.value);
+   if(r===null){fb.className="ws-fb bad";fb.textContent="답을 적거나, 모르면 “모름”이라고 적어도 돼요. 그게 복습으로 들어가요.";return}
+   rec.answers[q.id]=input.value;rec.correct[q.id]=r;
+   rec.wrong=rec.wrong.filter(function(w){return w.qid!==q.id});
+   if(r){fb.className="ws-fb ok";fb.textContent="⭕ 맞았어요! "+q.sol}
+   else{fb.className="ws-fb bad";fb.textContent="❌ 아쉬워요. 힌트 보고 한 번 더, 그래도 안 되면 풀이를 열어보세요. 내일·3일 뒤·7일 뒤 복습에 넣었어요.";
+    rec.wrong.push({qid:q.id,due:[addDays(1),addDays(3),addDays(7)]})}
+   if(Object.keys(rec.correct).length===day.qs.length&&!rec.doneAt)rec.doneAt=fmtDate(new Date());
+   st[day.id]=rec;save(st);updateProg();
+  }
+  check.onclick=doCheck;
+  input.addEventListener("keydown",function(e){if(e.key==="Enter")doCheck()});
+  if(rec.correct[q.id]!==undefined){fb.className="ws-fb "+(rec.correct[q.id]?"ok":"bad");fb.textContent=rec.correct[q.id]?"⭕ 맞혔던 문제예요.":"❌ 복습 예정 문제예요. 다시 풀어보세요."}
+  card.appendChild(qbox);
+ });
+ card.appendChild(el("p","help",esc(day.source||"")+" 틀린 것만 내일·3일 뒤·7일 뒤 다시 나와요."));
+ updateProg();box.appendChild(card);
+}
+function init(){
+ var home=document.getElementById("home");if(!home||document.getElementById("ws-fold"))return;
+ var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
+ var det=document.createElement("details");det.className="fold";det.id="ws-fold";
+ det.style.setProperty("--fc","var(--c-safe)");det.setAttribute("aria-label","오늘의 학습지");
+ var st=load(),doneDays=WORKSHEETS.filter(function(d){return st[d.id]&&st[d.id].doneAt}).length;
+ det.innerHTML="<summary>📝 오늘의 학습지<span class='fsub'>전기기사 실기 + 산업안전 실기 · 매일 15분 · 완료 "+doneDays+"/"+WORKSHEETS.length+"일</span></summary>";
+ var body=el("div","fbody");
+ body.appendChild(el("p","help","2027 제1회 실기(4/18)까지 두 과목만 파요. 공식은 보여주니 숫자만 대입하세요. 매일 새 학습지가 여기에 추가돼요."));
+ var list=el("div");body.appendChild(list);
+ WORKSHEETS.slice().reverse().forEach(function(day){renderDay(day,list)});
+ det.appendChild(body);
+ var teach=home.querySelector('details[aria-label="teach 수업"]');
+ if(teach)home.insertBefore(det,teach);else home.appendChild(det);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
