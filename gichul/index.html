@@ -64,9 +64,10 @@ function num(v){return parseFloat(String(v).replace(/,/g,"").replace(/[^0-9.\-]/
 function trapOf(q,v){var n=num(v);if(isNaN(n)||!q.traps)return null;for(var i=0;i<q.traps.length;i++){var t=q.traps[i];if(Math.abs(n-t.v)<=(t.tol||0.01))return t}return null}
 function grade(q,v){if(v==null||String(v).trim()==="")return null;
  if(q.type==="num"){var n=num(v);return !isNaN(n)&&Math.abs(n-q.ans)<=(q.tol||0.01)}
+ if(q.type==="exact"){var z=String(v).replace(/\s/g,"").toUpperCase();return q.accept.some(function(x){return x.replace(/\s/g,"").toUpperCase()===z})}
  var t=String(v).replace(/\s/g,""),hit=0;q.keys.forEach(function(g){if(g.some(function(k){return t.indexOf(k.replace(/\s/g,""))>=0}))hit++});return hit>=(q.need||q.keys.length)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)})}
+function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)}).sort(function(p,q){return p.round<q.round?1:p.round>q.round?-1:(p.no-q.no)||(p.id<q.id?-1:1)})}
 function render(){
  var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
  tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;topic="all";render()};tabs.appendChild(b)});
@@ -81,7 +82,7 @@ function render(){
   d.appendChild(el("div","meta",[q.pts?q.pts+"점":"",q.src||"",q.cnt?"출제 "+q.cnt+"회":""].filter(Boolean).map(esc).join(" · ")));
   d.appendChild(el("div","qt",esc(q.q)));
   var inp=el("div","inp"),input=document.createElement("input");input.type="text";input.inputMode=q.type==="num"?"decimal":"text";
-  input.placeholder=q.type==="num"?"답 (숫자"+(q.unit?", 단위 "+q.unit:"")+")":"답을 쉼표로 구분해 적어요";input.setAttribute("aria-label","답");
+  input.placeholder=q.type==="num"?"답 (숫자"+(q.unit?", 단위 "+q.unit:"")+")":q.type==="exact"?"답 (예: AB+C)":"답을 쉼표로 구분해 적어요";input.setAttribute("aria-label","답");
   var chk=el("button",null,"답 확인");chk.type="button";chk.style.cssText="border:2px solid var(--blue);background:var(--blueb);color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px";
   inp.appendChild(input);inp.appendChild(chk);d.appendChild(inp);
   var fb=el("div","fb"),hint=el("p","hint"),row=el("div","row"),hb=el("button",null,"막혔어요 · 힌트"),sb=el("button",null,"풀이 보기");hb.type=sb.type="button";
