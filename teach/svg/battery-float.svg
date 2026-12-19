@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" width="440" height="280" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <rect width="100%" height="100%" fill="#fff" stroke="none"/>
-<text x="220" y="20" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">부동충전 방식: 충전기가 상시부하 + 자기방전 보충</text>
-<rect x="20" y="90" width="100" height="60" rx="6" stroke-width="2"/>
-<text x="70.0" y="113.0" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">교류 전원</text>
-<text x="70.0" y="130.0" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">AC</text>
-<rect x="160" y="90" width="100" height="60" rx="6" stroke-width="2"/>
-<text x="210.0" y="113.0" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">충전기</text>
-<text x="210.0" y="130.0" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(정류기)</text>
-<polyline points="120,120 160,120" stroke-width="2"/>
-<polyline points="260,120 400,120" stroke-width="2"/>
-<polyline points="330,120 330,170" stroke-width="2"/>
-<polyline points="310,175 350,175" stroke-width="2.6"/>
-<polyline points="320,183 340,183" stroke-width="4"/>
-<polyline points="310,195 350,195" stroke-width="2.6"/>
-<polyline points="320,203 340,203" stroke-width="4"/>
-<polyline points="330,211 330,240" stroke-width="2"/>
-<text x="368" y="195" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">축전지</text>
-<polyline points="400,120 400,170" stroke-width="2"/>
-<rect x="370" y="170" width="60" height="40" rx="6" stroke-width="2"/>
-<text x="400.0" y="190.0" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">부하</text>
-<polyline points="270,105 320,105" stroke-width="2"/>
-<polygon points="320,105 311.7,108.5 311.7,101.5" fill="#111"/>
-<text x="295" y="92" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">I₂ (충전기 2차전류)</text>
-<polyline points="340,140 340,165" stroke-width="2"/>
-<polygon points="340,165 336.5,156.7 343.5,156.7" fill="#111"/>
-<text x="300" y="155" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">자기방전 보충</text>
-<polyline points="410,130 410,165" stroke-width="2"/>
-<polygon points="410,165 406.5,156.7 413.5,156.7" fill="#111"/>
-<text x="220" y="258" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">I₂ = 정격용량[Ah] ÷ 정격방전율[h] + 상시부하[W] ÷ 표준전압[V]</text>
-<text x="220" y="60" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">일시적 대전류 부하는 축전지가 맡아요</text>
+<text x="240" y="20" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">부동충전 방식: 충전기가 상시부하 + 자기방전 보충</text>
+<text x="240" y="56" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">일시적 대전류 부하는 축전지가 맡아요</text>
+<rect x="20" y="100" width="90" height="56" rx="6" stroke-width="2"/>
+<text x="65.0" y="121.0" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">교류 전원</text>
+<text x="65.0" y="138.0" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">AC</text>
+<rect x="140" y="100" width="100" height="56" rx="6" stroke-width="2"/>
+<text x="190.0" y="121.0" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">충전기</text>
+<text x="190.0" y="138.0" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(정류기)</text>
+<polyline points="110,128 140,128" stroke-width="2"/>
+<polyline points="240,128 420,128" stroke-width="2"/>
+<polyline points="250,112 292,112" stroke-width="2"/>
+<polygon points="292,112 283.7,115.5 283.7,108.5" fill="#111"/>
+<text x="271" y="94" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">I₂ (충전기 2차전류)</text>
+<polyline points="300,128 300,180" stroke-width="2"/>
+<polyline points="280,180 320,180" stroke-width="2.6"/>
+<polyline points="290,188 310,188" stroke-width="4"/>
+<polyline points="280,200 320,200" stroke-width="2.6"/>
+<polyline points="290,208 310,208" stroke-width="4"/>
+<polyline points="300,216 300,248" stroke-width="2"/>
+<text x="272" y="196" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">축전지</text>
+<polyline points="312,140 312,172" stroke-width="2"/>
+<polygon points="312,172 308.5,163.7 315.5,163.7" fill="#111"/>
+<text x="320" y="156" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">자기방전 보충</text>
+<polyline points="420,128 420,190" stroke-width="2"/>
+<rect x="388" y="190" width="64" height="40" rx="6" stroke-width="2"/>
+<text x="420.0" y="210.0" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">부하</text>
+<polyline points="434,138 434,182" stroke-width="2"/>
+<polygon points="434,182 430.5,173.7 437.5,173.7" fill="#111"/>
+<text x="240" y="278" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">I₂ = 정격용량[Ah] ÷ 정격방전율[h] + 상시부하[W] ÷ 표준전압[V]</text>
 </svg>
