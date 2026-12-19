@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 140" width="330" height="140" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="30" y="60" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">ON</text>
+<polyline points="36,60 92,60"/>
+<polyline points="250,80 250,20"/>
+<polyline points="250,20 70,20"/>
+<polyline points="70,20 70,44"/>
+<polyline points="70,44 92,44"/>
+<polyline points="88,37 91.5,37.1 94.9,37.3 98.1,37.7 101.2,38.3 104.1,39 106.9,39.8 109.5,40.7 112,41.7 114.3,42.8 116.5,44 118.5,45.2 120.3,46.5 122,47.8 123.5,49.2 124.8,50.6 126,52 126,52 124.8,53.4 123.5,54.8 122,56.2 120.3,57.5 118.5,58.8 116.5,60 114.3,61.2 112,62.3 109.5,63.3 106.9,64.2 104.1,65 101.2,65.7 98.1,66.3 94.9,66.7 91.5,66.9 88,67 89.6,65.3 90.9,63.4 92,61.3 92.9,59.1 93.5,56.8 93.9,54.4 94,52 93.9,49.6 93.5,47.2 92.9,44.9 92,42.7 90.9,40.6 89.6,38.7 88,37"/>
+<polyline points="126,52 170,52"/>
+<polyline points="170,52 170,64"/>
+<polyline points="170,64 184,64"/>
+<text x="30" y="110" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">OFF</text>
+<polyline points="36,110 90,110"/>
+<polygon points="90,101 112,110 90,119"/>
+<circle cx="115.5" cy="110" r="3.5"/>
+<polyline points="119,110 170,110"/>
+<polyline points="170,110 170,96"/>
+<polyline points="170,96 184,96"/>
+<polyline points="202,60 184,60 184,100 202,100 202,100 204.9,99.8 207.7,99.3 210.4,98.5 213,97.3 215.4,95.9 217.6,94.1 219.5,92.2 221.1,90 222.3,87.7 223.3,85.2 223.8,82.6 224,80 223.8,77.4 223.3,74.8 222.3,72.3 221.1,70 219.5,67.8 217.6,65.9 215.4,64.1 213,62.7 210.4,61.5 207.7,60.7 204.9,60.2 202,60"/>
+<polyline points="224,80 290,80"/>
+<circle cx="250" cy="80" r="3" fill="#000" stroke="none"/>
+<text x="298" y="80" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="250,80 250,120"/>
+<polyline points="250,120 290,120"/>
+<text x="298" y="120" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">출력</text>
+</svg>

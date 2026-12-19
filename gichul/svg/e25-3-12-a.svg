@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" width="440" height="280" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="40" y="12" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polyline points="40,22 40,268"/>
+<text x="60" y="12" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="60,22 60,268"/>
+<text x="80" y="12" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">C</text>
+<polyline points="80,22 80,268"/>
+<circle cx="40" cy="36" r="3" fill="#000" stroke="none"/>
+<polyline points="40,36 120,36"/>
+<polygon points="120,29 138,36 120,43"/>
+<circle cx="141.5" cy="36" r="3.5"/>
+<polyline points="145,36 180,36"/>
+<polyline points="180,36 180,268"/>
+<text x="185" y="28" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">A'</text>
+<circle cx="60" cy="56" r="3" fill="#000" stroke="none"/>
+<polyline points="60,56 120,56"/>
+<polygon points="120,49 138,56 120,63"/>
+<circle cx="141.5" cy="56" r="3.5"/>
+<polyline points="145,56 196,56"/>
+<polyline points="196,56 196,268"/>
+<text x="201" y="48" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">B'</text>
+<circle cx="80" cy="76" r="3" fill="#000" stroke="none"/>
+<polyline points="80,76 120,76"/>
+<polygon points="120,69 138,76 120,83"/>
+<circle cx="141.5" cy="76" r="3.5"/>
+<polyline points="145,76 212,76"/>
+<polyline points="212,76 212,268"/>
+<text x="217" y="68" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">C'</text>
+<circle cx="40" cy="113" r="3" fill="#000" stroke="none"/>
+<polyline points="40,113 262,113"/>
+<circle cx="60" cy="125" r="3" fill="#000" stroke="none"/>
+<polyline points="60,125 262,125"/>
+<circle cx="80" cy="137" r="3" fill="#000" stroke="none"/>
+<polyline points="80,137 262,137"/>
+<polyline points="258,107 261.7,107.1 265.2,107.4 268.6,107.9 271.8,108.5 274.9,109.4 277.9,110.3 280.6,111.4 283.2,112.6 285.7,113.9 288,115.3 290.1,116.8 292,118.4 293.8,120 295.4,121.6 296.8,123.3 298,125 298,125 296.8,126.7 295.4,128.4 293.8,130 292,131.6 290.1,133.2 288,134.7 285.7,136.1 283.2,137.4 280.6,138.6 277.9,139.7 274.9,140.6 271.8,141.5 268.6,142.1 265.2,142.6 261.7,142.9 258,143 259.6,140.9 260.9,138.6 262,136.2 262.9,133.5 263.5,130.7 263.9,127.9 264,125 263.9,122.1 263.5,119.3 262.9,116.5 262,113.8 260.9,111.4 259.6,109.1 258,107"/>
+<circle cx="180" cy="173" r="3" fill="#000" stroke="none"/>
+<polyline points="180,173 262,173"/>
+<circle cx="196" cy="185" r="3" fill="#000" stroke="none"/>
+<polyline points="196,185 262,185"/>
+<circle cx="80" cy="197" r="3" fill="#000" stroke="none"/>
+<polyline points="80,197 262,197"/>
+<polyline points="258,167 261.7,167.1 265.2,167.4 268.6,167.9 271.8,168.5 274.9,169.4 277.9,170.3 280.6,171.4 283.2,172.6 285.7,173.9 288,175.3 290.1,176.8 292,178.4 293.8,180 295.4,181.6 296.8,183.3 298,185 298,185 296.8,186.7 295.4,188.4 293.8,190 292,191.6 290.1,193.2 288,194.7 285.7,196.1 283.2,197.4 280.6,198.6 277.9,199.7 274.9,200.6 271.8,201.5 268.6,202.1 265.2,202.6 261.7,202.9 258,203 259.6,200.9 260.9,198.6 262,196.2 262.9,193.5 263.5,190.7 263.9,187.9 264,185 263.9,182.1 263.5,179.3 262.9,176.5 262,173.8 260.9,171.4 259.6,169.1 258,167"/>
+<circle cx="180" cy="233" r="3" fill="#000" stroke="none"/>
+<polyline points="180,233 262,233"/>
+<circle cx="60" cy="245" r="3" fill="#000" stroke="none"/>
+<polyline points="60,245 262,245"/>
+<circle cx="212" cy="257" r="3" fill="#000" stroke="none"/>
+<polyline points="212,257 262,257"/>
+<polyline points="258,227 261.7,227.1 265.2,227.4 268.6,227.9 271.8,228.5 274.9,229.4 277.9,230.3 280.6,231.4 283.2,232.6 285.7,233.9 288,235.3 290.1,236.8 292,238.4 293.8,240 295.4,241.6 296.8,243.3 298,245 298,245 296.8,246.7 295.4,248.4 293.8,250 292,251.6 290.1,253.2 288,254.7 285.7,256.1 283.2,257.4 280.6,258.6 277.9,259.7 274.9,260.6 271.8,261.5 268.6,262.1 265.2,262.6 261.7,262.9 258,263 259.6,260.9 260.9,258.6 262,256.2 262.9,253.5 263.5,250.7 263.9,247.9 264,245 263.9,242.1 263.5,239.3 262.9,236.5 262,233.8 260.9,231.4 259.6,229.1 258,227"/>
+<polyline points="298,125 330,125"/>
+<polyline points="330,125 330,171"/>
+<polyline points="330,171 350,171"/>
+<polyline points="298,185 350,185"/>
+<polyline points="298,245 330,245"/>
+<polyline points="330,245 330,199"/>
+<polyline points="330,199 350,199"/>
+<polyline points="368,165 350,165 350,205 368,205 368,205 370.9,204.8 373.7,204.3 376.4,203.5 379,202.3 381.4,200.9 383.6,199.1 385.5,197.2 387.1,195 388.3,192.7 389.3,190.2 389.8,187.6 390,185 389.8,182.4 389.3,179.8 388.3,177.3 387.1,175 385.5,172.8 383.6,170.9 381.4,169.1 379,167.7 376.4,166.5 373.7,165.7 370.9,165.2 368,165"/>
+<polyline points="390,185 420,185"/>
+<text x="428" y="185" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">Y</text>
+</svg>
