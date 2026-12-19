@@ -428,10 +428,10 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     var msg=$("#rs-msg");msg.textContent="가져오는 중… (사진이 많아 잠깐 걸려요)";
     f.text().then(function(t){var d=JSON.parse(t);if(!d||d.app!=="dandab-restore")throw 0;
       var imgs=d.imgs||{};delete d.imgs;
-      return tx("kv","readwrite",function(st){st.put({e:d.e,s:d.s,x:d.x,at:Date.now()},"bank")}).then(function(){
+      return (d.e?tx("kv","readwrite",function(st){st.put({e:d.e,s:d.s,x:d.x,at:Date.now()},"bank")}):Promise.resolve()).then(function(){
         return tx("img","readwrite",function(st){Object.keys(imgs).forEach(function(k){st.put(dataURLBlob(imgs[k]),k)})});
       }).then(function(){if(d.prog&&d.prog.st){mergeIn(d.prog);fix();save()}return boot()}).then(function(){msg.textContent="복원 데이터를 가져왔어요. 사진 "+Object.keys(imgs).length+"장";toast("복원 데이터를 가져왔어요")});
-    }).catch(function(){msg.textContent="복원 데이터 파일이 아니에요. '씨캣복원-데이터.json' 파일을 골라 주세요."});
+    }).catch(function(){msg.textContent="복원 데이터 파일이 아니에요. '씨캣복원-데이터.json'이나 '씨캣복원-사진.json' 파일을 골라 주세요."});
   }
   $("#rs-file").onchange=function(){var f=this.files&&this.files[0];this.value="";if(f)importFile(f)};
   $("#rs-file2").onchange=function(){var f=this.files&&this.files[0];this.value="";if(f)importFile(f)};
