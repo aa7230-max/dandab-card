@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" width="460" height="210" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="230" y="16" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">방독마스크 정화통(흡수관) 외부 표시 색</text>
+<polygon points="20,36 60,36 60,60 20,60" fill="#8B5A2B"/>
+<text x="72" y="48" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">갈색</text>
+<text x="170" y="48" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">유기화합물용</text>
+<polygon points="20,70 60,70 60,94 20,94" fill="#9E9E9E"/>
+<text x="72" y="82" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">회색</text>
+<text x="170" y="82" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">할로겐용 · 황화수소용 · 시안화수소용</text>
+<polygon points="20,104 60,104 60,128 20,128" fill="#F2D024"/>
+<text x="72" y="116" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">노란색</text>
+<text x="170" y="116" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">아황산용</text>
+<polygon points="20,138 60,138 60,162 20,162" fill="#3E8E41"/>
+<text x="72" y="150" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">녹색</text>
+<text x="170" y="150" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">암모니아용</text>
+<polygon points="20,172 60,172 60,196 20,196" fill="#FFFFFF"/>
+<text x="72" y="184" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">백색 + 해당 색</text>
+<text x="170" y="184" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">복합용 · 겸용</text>
+</svg>

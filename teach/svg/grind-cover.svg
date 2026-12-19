@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" width="520" height="230" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<circle cx="90" cy="120" r="50"/>
+<circle cx="90" cy="120" r="6"/>
+<polyline points="36.8,92.3 34.2,97.9 32.3,103.7 30.9,109.7 30.1,115.8 30,122 30.5,128.1 31.7,134.1 33.4,140 35.8,145.7 38.7,151.1 42.2,156.2 46.1,160.9 50.5,165.2 55.4,169 60.6,172.3 66.1,175 71.8,177.2 77.8,178.7 83.9,179.7 90,180 96.1,179.7 102.2,178.7 108.2,177.2 113.9,175 119.4,172.3 124.6,169 129.5,165.2 133.9,160.9 137.8,156.2 141.3,151.1 144.2,145.7 146.6,140 148.3,134.1 149.5,128.1 150,122 149.9,115.8 149.1,109.7 147.7,103.7 145.8,97.9 143.2,92.3" stroke-width="3"/>
+<polyline points="90,120 153.9,86.8" stroke-dasharray="5 4"/>
+<polyline points="90,120 26.1,86.8" stroke-dasharray="5 4"/>
+<polyline points="113.1,108 110.5,104 107.3,100.6 103.5,97.8 99.2,95.7 94.7,94.4 90,94 85.3,94.4 80.8,95.7 76.5,97.8 72.7,100.6 69.5,104 66.9,108"/>
+<text x="90" y="76" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">125°</text>
+<text x="90" y="215" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">탁상용 연삭기</text>
+<text x="90" y="200" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(덮개 노출각 125° 이내)</text>
+<circle cx="260" cy="120" r="50"/>
+<circle cx="260" cy="120" r="6"/>
+<polyline points="200,120 200.2,124.7 200.7,129.4 201.7,134 202.9,138.5 204.6,143 206.5,147.2 208.8,151.3 211.5,155.3 214.4,159 217.6,162.4 221,165.6 224.7,168.5 228.7,171.2 232.8,173.5 237,175.4 241.5,177.1 246,178.3 250.6,179.3 255.3,179.8 260,180 264.7,179.8 269.4,179.3 274,178.3 278.5,177.1 283,175.4 287.2,173.5 291.3,171.2 295.3,168.5 299,165.6 302.4,162.4 305.6,159 308.5,155.3 311.2,151.3 313.5,147.2 315.4,143 317.1,138.5 318.3,134 319.3,129.4 319.8,124.7 320,120" stroke-width="3"/>
+<polyline points="260,120 332,120" stroke-dasharray="5 4"/>
+<polyline points="260,120 188,120" stroke-dasharray="5 4"/>
+<polyline points="286,120 285.1,113.3 282.5,107 278.4,101.6 273,97.5 266.7,94.9 260,94 253.3,94.9 247,97.5 241.6,101.6 237.5,107 234.9,113.3 234,120"/>
+<text x="260" y="76" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">180°</text>
+<text x="260" y="215" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">휴대용·원통 연삭기</text>
+<text x="260" y="200" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(180° 이내)</text>
+<circle cx="430" cy="120" r="50"/>
+<circle cx="430" cy="120" r="6"/>
+<polyline points="372,104.5 370.9,109.8 370.2,115.3 370,120.8 370.3,126.3 371.2,131.7 372.5,137 374.3,142.2 376.5,147.2 379.3,152 382.4,156.5 385.9,160.7 389.9,164.6 394.1,168.1 398.7,171.2 403.5,173.8 408.5,176 413.7,177.7 419.1,179 424.5,179.7 430,180 435.5,179.7 440.9,179 446.3,177.7 451.5,176 456.5,173.8 461.3,171.2 465.9,168.1 470.1,164.6 474.1,160.7 477.6,156.5 480.7,152 483.5,147.2 485.7,142.2 487.5,137 488.8,131.7 489.7,126.3 490,120.8 489.8,115.3 489.1,109.8 488,104.5" stroke-width="3"/>
+<polyline points="430,120 499.5,101.4" stroke-dasharray="5 4"/>
+<polyline points="430,120 360.5,101.4" stroke-dasharray="5 4"/>
+<polyline points="455.1,113.3 453.1,108 449.9,103.3 445.8,99.4 441,96.4 435.6,94.6 430,94 424.4,94.6 419,96.4 414.2,99.4 410.1,103.3 406.9,108 404.9,113.3"/>
+<text x="430" y="76" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">150°</text>
+<text x="430" y="215" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">절단기·평면 연삭기</text>
+<text x="430" y="200" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(150° 이내)</text>
+<text x="260" y="16" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">굵은 선 = 덮개 · 점선 사이 = 숫돌이 드러나는 각도</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polygon points="10,20 160,20 160,70 10,70"/>
+<text x="85" y="37" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">재해건수</text>
+<text x="85" y="54" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">근로자 수·근로시간</text>
+<polygon points="10,170 160,170 160,220 10,220"/>
+<text x="85" y="187" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">근로손실일수</text>
+<text x="85" y="204" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">사망·1~3급 7,500일</text>
+<polygon points="250,10 480,10 480,56 250,56"/>
+<text x="365" y="25" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">도수율 = 건수 ÷ 연근로시간 × 10⁶</text>
+<text x="365" y="42" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">100만 시간당 재해 건수</text>
+<polygon points="250,70 480,70 480,116 250,116"/>
+<text x="365" y="85" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">연천인율 = 재해자 수 ÷ 근로자 수 × 10³</text>
+<text x="365" y="102" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">= 도수율 × 2.4</text>
+<polygon points="250,160 480,160 480,206 250,206"/>
+<text x="365" y="175" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">강도율 = 손실일수 ÷ 연근로시간 × 10³</text>
+<text x="365" y="192" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">1,000시간당 손실일수</text>
+<polygon points="250,210 480,210 480,244 250,244"/>
+<text x="365" y="219" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">종합재해지수 = √(도수율 × 강도율)</text>
+<text x="365" y="236" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central"></text>
+<polyline points="160,40 250,33"/>
+<polyline points="160,45 250,93"/>
+<polyline points="160,195 250,183"/>
+<polyline points="480,33 492,33"/>
+<polyline points="492,33 492,227"/>
+<polyline points="492,183 480,183"/>
+<polyline points="492,227 480,227"/>
+<text x="498" y="120" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">도수율·</text>
+<text x="498" y="134" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">강도율로</text>
+</svg>
