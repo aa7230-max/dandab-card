@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polygon points="10,10 210,10 210,272 10,272" fill="#fafafa"/>
+<polygon points="10,10 210,10 210,38 10,38" fill="#e8eef7"/>
+<text x="110" y="29" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">안전인증 대상 기계</text>
+<text x="20" y="58" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 프레스</text>
+<text x="20" y="79" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 전단기·절곡기</text>
+<text x="20" y="100" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 크레인</text>
+<text x="20" y="121" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 리프트</text>
+<text x="20" y="142" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 압력용기</text>
+<text x="20" y="163" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 롤러기</text>
+<text x="20" y="184" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 사출성형기</text>
+<text x="20" y="205" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 고소작업대</text>
+<text x="20" y="226" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 곤돌라</text>
+<polygon points="220,10 420,10 420,272 220,272" fill="#fafafa"/>
+<polygon points="220,10 420,10 420,38 220,38" fill="#e8eef7"/>
+<text x="320" y="29" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">안전인증 대상 방호장치</text>
+<text x="230" y="58" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 프레스·전단기 방호장치</text>
+<text x="230" y="79" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 양중기용 과부하방지장치</text>
+<text x="230" y="100" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 보일러 압력방출용 안전밸브</text>
+<text x="230" y="121" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 압력용기 압력방출용 안전밸브</text>
+<text x="230" y="142" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 압력용기 파열판</text>
+<text x="230" y="163" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 절연용 방호구·활선작업용 기구</text>
+<text x="230" y="184" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 방폭구조 전기기계·기구</text>
+<text x="230" y="205" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 가설기자재</text>
+<text x="230" y="226" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 산업용 로봇 방호장치</text>
+<polygon points="430,10 630,10 630,272 430,272" fill="#fafafa"/>
+<polygon points="430,10 630,10 630,38 430,38" fill="#e8eef7"/>
+<text x="530" y="29" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">자율안전확인 대상 기계</text>
+<text x="440" y="58" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 연삭기·연마기(휴대형 제외)</text>
+<text x="440" y="79" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 산업용 로봇</text>
+<text x="440" y="100" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 혼합기</text>
+<text x="440" y="121" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 파쇄기·분쇄기</text>
+<text x="440" y="142" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 식품가공용 기계</text>
+<text x="440" y="163" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 컨베이어</text>
+<text x="440" y="184" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 자동차정비용 리프트</text>
+<text x="440" y="205" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 공작기계(선반·드릴·밀링 등)</text>
+<text x="440" y="226" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 고정형 목재가공용 기계</text>
+<text x="440" y="247" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">· 인쇄기</text>
+</svg>
