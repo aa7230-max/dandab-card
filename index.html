@@ -76,6 +76,7 @@ h3{margin:0;font-size:18px;font-weight:700}
 .stat.know b{color:var(--know)}.stat.dont b{color:var(--dont)}
 
 .chapters{display:flex;flex-direction:column;gap:8px}
+.gtoggle{grid-column:1/-1}
 .chap{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;
   background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0}
 .chap .box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--muted);display:grid;place-items:center}
@@ -2032,7 +2033,7 @@ details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:1
   }
   function applyEdit(c){
     var e=S.edits[c.id];if(!e)return c;
-    return {id:c.id,ch:c.ch,fig:c.fig,figq:c.figq,imp:c.imp,tbl:c.tbl||null,q:e.q||c.q,a:(e.a&&e.a.length)?e.a:c.a,exp:typeof e.exp==="string"?e.exp:(c.exp||""),
+    return {id:c.id,ch:c.ch,yr:c.yr,fig:c.fig,figq:c.figq,imp:c.imp,tbl:c.tbl||null,q:e.q||c.q,a:(e.a&&e.a.length)?e.a:c.a,exp:typeof e.exp==="string"?e.exp:(c.exp||""),
       memo:typeof e.memo==="string"?e.memo:(c.memo||""),hidden:!!e.hidden,edited:!!(e.q||e.a||typeof e.exp==="string"||typeof e.memo==="string")};
   }
   function notHidden(c){return !c.hidden}
@@ -2091,7 +2092,11 @@ details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:1
     return S.user[sid];
   }
   function isSel(sid,ch){var m=S.prefs.sel[sid];return !(m&&m[ch])}
+  /* a card can also be grouped by exam year (card.yr = ["2024","2019"]); virtual chapter ids look like "yr:2024" */
+  function inCh(c,chId){if(!chId)return true;if(chId.slice(0,3)==="yr:")return (c.yr||[]).indexOf(chId.slice(3))>-1;return c.ch===chId}
+  function yearsOf(s){var m={};s.cards.forEach(function(c){(c.yr||[]).forEach(function(y){m[y]=1})});return Object.keys(m).sort(function(a,b){return b.localeCompare(a)})}
   function chapterInfo(s,chId){
+    if(chId&&chId.slice(0,3)==="yr:")return {name:chId.slice(3)+"년",k:"k"+(+chId.slice(-1)%6)};
     var i;for(i=0;i<s.chapters.length;i++)if(s.chapters[i].id===chId)return {name:s.chapters[i].name,k:"k"+(i%6)};
     return {name:"",k:"k2"};
   }
@@ -2359,9 +2364,17 @@ details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:1
 
     var box=$("#chapters");box.textContent="";
     if(!s.chapters.length)box.appendChild(h("p",{class:"empty"},"아직 문제가 없어요. ⚙ 문제 만들기에서 자료를 올리거나 직접 입력하세요."));
-    s.chapters.forEach(function(ch,i){
+    var yrs=yearsOf(s),byYr=yrs.length&&S.prefs.groupYr&&S.prefs.groupYr[s.id];
+    if(yrs.length){
+      var gt=h("div",{class:"seg gtoggle",role:"group","aria-label":"차시 나누는 방법"});
+      [["주제별",false],["연도별",true]].forEach(function(o){
+        gt.appendChild(h("button",{type:"button","aria-pressed":String(!!byYr===o[1]),onclick:function(){S.prefs.groupYr=S.prefs.groupYr||{};S.prefs.groupYr[s.id]=o[1];saveLocal();renderHome()}},o[0]));
+      });
+      box.appendChild(gt);
+    }
+    (byYr?yrs.map(function(y){return {id:"yr:"+y,name:y+"년"}}):s.chapters).forEach(function(ch,i){
       var tot=0,kn=0;
-      s.cards.forEach(function(c){if(c.ch===ch.id){tot++;if(S.status[c.id]==="know")kn++}});
+      s.cards.forEach(function(c){if(inCh(c,ch.id)){tot++;if(S.status[c.id]==="know")kn++}});
       if(!tot)return;
       box.appendChild(h("button",{type:"button",class:"chap",style:"--fc:var(--k"+(i%6)+")",onclick:function(){openSheet(ch.id)}},
         h("span",{class:"ficon","aria-hidden":"true"},"📂"),
@@ -2395,7 +2408,7 @@ details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:1
   function pool(){
     var s=cur(),sc=S.prefs.scope;
     return s.cards.filter(function(c){
-      if(SHEET.ch&&c.ch!==SHEET.ch)return false;
+      if(SHEET.ch&&!inCh(c,SHEET.ch))return false;
       if(sc==="rest")return S.status[c.id]!=="know";
       if(sc==="wrong")return !!S.marks.wrong[c.id];
       if(sc==="later")return !!S.marks.later[c.id];
@@ -4269,7 +4282,7 @@ details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:1
   function openSheet(chId){
     var s=cur(),tot=0,kn=0;
     SHEET.ch=chId;
-    s.cards.forEach(function(c){if(!chId||c.ch===chId){tot++;if(S.status[c.id]==="know")kn++}});
+    s.cards.forEach(function(c){if(inCh(c,chId)){tot++;if(S.status[c.id]==="know")kn++}});
     $("#sh-title").textContent=chId?chapterInfo(s,chId).name:"전체 풀기";
     $("#sh-sub").textContent=curFolder().name+" › "+s.name;
     $("#sh-info").textContent=tot+"문제 · 외움 "+kn+" · 안 외움 "+(tot-kn);
