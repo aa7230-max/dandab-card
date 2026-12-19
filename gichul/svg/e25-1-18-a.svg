@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="300" y="20" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">피상전력 500 kVA 일정: Q를 150 kVar 줄이면</text>
+<polyline points="129.9,69.2 137.8,71.5 145.7,74 153.5,76.7 161.1,79.7 168.7,82.9 176.2,86.3 183.6,90 190.9,93.9 198,98 205.1,102.3 212,106.8 218.7,111.6 225.3,116.5 231.7,121.7 238,127 244.1,132.5 250.1,138.2 255.9,144.1 261.4,150.2 266.8,156.4 272,162.8 277,169.4 281.8,176.1 286.4,182.9 290.8,189.9 295,197 298.9,204.3 302.7,211.6 306.2,219.1 309.4,226.7 312.5,234.3 315.3,242.1 317.9,249.9 320.2,257.8 322.3,265.8 324.1,273.9 325.7,282 327,290.1 328.1,298.3 329,306.5" stroke-width="1.1" stroke-dasharray="5 4"/>
+<polyline points="60,330 360,330" stroke-width="1.2"/>
+<polygon points="360,330 351.5,333.1 351.5,326.9" stroke-width="1" fill="#111"/>
+<text x="366" y="330" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">P</text>
+<polyline points="60,330 276,168" stroke-width="1.8"/>
+<polygon points="276,168 271.1,175.5 267.4,170.6" stroke-width="1" fill="#111"/>
+<polyline points="276,330 276,168" stroke-width="1.8"/>
+<polyline points="60,330 317.6,249" stroke-width="2.6"/>
+<polygon points="317.6,249 310.4,254.5 308.6,248.6" stroke-width="1" fill="#111"/>
+<polyline points="317.6,330 317.6,249" stroke-width="2.6"/>
+<polyline points="96.8,302.4 97.5,303.4 98.2,304.4 98.9,305.4 99.5,306.5 100.2,307.6 100.7,308.7 101.3,309.8 101.8,310.9 102.3,312 102.8,313.1 103.2,314.3 103.6,315.5 104,316.6 104.4,317.8 104.7,319 104.9,320.2 105.2,321.4 105.4,322.6 105.6,323.9 105.7,325.1 105.9,326.3 105.9,327.5 106,328.8 106,330"/>
+<polyline points="136.3,306 136.6,307 136.9,307.9 137.2,308.9 137.4,309.9 137.7,310.9 137.9,311.9 138.1,312.9 138.4,313.9 138.6,314.9 138.7,315.9 138.9,316.9 139.1,317.9 139.2,318.9 139.4,319.9 139.5,320.9 139.6,321.9 139.7,322.9 139.8,323.9 139.8,324.9 139.9,325.9 139.9,327 140,328 140,329 140,330"/>
+<text x="109.6" y="300" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">θ₁</text>
+<text x="154.9" y="315.4" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">θ₂</text>
+<text x="158.4" y="236.2" font-size="13" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">S = 500 kVA</text>
+<text x="180.1" y="306.9" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">S = 500</text>
+<text x="270" y="240.9" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">Q₁ = 300</text>
+<text x="311.6" y="305.7" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">Q₂ = 150</text>
+<text x="273" y="346" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">P₁ = 400</text>
+<text x="320.6" y="346" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">P₂ = 476.97</text>
+<polyline points="276,168 407.6,168" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline points="317.6,249 407.6,249" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline points="407.6,208.5 407.6,169"/>
+<polygon points="407.6,169 410,175.6 405.2,175.6" stroke-width="1" fill="#111"/>
+<polyline points="407.6,208.5 407.6,248"/>
+<polygon points="407.6,248 405.2,241.4 410,241.4" stroke-width="1" fill="#111"/>
+<text x="415.6" y="199.5" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">Qc = 150</text>
+<text x="415.6" y="217.5" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">(콘덴서 용량)</text>
+<polyline points="296.8,370 277,370" stroke-width="1.3"/>
+<polygon points="277,370 282.6,367.9 282.6,372.1" stroke-width="1" fill="#111"/>
+<polyline points="296.8,370 316.6,370" stroke-width="1.3"/>
+<polygon points="316.6,370 310.9,372.1 310.9,367.9" stroke-width="1" fill="#111"/>
+<polyline points="276,356 276,376" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline points="317.6,356 317.6,376" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="296.8" y="386" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">ΔP = 76.97</text>
+</svg>

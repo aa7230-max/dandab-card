@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" width="420" height="280" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="210" y="18" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">접지극 3개 사이 저항</text>
+<circle cx="80" cy="220" r="18"/>
+<text x="80" y="220" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">G₁</text>
+<circle cx="340" cy="220" r="18"/>
+<text x="340" y="220" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">G₂</text>
+<circle cx="210" cy="70" r="18"/>
+<text x="210" y="70" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">G₃</text>
+<polyline points="80,220 340,220" stroke-width="1.4"/>
+<text x="210" y="236" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R₁₂ = 30 Ω</text>
+<polyline points="340,220 210,70" stroke-width="1.4"/>
+<text x="321" y="141" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R₂₃ = 50 Ω</text>
+<polyline points="210,70 80,220" stroke-width="1.4"/>
+<text x="99" y="141" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R₃₁ = 40 Ω</text>
+<text x="210" y="262" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R₃ = (R₂₃ + R₃₁ − R₁₂) ÷ 2 = (50 + 40 − 30) ÷ 2 = 30 Ω</text>
+</svg>
