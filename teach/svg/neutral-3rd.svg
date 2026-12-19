@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" width="460" height="280" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="230" y="18" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">3상 4선식 중성선 전류</text>
+<polyline points="120,150 219.0,150.0" stroke-width="2"/>
+<polygon points="219.0,150.0 210.7,153.5 210.7,146.5" fill="#111"/>
+<text x="235.0" y="150.0" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Ia</text>
+<polyline points="120,150 84.3,211.9" stroke-width="2"/>
+<polygon points="84.3,211.9 85.4,203.0 91.5,206.5" fill="#111"/>
+<text x="76.3" y="225.8" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Ib</text>
+<polyline points="120,150 78.8,78.6" stroke-width="2"/>
+<polygon points="78.8,78.6 86.0,84.0 79.9,87.5" fill="#111"/>
+<text x="70.8" y="64.7" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Ic</text>
+<text x="120" y="262" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">불평형: In = Ia + Ib + Ic (벡터합)</text>
+<text x="345" y="60" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">제3고조파는 세 상이 같은 위상</text>
+<polyline points="250,95 320,95" stroke-width="2"/>
+<polygon points="320,95 311.7,98.5 311.7,91.5" fill="#111"/>
+<text x="334" y="95" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">I₃</text>
+<polyline points="250,125 320,125" stroke-width="2"/>
+<polygon points="320,125 311.7,128.5 311.7,121.5" fill="#111"/>
+<text x="334" y="125" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">I₃</text>
+<polyline points="250,155 320,155" stroke-width="2"/>
+<polygon points="320,155 311.7,158.5 311.7,151.5" fill="#111"/>
+<text x="334" y="155" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">I₃</text>
+<polyline points="360,90 368,90 368,160 360,160" stroke-width="1.6"/>
+<polyline points="375,125 440,125" stroke-width="2.6"/>
+<polygon points="440,125 431.7,128.5 431.7,121.5" fill="#111"/>
+<text x="410" y="108" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">In = 3 × I₃</text>
+<text x="345" y="200" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">평형이면 기본파는 0이 되고</text>
+<text x="345" y="218" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">3고조파만 세 배로 쌓여요</text>
+</svg>

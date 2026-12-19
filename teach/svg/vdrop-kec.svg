@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" width="440" height="230" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="220" y="20" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">KEC 232.3.9 수용가 설비의 전압강하 [%]</text>
+<rect x="30" y="40" width="220" height="40" stroke-width="1.6" fill="#eee"/>
+<text x="140.0" y="60.0" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">설비의 유형</text>
+<rect x="250" y="40" width="90" height="40" stroke-width="1.6" fill="#eee"/>
+<text x="295.0" y="60.0" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">조명</text>
+<rect x="340" y="40" width="90" height="40" stroke-width="1.6" fill="#eee"/>
+<text x="385.0" y="60.0" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">기타</text>
+<rect x="30" y="80" width="220" height="40" stroke-width="1.6"/>
+<text x="140.0" y="100.0" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">A  저압으로 수전</text>
+<rect x="250" y="80" width="90" height="40" stroke-width="1.6"/>
+<text x="295.0" y="100.0" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">3</text>
+<rect x="340" y="80" width="90" height="40" stroke-width="1.6"/>
+<text x="385.0" y="100.0" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">5</text>
+<rect x="30" y="120" width="220" height="40" stroke-width="1.6"/>
+<text x="140.0" y="140.0" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">B  고압 이상으로 수전</text>
+<rect x="250" y="120" width="90" height="40" stroke-width="1.6"/>
+<text x="295.0" y="140.0" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">6</text>
+<rect x="340" y="120" width="90" height="40" stroke-width="1.6"/>
+<text x="385.0" y="140.0" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">8</text>
+<text x="220" y="180" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">외우는 법: 저압 3·5, 고압 6·8 (조명이 더 엄격)</text>
+<text x="220" y="202" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">100 m 넘는 부분은 1 m당 0.005 %씩, 최대 0.5 %까지 더 허용</text>
+</svg>
