@@ -91,8 +91,8 @@ function items(){return D.items.filter(function(x){return x.exam===exam&&(topic=
 function render(){
  var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
  tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;topic="all";render()};tabs.appendChild(b)});
- var tps=[];D.items.forEach(function(x){if(x.exam===exam&&tps.indexOf(x.topic)<0)tps.push(x.topic)});
- chips.innerHTML="";["all"].concat(tps).forEach(function(t){var b=el("button",null,t==="all"?"전체":esc(t));b.type="button";b.setAttribute("aria-pressed",t===topic);b.onclick=function(){topic=t;render()};chips.appendChild(b)});
+ var tc={};D.items.forEach(function(x){if(x.exam===exam)tc[x.topic]=(tc[x.topic]||0)+1});var tps=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
+ chips.innerHTML="";["all"].concat(tps).forEach(function(t){var b=el("button",null,t==="all"?"전체":esc(t)+" "+tc[t]);b.type="button";b.setAttribute("aria-pressed",t===topic);b.onclick=function(){topic=t;render()};chips.appendChild(b)});
  var its=items(),ok=its.filter(function(x){return st[x.id]===true}).length;
  document.getElementById("prog").textContent="맞힌 문제 "+ok+" / "+its.length;
  list.innerHTML="";
