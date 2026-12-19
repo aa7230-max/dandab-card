@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" width="540" height="280" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="60,230 478,230" stroke-width="1.8"/>
+<polygon points="470.6,233.1 478,230 470.6,226.9" fill="#111"/>
+<polyline points="60,230 60,40" stroke-width="1.8"/>
+<polygon points="63.1,47.4 60,40 56.9,47.4" fill="#111"/>
+<text x="482" y="222" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">시간[h]</text>
+<text x="52" y="36" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">전력[kW]</text>
+<polygon points="60,230 60,166 77,166 77,166 94,166 94,166 111,166 111,166 128,166 128,166 145,166 145,166 162,166 162,134 179,134 179,134 196,134 196,102 213,102 213,102 230,102 230,70 247,70 247,70 264,70 264,118 281,118 281,118 298,118 298,70 315,70 315,70 332,70 332,102 349,102 349,102 366,102 366,134 383,134 383,134 400,134 400,150 417,150 417,150 434,150 434,166 451,166 451,166 468,166 468,230" stroke-width="1.8" fill="#e6eef8"/>
+<text x="60" y="246" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">0</text>
+<text x="162" y="246" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">6</text>
+<text x="264" y="246" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">12</text>
+<text x="366" y="246" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">18</text>
+<text x="468" y="246" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">24</text>
+<polyline points="60,70 468,70" stroke-dasharray="5 4"/>
+<text x="472" y="74" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">최대 10</text>
+<polyline points="60,128.7 468,128.7" stroke-dasharray="5 4"/>
+<text x="472" y="132.7" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">평균 6.3</text>
+<text x="260" y="266" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">부하율 = 평균 ÷ 최대 × 100 = 63.3%</text>
+</svg>
