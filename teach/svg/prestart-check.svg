@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polygon points="10,14 630,14 630,42 10,42" fill="#eef2f7"/>
+<text x="70" y="33" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">기계</text>
+<text x="380" y="33" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">작업시작 전 점검사항</text>
+<text x="70" y="70" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">지게차</text>
+<text x="140" y="62" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">제동·조종장치 · 하역·유압장치 · 바퀴</text>
+<text x="140" y="80" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">전조등·후미등·방향지시기·경보장치</text>
+<text x="70" y="120" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">구내운반차</text>
+<text x="140" y="112" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">제동·조종장치 · 하역·유압장치 · 바퀴</text>
+<text x="140" y="130" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">전조등·후미등·방향지시기·경음기 · 홀더 결합상태</text>
+<text x="70" y="170" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">이동식 크레인</text>
+<text x="140" y="162" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">권과방지장치·경보장치 · 브레이크·클러치·조정장치 · 와이어로프 통로·지반상태</text>
+<text x="70" y="220" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">컨베이어</text>
+<text x="140" y="212" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">원동기·풀리 · 이탈방지장치 · 비상정지장치</text>
+<text x="140" y="230" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">원동기·회전축·기어·풀리 덮개 또는 울</text>
+<text x="70" y="270" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">프레스</text>
+<text x="140" y="262" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">클러치·브레이크 · 크랭크축 등 풀림 · 1행정1정지·급정지·비상정지</text>
+<text x="140" y="280" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">금형·고정볼트 · 방호장치</text>
+<polygon points="10,14 630,14 630,292 10,292"/>
+<polyline points="130,14 130,292"/>
+<polyline points="10,42 630,42"/>
+<polyline points="10,92 630,92"/>
+<polyline points="10,142 630,142"/>
+<polyline points="10,192 630,192"/>
+<polyline points="10,242 630,242"/>
+<text x="320" y="316" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">관리감독자가 작업 시작 전에 점검하도록 해야 하는 사항이에요</text>
+</svg>
