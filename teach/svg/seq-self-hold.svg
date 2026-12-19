@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="40,30 380,30" stroke-width="1.8"/>
+<text x="30" y="34" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">R</text>
+<polyline points="40,330 380,330" stroke-width="1.8"/>
+<text x="30" y="334" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">S</text>
+<polyline points="90,30 90,40"/>
+<polyline points="90,40 90,48.8"/>
+<circle cx="90" cy="52" r="3.2"/>
+<circle cx="90" cy="72" r="3.2"/>
+<polyline points="90,75.2 90,84"/>
+<polyline points="86.8,49 86.8,75"/>
+<polyline points="83.8,59 89.8,65"/>
+<polyline points="83.8,65 89.8,59"/>
+<text x="103.2" y="62" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">THR</text>
+<polyline points="90,84 90,92.8"/>
+<circle cx="90" cy="96" r="3.2"/>
+<circle cx="90" cy="116" r="3.2"/>
+<polyline points="90,119.2 90,128"/>
+<polyline points="86.8,93 86.8,119"/>
+<polyline points="86.8,106 79.8,106"/>
+<polyline points="79.8,103 79.8,109"/>
+<text x="99.2" y="106" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">PB-OFF</text>
+<circle cx="90" cy="128" r="3" fill="#000" stroke="none"/>
+<polyline points="90,128 160,128"/>
+<polyline points="90,128 90,136.8"/>
+<circle cx="90" cy="140" r="3.2"/>
+<circle cx="90" cy="160" r="3.2"/>
+<polyline points="90,163.2 90,172"/>
+<polyline points="96.2,137 96.2,163"/>
+<polyline points="96.2,150 103.2,150"/>
+<polyline points="103.2,147 103.2,153"/>
+<text x="102.2" y="150" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">PB-ON</text>
+<polyline points="160,128 160,136.8"/>
+<circle cx="160" cy="140" r="3.2"/>
+<circle cx="160" cy="160" r="3.2"/>
+<polyline points="160,163.2 160,172"/>
+<polyline points="166.2,137 166.2,163"/>
+<text x="176.2" y="150" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="160,172 160,186"/>
+<polyline points="90,172 90,186"/>
+<polyline points="90,186 160,186"/>
+<circle cx="90" cy="186" r="3" fill="#000" stroke="none"/>
+<polyline points="90,186 90,276"/>
+<circle cx="90" cy="288" r="12"/>
+<text x="90" y="288" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="90,300 90,330"/>
+<text x="125" y="202" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">자기유지</text>
+<polyline points="270,30 270,180"/>
+<polyline points="270,180 270,188.8"/>
+<circle cx="270" cy="192" r="3.2"/>
+<circle cx="270" cy="212" r="3.2"/>
+<polyline points="270,215.2 270,224"/>
+<polyline points="276.2,189 276.2,215"/>
+<text x="286.2" y="202" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="270,224 270,276"/>
+<circle cx="270" cy="288" r="12"/>
+<text x="270" y="288" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">RL</text>
+<polyline points="270,300 270,330"/>
+<polyline points="350,30 350,180"/>
+<polyline points="350,180 350,188.8"/>
+<circle cx="350" cy="192" r="3.2"/>
+<circle cx="350" cy="212" r="3.2"/>
+<polyline points="350,215.2 350,224"/>
+<polyline points="346.8,189 346.8,215"/>
+<text x="363.2" y="202" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="350,224 350,276"/>
+<circle cx="350" cy="288" r="12"/>
+<text x="350" y="288" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">GL</text>
+<polyline points="350,300 350,330"/>
+<circle cx="270" cy="30" r="3" fill="#000" stroke="none"/>
+<circle cx="350" cy="30" r="3" fill="#000" stroke="none"/>
+<circle cx="270" cy="330" r="3" fill="#000" stroke="none"/>
+<circle cx="350" cy="330" r="3" fill="#000" stroke="none"/>
+<circle cx="90" cy="330" r="3" fill="#000" stroke="none"/>
+</svg>

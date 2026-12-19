@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="60" y="24" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">AND</text>
+<polyline points="20,72 34,72"/>
+<polyline points="20,88 34,88"/>
+<polyline points="45.3,65 30,65 30,95 45.3,95 45.3,95 47.7,94.9 50.1,94.5 52.5,93.9 54.6,93 56.7,91.9 58.5,90.6 60.1,89.1 61.5,87.5 62.6,85.7 63.4,83.9 63.8,82 64,80 63.8,78 63.4,76.1 62.6,74.3 61.5,72.5 60.1,70.9 58.5,69.4 56.7,68.1 54.6,67 52.5,66.1 50.1,65.5 47.7,65.1 45.3,65"/>
+<polyline points="64,80 78,80"/>
+<text x="60" y="130" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X = A·B</text>
+<text x="175" y="24" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">OR</text>
+<polyline points="135,72 149,72"/>
+<polyline points="135,88 149,88"/>
+<polyline points="145,65 148.5,65.1 151.9,65.3 155.1,65.7 158.2,66.3 161.1,67 163.9,67.8 166.5,68.7 169,69.7 171.3,70.8 173.5,72 175.5,73.2 177.3,74.5 179,75.8 180.5,77.2 181.8,78.6 183,80 183,80 181.8,81.4 180.5,82.8 179,84.2 177.3,85.5 175.5,86.8 173.5,88 171.3,89.2 169,90.3 166.5,91.3 163.9,92.2 161.1,93 158.2,93.7 155.1,94.3 151.9,94.7 148.5,94.9 145,95 146.6,93.3 147.9,91.4 149,89.3 149.9,87.1 150.5,84.8 150.9,82.4 151,80 150.9,77.6 150.5,75.2 149.9,72.9 149,70.7 147.9,68.6 146.6,66.7 145,65"/>
+<polyline points="183,80 197,80"/>
+<text x="175" y="130" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X = A + B</text>
+<text x="290" y="24" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">NOT</text>
+<polyline points="250,80 268,80"/>
+<polygon points="268,71 290,80 268,89"/>
+<circle cx="293.5" cy="80" r="3.5"/>
+<polyline points="297,80 311,80"/>
+<text x="290" y="130" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X = A̅</text>
+<text x="405" y="24" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">NAND</text>
+<polyline points="365,72 379,72"/>
+<polyline points="365,88 379,88"/>
+<polyline points="390.3,65 375,65 375,95 390.3,95 390.3,95 392.7,94.9 395.1,94.5 397.5,93.9 399.7,93 401.7,91.9 403.5,90.6 405.1,89.1 406.5,87.5 407.6,85.7 408.4,83.9 408.8,82 409,80 408.8,78 408.4,76.1 407.6,74.3 406.5,72.5 405.1,70.9 403.5,69.4 401.7,68.1 399.7,67 397.5,66.1 395.1,65.5 392.7,65.1 390.3,65"/>
+<circle cx="412.5" cy="80" r="3.5"/>
+<polyline points="416,80 430,80"/>
+<text x="405" y="130" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X = <tspan text-decoration="overline">A·B</tspan></text>
+<text x="520" y="24" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">NOR</text>
+<polyline points="480,72 494,72"/>
+<polyline points="480,88 494,88"/>
+<polyline points="490,65 493.5,65.1 496.9,65.3 500.1,65.7 503.2,66.3 506.1,67 508.9,67.8 511.5,68.7 514,69.7 516.3,70.8 518.5,72 520.5,73.2 522.3,74.5 524,75.8 525.5,77.2 526.8,78.6 528,80 528,80 526.8,81.4 525.5,82.8 524,84.2 522.3,85.5 520.5,86.8 518.5,88 516.3,89.2 514,90.3 511.5,91.3 508.9,92.2 506.1,93 503.2,93.7 500.1,94.3 496.9,94.7 493.5,94.9 490,95 491.6,93.3 492.9,91.4 494,89.3 494.9,87.1 495.5,84.8 495.9,82.4 496,80 495.9,77.6 495.5,75.2 494.9,72.9 494,70.7 492.9,68.6 491.6,66.7 490,65"/>
+<circle cx="531.5" cy="80" r="3.5"/>
+<polyline points="535,80 549,80"/>
+<text x="520" y="130" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X = <tspan text-decoration="overline">A + B</tspan></text>
+<text x="300" y="172" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">NAND와 NOR는 하나만으로 모든 회로를 만들 수 있어요</text>
+</svg>
