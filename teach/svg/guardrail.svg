@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="30,220 430,220" stroke-width="2.4"/>
+<polyline points="40,220 30,232"/>
+<polyline points="80,220 70,232"/>
+<polyline points="120,220 110,232"/>
+<polyline points="160,220 150,232"/>
+<polyline points="200,220 190,232"/>
+<polyline points="240,220 230,232"/>
+<polyline points="280,220 270,232"/>
+<polyline points="320,220 310,232"/>
+<polyline points="360,220 350,232"/>
+<polyline points="400,220 390,232"/>
+<polygon points="76,60 84,60 84,220 76,220"/>
+<polygon points="376,60 384,60 384,220 376,220"/>
+<polyline points="76,70 384,70" stroke-width="3"/>
+<polyline points="76,145 384,145" stroke-width="2.4"/>
+<polygon points="76,206 384,206 384,220 76,220"/>
+<polyline points="410,73 410,217"/>
+<polyline points="407,79 410,73 413,79"/>
+<polyline points="407,211 410,217 413,211"/>
+<text x="416" y="145" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">90cm 이상</text>
+<text x="230" y="62" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">상부 난간대</text>
+<text x="230" y="137" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">중간 난간대 (상부와 바닥의 중간)</text>
+<text x="230" y="198" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">발끝막이판 10cm 이상</text>
+<text x="80" y="48" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">난간기둥</text>
+<text x="230" y="244" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">어느 방향이든 100kg 하중에 견딜 것</text>
+</svg>

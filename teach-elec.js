@@ -1,4 +1,4 @@
-/* 전기기사 실기 · 기출 분석 수업 (teach 수업 확장)
+/* 실기 기출 분석 수업: 전기기사 · 산업안전산업기사 (teach 수업 확장)
    - 주제 선정: 단답카드 실기 기출(2023년 1회~2026년 3회, 12회 224문항)을 주제별로 세어 자주 나온 순서로 골랐어요.
    - 그림: 모두 KS 기호로 새로 그린 SVG (teach/svg, gichul/svg). 교재·복원 자료 그림은 옮기지 않았어요.
    - 퀴즈 결과는 teach 수업의 복습 일정(dandab-teach-v1)에 함께 쌓여요. */
@@ -60,6 +60,63 @@ var L=[
        {q:"22.9 kV-Y 배전선로용 피뢰기 정격전압은 몇 kV인가요?",ans:18,tol:0.01,unit:"kV",why:"배전선로 18 kV, 변전소 21 kV예요."}]}
 ];
 
+var SRC_SAFE="출처: 단답카드 산업안전산업기사 실기 기출(필답형 2016년 1회~2026년 2회 33회, 작업형 2022년 1회~2026년 2회 14회) 주제 분석 · 산업안전보건기준에 관한 규칙 · 보호구 안전인증 고시. 수치는 시험 전 법령 원문과 대조하세요.";
+var S=[
+{id:"sf-stat",title:"재해율 계산(도수율·강도율)",freq:"필답형 33회 중 21회",src:SRC_SAFE,
+ why:"필답형 계산 문제의 단골이에요. 공식 4개와 근로손실일수 표만 외우면 점수가 확실해요.",
+ concept:["도수율은 '얼마나 자주', 강도율은 '얼마나 심하게' 다쳤는지를 나타내요.","연근로시간이 주어지지 않으면 1인당 1일 8시간 × 연 300일 = 2,400시간으로 계산해요.","휴업일수는 근로손실일수로 바꿀 때 300/365를 곱해요."],
+ figs:[{src:"teach/svg/accident-stats.svg",cap:"재해 통계 공식 지도",notes:["왼쪽의 재료(재해건수·손실일수)가 오른쪽 공식으로 들어가요.","도수율은 10⁶(100만 시간), 강도율은 10³(1,000시간) 기준이에요.","종합재해지수는 도수율과 강도율을 함께 써요."]}],
+ formulas:[["도수율 = 재해건수 ÷ 연근로시간 × 10⁶",""],["강도율 = 근로손실일수 ÷ 연근로시간 × 10³",""],["연천인율 = 재해자 수 ÷ 근로자 수 × 10³ = 도수율 × 2.4",""],["종합재해지수 = √(도수율 × 강도율)",""],["환산도수율 = 도수율 ÷ 10, 환산강도율 = 강도율 × 100","평생 근로시간 10만 시간 기준"],["근로손실일수 = 장해등급 일수 + 휴업일수 × 300/365",""]],
+ steps:["연근로시간 = 근로자 수 × 8 × 300 (주어지면 그 값)","사망·장해는 표의 일수, 휴업은 × 300/365로 손실일수를 더해요.","공식에 넣고 소수 둘째 자리까지 적어요."],
+ memo:[["근로손실일수","사망·1~3급 7,500일 · 4급 5,500 · 5급 4,000 · 6급 3,000 · 7급 2,200 · 8급 1,500 · 9급 1,000 · 10급 600 · 11급 400 · 12급 200 · 13급 100 · 14급 50"],["연천인율 ↔ 도수율","연천인율 = 도수율 × 2.4 (1인 연 2,400시간일 때)"],["환산","평생(10만 시간) 동안 몇 건? → 도수율 ÷ 10, 며칠 손실? → 강도율 × 100"]],
+ example:{ref:"기본 유형",q:"근로자 500명, 1일 8시간·연 300일 근무. 1년에 재해 6건(사망 1명, 휴업 73일)이 났다. 강도율은?",sol:"연근로시간 = 500 × 8 × 300 = 1,200,000시간\n손실일수 = 7,500 + 73 × 300/365 = 7,560일\n강도율 = 7,560 ÷ 1,200,000 × 10³ = 6.3"},
+ quiz:[{q:"근로자 500명(1일 8시간·연 300일), 1년 재해 6건이면 도수율은?",ans:5,tol:0.01,why:"6 ÷ 1,200,000 × 10⁶ = 5"},
+       {q:"도수율이 5일 때 연천인율은?",ans:12,tol:0.01,why:"5 × 2.4 = 12"},
+       {q:"도수율 5, 강도율 6.3일 때 종합재해지수는?",ans:5.61,tol:0.01,why:"√(5 × 6.3) = 5.61"},
+       {q:"신체장해 등급 3급의 근로손실일수는?",opts:["7,500일","5,500일","4,000일","3,000일"],a:0,why:"사망과 1~3급은 모두 7,500일이에요."}]},
+
+{id:"sf-guard",title:"기계 방호장치(프레스·롤러·연삭기·둥근톱)",freq:"필답형 33회 중 28회 · 작업형 14회 중 14회",src:SRC_SAFE,
+ why:"작업형 동영상에서 매회 나오고, 필답형에서는 안전거리·급정지거리 계산과 종류 쓰기로 나와요.",
+ concept:["방호장치는 위험점(협착점·끼임점·절단점·물림점·회전말림점·접선물림점)에 손이 닿지 않게 하거나, 닿기 전에 멈추게 해요.","프레스는 손이 들어가면 멈추거나(광전자식), 두 손을 쓰게 하거나(양수조작식), 손을 밀어내요(손쳐내기식·수인식).","연삭기는 숫돌 파괴에 대비해 덮개로 감싸고, 드러나는 각도를 제한해요."],
+ figs:[{src:"teach/svg/grind-cover.svg",cap:"연삭기 덮개의 노출 각도",notes:["굵은 선이 덮개, 점선 사이가 숫돌이 드러나는 부분이에요.","탁상용 125° 이내(숫돌 상부를 쓸 때 60° 이내), 휴대용·원통 180° 이내, 절단기·평면 150° 이내"]}],
+ formulas:[["광전자식 안전거리 D(mm) = 1.6 × (Tl + Ts)(ms)","Tl: 손이 광선을 막고 급정지기구가 작동할 때까지, Ts: 슬라이드가 멈출 때까지"],["양수조작식 D(mm) = 1.6 × Tm(ms)","Tm: 손을 떼고 슬라이드가 하사점에 닿을 때까지"],["롤러 급정지거리: 표면속도 30 m/min 미만 → 원주의 1/3 이내, 30 이상 → 1/2.5 이내","원주 = π × 지름"],["롤러 표면속도 V = π D N ÷ 1,000 (m/min)","D: 지름 mm, N: rpm"]],
+ steps:["롤러 표면속도를 먼저 구해 30 m/min과 비교해요.","원주 = π × 지름을 구해요.","30 미만이면 ÷ 3, 이상이면 ÷ 2.5"],
+ memo:[["프레스 방호장치 5가지","가드식 · 양수조작식 · 손쳐내기식 · 수인식 · 광전자식(감응식)"],["롤러 급정지장치 조작부 위치","손조작식 밑면에서 1.8 m 이내 · 복부조작식 0.8~1.1 m · 무릎조작식 0.6 m 이내"],["연삭숫돌 시운전","작업 시작 전 1분 이상, 숫돌 교체 후 3분 이상"],["둥근톱 분할날","두께는 톱날 두께의 1.1배 이상이고 치진폭보다 작게, 톱날 후면과 12 mm 이내"]],
+ example:{ref:"기본 유형",q:"앞면 롤러 지름 300 mm, 회전수 30 rpm인 롤러기의 급정지거리는 몇 mm 이내인가?",sol:"V = π × 300 × 30 ÷ 1,000 = 28.27 m/min → 30 미만\n급정지거리 = π × 300 × 1/3 = 314.16 mm 이내"},
+ quiz:[{q:"광전자식 프레스에서 Tl = 40 ms, Ts = 60 ms일 때 안전거리[mm]는?",ans:160,tol:0.1,unit:"mm",why:"1.6 × (40 + 60) = 160 mm"},
+       {q:"지름 300 mm 롤러의 표면속도가 30 m/min 이상일 때 급정지거리[mm]는 몇 mm 이내인가요?",ans:376.99,tol:0.5,unit:"mm",why:"π × 300 ÷ 2.5 = 376.99 mm"},
+       {q:"휴대용 연삭기 덮개의 노출 각도는 몇 ° 이내인가요?",ans:180,tol:0.01,unit:"°",why:"휴대용·원통 연삭기는 180° 이내예요."},
+       {q:"연삭숫돌을 교체한 뒤 시운전 시간은?",opts:["3분 이상","1분 이상","30초 이상","5분 이상"],a:0,why:"교체 후 3분, 작업 시작 전 1분이에요."}]},
+
+{id:"sf-ppe",title:"보호구(안전모·마스크·안전대)",freq:"작업형 14회 중 14회 · 필답형 33회 중 27회",src:SRC_SAFE,
+ why:"작업형에서 가장 많이 나온 주제예요. 종류 기호, 성능시험, 등급별 여과효율, 정화통 색을 묻는 문제가 반복돼요.",
+ concept:["보호구는 위험을 없애지 못할 때 마지막으로 몸을 지키는 수단이에요.","안전모 기호의 A는 낙하·비래, B는 추락, E는 감전을 막는다는 뜻이에요.","방진마스크는 분진, 방독마스크는 가스·증기를 걸러요. 산소 18 % 미만인 곳에서는 송기마스크를 써요."],
+ figs:[{src:"teach/svg/gas-filter.svg",cap:"방독마스크 정화통 외부 표시 색",notes:["유기화합물 갈색, 할로겐·황화수소·시안화수소 회색, 아황산 노란색, 암모니아 녹색","복합용·겸용은 해당 가스 색을 모두 표시해요."]}],
+ formulas:[["방진마스크 여과효율(분리식): 특급 99.95 % · 1급 94.0 % · 2급 80.0 % 이상",""],["안면부여과식: 특급 99.0 % · 1급 94.0 % · 2급 80.0 % 이상",""],["안전모 내전압성: 교류 20 kV에서 1분 견디고 충전전류 10 mA 이하",""],["안전모 충격흡수성: 최고전달충격력 4,450 N 미만",""]],
+ steps:["기호를 글자 단위로 풀어요: A 낙하·비래, B 추락, E 감전","성능시험 6가지를 순서대로 외워요.","마스크는 '분리식/안면부여과식' 구분부터 확인해요."],
+ memo:[["안전모 종류","AB: 낙하·비래, 추락 · AE: 낙하·비래, 감전 · ABE: 낙하·비래, 추락, 감전"],["안전모 성능시험","내관통성 · 충격흡수성 · 내전압성 · 내수성 · 난연성 · 턱끈풀림"],["내관통성","AE·ABE 9.5 mm 이하, AB 11.1 mm 이하 관통"],["내수성·난연성","질량증가율 1 % 미만 · 불꽃을 내며 5초 이상 타지 않을 것"],["안전대 종류","벨트식·안전그네식 / 1개걸이용·U자걸이용·추락방지대·안전블록(뒤의 둘은 안전그네식만)"],["귀마개·귀덮개","EP-1: 저음부터 고음까지, EP-2: 주로 고음, EM: 귀덮개"]],
+ example:{ref:"작업형 유형",q:"감전 위험이 있는 전기 작업에 쓸 안전모 종류 두 가지와, 내전압성 시험 기준을 쓰시오.",sol:"종류: AE, ABE\n내전압성: 교류 20 kV에서 1분간 견디고 충전전류가 10 mA 이하"},
+ quiz:[{q:"안전모 기호 AE가 막는 위험은?",opts:["낙하·비래와 감전","낙하·비래와 추락","추락과 감전","낙하·비래만"],a:0,why:"A 낙하·비래, E 감전이에요."},
+       {q:"분리식 특급 방진마스크의 여과효율은 몇 % 이상인가요?",ans:99.95,tol:0.001,unit:"%",why:"특급 99.95 %, 1급 94.0 %, 2급 80.0 %"},
+       {q:"유기화합물용 방독마스크 정화통의 색은?",opts:["갈색","회색","노란색","녹색"],a:0,why:"회색은 할로겐·황화수소·시안화수소, 노란색은 아황산, 녹색은 암모니아예요."},
+       {q:"안전모 내전압성 시험 전압은 교류 몇 kV인가요?",ans:20,tol:0.01,unit:"kV",why:"20 kV에서 1분간 견디고 충전전류 10 mA 이하"}]},
+
+{id:"sf-scaf",title:"비계 · 작업발판 · 추락방지",freq:"필답형 33회 중 22회 · 작업형 14회 중 13회",src:SRC_SAFE,
+ why:"강관비계 간격, 작업발판 폭, 안전난간 치수, 추락방호망 기준이 숫자 빈칸으로 자주 나와요.",
+ concept:["높이 2 m 이상에서 추락 위험이 있으면 작업발판을 설치하고, 곤란하면 추락방호망을 치고 안전대를 쓰게 해요.","비계는 기둥·띠장·장선·가새와 벽이음으로 무너지지 않게 버텨요.","안전난간은 상부 난간대·중간 난간대·발끝막이판·난간기둥으로 이뤄져요."],
+ figs:[{src:"teach/svg/guardrail.svg",cap:"안전난간의 구조와 치수",notes:["상부 난간대는 바닥에서 90 cm 이상이에요.","120 cm 이하로 설치하면 중간 난간대를 상부와 바닥의 중간에 1단, 120 cm를 넘으면 2단 이상을 60 cm 이하 간격으로 달아요.","발끝막이판은 바닥에서 10 cm 이상, 난간은 어느 방향이든 100 kg 하중에 견뎌야 해요."]}],
+ formulas:[["강관비계 기둥 간격: 띠장 방향 1.85 m 이하, 장선 방향 1.5 m 이하",""],["띠장 간격 2.0 m 이하",""],["비계기둥 간 적재하중 400 kg 이하",""],["벽이음: 단관비계 수직 5 m·수평 5 m, 틀비계 수직 6 m·수평 8 m 이하",""],["작업발판: 폭 40 cm 이상, 발판 사이 틈 3 cm 이하",""]],
+ steps:["문제가 묻는 대상이 단관비계인지 틀비계인지부터 확인해요.","간격(m)·폭(cm)·하중(kg) 단위를 문제와 맞춰요.","'이상/이하'를 꼭 붙여 적어요."],
+ memo:[["2본 강관","비계기둥 제일 윗부분부터 31 m 되는 지점 밑부분은 2개의 강관으로 묶어 세워요"],["추락방호망","작업면에서 망까지 수직거리 10 m 이하 · 망의 처짐은 짧은 변 길이의 12 % 이상 · 벽면에서 3 m 이상 내밀기"],["개구부","덮개 · 안전난간 · 울타리를 설치하고 '개구부 주의' 표지"],["안전난간 하중","가장 취약한 지점에서 어느 방향이든 100 kg 이상 견딜 것"]],
+ example:{ref:"필답형 유형",q:"강관비계 비계기둥의 간격은 띠장 방향으로 ( ① ) m 이하, 장선 방향으로 ( ② ) m 이하로 할 것.",sol:"① 1.85 ② 1.5"},
+ quiz:[{q:"강관비계 기둥 간격은 띠장 방향으로 몇 m 이하인가요?",ans:1.85,tol:0.001,unit:"m",why:"띠장 방향 1.85 m, 장선 방향 1.5 m 이하"},
+       {q:"높이 2 m 이상 작업발판의 폭은 몇 cm 이상인가요?",ans:40,tol:0.01,unit:"cm",why:"폭 40 cm 이상, 틈 3 cm 이하"},
+       {q:"안전난간 발끝막이판의 높이는 바닥에서 몇 cm 이상인가요?",ans:10,tol:0.01,unit:"cm",why:"10 cm 이상"},
+       {q:"틀비계 벽이음 간격으로 맞는 것은?",opts:["수직 6 m · 수평 8 m 이하","수직 5 m · 수평 5 m 이하","수직 8 m · 수평 6 m 이하","수직 4 m · 수평 4 m 이하"],a:0,why:"단관비계는 5 m·5 m, 틀비계는 6 m·8 m 이하예요."}]}
+];
+var G=[{name:"⚡ 전기기사 실기",sub:"최근 12회(2023년 1회~2026년 3회) 실기 기출 224문항을 주제별로 세어 골랐어요.",lessons:L},
+       {name:"🦺 산업안전산업기사 실기",sub:"필답형 33회 383문항, 작업형 14회 270문항을 주제별로 세어 골랐어요.",lessons:S}];
+
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function st(){var t;try{t=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!t||typeof t!=="object")t={};t.lessons=t.lessons||[];t.wrong=t.wrong||{};t.reviews=t.reviews||{};t.log=t.log||[];return t}
 function rec(id,q,ok){var T=st(),now=Date.now();if(ok)delete T.wrong[id];else T.wrong[id]=(T.wrong[id]||0)+1;
@@ -85,7 +142,7 @@ function render(l){
    if(q.opts)return '<div class="teachq" data-te="'+i+'"><b>Q'+(i+1)+'. '+esc(q.q)+'</b><div class="opts">'+mix(q.opts.map(function(o,k){return k})).map(function(k){return '<button type="button" data-k="'+k+'">'+esc(q.opts[k])+'</button>'}).join("")+'</div><p class="msg" role="status"></p></div>';
    return '<div class="teachq" data-te="'+i+'"><b>Q'+(i+1)+'. '+esc(q.q)+'</b><div class="row"><input type="text" inputmode="decimal" placeholder="숫자만 ('+esc(q.unit||"")+')" style="flex:1" aria-label="답"><button type="button" class="ghost">채점</button></div><p class="msg" role="status"></p></div>';
  }).join("");
- h+='<p class="teachsrc">출처: 단답카드 실기 기출(2023년 1회~2026년 3회) 주제 분석 · KEC · Q-Net 전기기사 출제기준(2027~2029). 표의 수치는 시험 전 교재·법령과 대조하세요.</p>';
+ h+='<p class="teachsrc">'+esc(l.src||"출처: 단답카드 실기 기출(2023년 1회~2026년 3회) 주제 분석 · KEC · Q-Net 전기기사 출제기준(2027~2029). 표의 수치는 시험 전 교재·법령과 대조하세요.")+'</p>';
  return h;
 }
 function bind(l,out){
@@ -104,15 +161,15 @@ function init(){
  var out=document.getElementById("teach-out");if(!out||document.getElementById("teach-elec"))return;
  var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s);
  var box=document.createElement("div");box.id="teach-elec";box.className="teachq";
- box.innerHTML='<b>📘 전기기사 실기 · 기출 분석 수업</b><span class="teachsrc">최근 12회(2023년 1회~2026년 3회) 실기 기출 224문항을 주제별로 세어, 자주 나온 주제부터 그림·공식·외울 것·퀴즈로 묶었어요.</span>'
-  +'<div class="te-chips">'+L.map(function(l){return '<button type="button" data-l="'+l.id+'">'+esc(l.title)+'<small>'+esc(l.freq)+'</small></button>'}).join("")+'</div>';
+ box.innerHTML='<b>📘 실기 기출 분석 수업</b><span class="teachsrc">자주 나온 주제부터 그림·공식·외울 것·퀴즈로 묶었어요.</span>'
+  +G.map(function(g){return '<span><b>'+esc(g.name)+'</b></span><span class="teachsrc">'+esc(g.sub)+'</span><div class="te-chips">'+g.lessons.map(function(l){return '<button type="button" data-l="'+l.id+'">'+esc(l.title)+'<small>'+esc(l.freq)+'</small></button>'}).join("")+'</div>'}).join("");
  out.parentNode.insertBefore(box,out);
  box.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){
-  var l=L.filter(function(x){return x.id===b.getAttribute("data-l")})[0];if(!l)return;
+  var l=L.concat(S).filter(function(x){return x.id===b.getAttribute("data-l")})[0];if(!l)return;
   out.innerHTML=render(l);bind(l,out);out.scrollIntoView({behavior:"smooth",block:"start"});
-  var T=st();T.lessons.unshift({at:Date.now(),subject:"elec",scope:l.title,goal:"기출 분석 수업",ids:[]});T.lessons=T.lessons.slice(0,30);try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}
+  var T=st();T.lessons.unshift({at:Date.now(),subject:(S.indexOf(l)>=0?"safe":"elec"),scope:l.title,goal:"기출 분석 수업",ids:[]});T.lessons=T.lessons.slice(0,30);try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}
  }});
 }
-window.TEACH_ELEC=L;window.TEACH_ELEC_RENDER=render;
+window.TEACH_ELEC=L;window.TEACH_SAFE=S;window.TEACH_ELEC_RENDER=render;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
