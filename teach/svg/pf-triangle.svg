@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="50,250 330,250" stroke-width="2.4"/>
+<polygon points="322.6,253.1 330,250 322.6,246.9" fill="#111"/>
+<polyline points="330,250 330,40" stroke-width="2.4"/>
+<polyline points="50,250 330,40" stroke-width="2.4"/>
+<polygon points="326,46.9 330,40 322.2,41.9" fill="#111"/>
+<polyline points="50,250 330,150" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="324.1,155.4 330,150 322,149.5" fill="#111"/>
+<text x="190" y="268" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">P (유효전력, 그대로)</text>
+<text x="150" y="130" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">S₁ (개선 전)</text>
+<text x="205" y="210" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">S₂ (개선 후)</text>
+<polyline points="345,250 345,150"/>
+<polyline points="341,158 345,150 349,158"/>
+<polyline points="341,242 345,250 349,242"/>
+<text x="352" y="200" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">Q₂</text>
+<polyline points="345,150 345,40"/>
+<polyline points="341,48 345,40 349,48"/>
+<polyline points="341,142 345,150 349,142"/>
+<text x="352" y="95" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">Qc</text>
+<text x="352" y="112" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">(콘덴서)</text>
+<text x="320" y="30" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">Q₁ (처음 무효전력)</text>
+<polyline points="88.3,221.1 90.1,223.6 91.7,226.3 93.2,229 94.4,231.9 95.5,234.8 96.4,237.7 97.1,240.8 97.6,243.8 97.9,246.9 98,250"/>
+<text x="108" y="228" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">θ₁</text>
+<polyline points="125.2,222.6 126.1,225.3 126.9,227.9 127.6,230.6 128.3,233.4 128.8,236.1 129.2,238.9 129.6,241.6 129.8,244.4 130,247.2 130,250"/>
+<text x="140" y="242" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">θ₂</text>
+<circle cx="330" cy="150" r="3" fill="#000" stroke="none"/>
+<text x="210" y="290" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Qc = Q₁ − Q₂ = P(tanθ₁ − tanθ₂)</text>
+</svg>
