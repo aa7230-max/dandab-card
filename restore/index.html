@@ -558,6 +558,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     function sumKeys(list){var ks=[],seen={};list.forEach(function(s){s.keys.forEach(function(k){if(!seen[k]){seen[k]=1;ks.push(k)}})});return cnt(ks)}
     function folderBtn(icon,title,sub,c,fn,wide){var b=h("button",{type:"button",class:"fd"+(wide?" wide":"")+(c.n&&c.d===c.n?" done":"")});b.appendChild(h("span",{class:"fi","aria-hidden":"true"},icon));b.appendChild(h("span",{style:"display:flex;flex-direction:column;gap:2px"},h("b",null,title),h("small",null,sub)));b.appendChild(progRow(c));b.onclick=fn;return b}
     function go(f){FOLD[SUBJ]=f;renderPast();window.scrollTo(0,0)}
+    function moduBtn(t){var a=h("a",{href:MODU,target:"_blank",rel:"noopener",class:"bt lite",style:"display:inline-flex;align-items:center;justify-content:center;margin-top:14px;text-decoration:none"},"🖥️ "+t);return a}
     var rounds=SETS.filter(function(s){return s.kind==="round"}),extra=SETS.filter(function(s){return s.kind!=="round"});
     var ym={},yl=[];rounds.forEach(function(s){var y=yrOf(s);if(!ym[y]){ym[y]=[];yl.push(y)}ym[y].push(s)});
     yl.sort().reverse();
@@ -568,6 +569,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
       yl.forEach(function(y){var l=ym[y],c=sumKeys(l);fg.appendChild(folderBtn("📁",y+"년",(l.length>1?"묶음 "+l.length+"개 · ":"")+c.n+"문제",c,function(){go({y:y})}))});
       yb.appendChild(fg);
       if(extra.length){var eg=h("div",{class:"folders"});eg.appendChild(folderBtn("⭐","빈출·주제별·특강","묶음 "+extra.length+"개",sumKeys(extra),function(){go({x:1})},true));yb.appendChild(h("h2",{class:"sec",style:"margin-top:26px"},"모아 풀기"));yb.appendChild(eg)}
+      if(SUBJ==="e"){yb.appendChild(h("h2",{class:"sec",style:"margin-top:26px"},"다른 곳에서 풀기"));yb.appendChild(moduBtn("모두CBT 전기기사 실기 (2018~2026) 열기"));yb.appendChild(h("p",{class:"help",style:"margin-top:6px"},"모두CBT 사이트가 새 창으로 열려요. 로그인하면 진도가 그쪽에 저장돼요."))}
       if(SUBJ==="s"){var cr=h("p",{class:"help",style:"margin-top:22px"},"작업형(2022~2026)·필답형(2016~2026) 기출 복원 · 출처: 네이버 블로그 「조선과 안전」 ");cr.appendChild(h("a",{href:"https://m.blog.naver.com/shipbuilding_pro?categoryNo=177&tab=1",target:"_blank",rel:"noopener"},"블로그 가기"));yb.appendChild(cr)}
       return;
     }
@@ -579,9 +581,11 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     gl.forEach(function(g){if(g)yb.appendChild(h("h3",{class:"gsub"},g));var gr=h("div",{class:"grid",style:"margin-top:10px"});
       gm[g].slice().sort(function(a,b){var ka=/^km-|^cbt-/.test(a.id)?1:0,kb=/^km-|^cbt-/.test(b.id)?1:0;return ka-kb||(a.id<b.id?-1:1)}).forEach(function(s){gr.appendChild(setCard(resolve(s.id),{badge:s.id.indexOf("2026")===0?"가복원":!s.keys.length?"문제 준비 중":"문제 "+s.keys.length,sub:!s.keys.length?"문제가 들어오면 여기서 풀 수 있어요":null}))});
       yb.appendChild(gr)});
+    if(SUBJ==="e"&&F.y&&+F.y>=2018){yb.appendChild(moduBtn("모두CBT에서 "+F.y+"년 회차 풀기"));yb.appendChild(h("br"))}
     var bk=h("button",{type:"button",class:"bt lite",style:"margin-top:20px"},"← 연도 목록으로");bk.onclick=function(){go(null)};yb.appendChild(bk);
   }
   var FOLD=FOLD||{e:null,s:null};
+  var MODU="https://www.moducbt.com/category/%EC%A0%84%EA%B8%B0%EA%B8%B0%EC%82%AC%EC%8B%A4%EA%B8%B0-%EA%B8%B0%EC%B6%9C-%EA%B3%BC%EB%85%84%EB%8F%84-%EC%95%94%EA%B8%B0%EC%9E%A5";
   $$(".subjseg button").forEach(function(b){b.onclick=function(){setSubj(b.dataset.s);VIEW="past";renderAll();window.scrollTo(0,0)}});
   $("#rec-clear").onclick=function(){var b=this;twice(b,"한 번 더 누르면 비워요",function(){P.rec={};save();renderPast()})};
   $("#subj").onchange=function(){setSubj(this.value);VIEW="past";renderAll();window.scrollTo(0,0)};setSubj(SUBJ);
