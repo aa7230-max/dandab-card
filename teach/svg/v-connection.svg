@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="60,40 87.6,88.3 89.1,87.7 90.6,87.7 92.1,88.1 93.4,88.9 94.4,90.2 95,91.6 95,93.2 94.6,94.7 93.8,96 92.6,97 92.6,97 94,96.4 95.6,96.3 97.1,96.8 98.4,97.6 99.4,98.8 99.9,100.3 100,101.9 99.6,103.4 98.7,104.7 97.5,105.7 97.5,105.7 99,105.1 100.5,105 102.1,105.4 103.4,106.3 104.3,107.5 104.9,109 105,110.5 104.6,112.1 103.7,113.4 102.5,114.3 102.5,114.3 103.9,113.8 105.5,113.7 107,114.1 108.3,115 109.3,116.2 109.9,117.7 109.9,119.2 109.5,120.7 108.7,122 107.4,123 107.4,123 108.9,122.5 110.5,122.4 112,122.8 113.3,123.7 114.3,124.9 114.8,126.3 114.9,127.9 114.5,129.4 113.6,130.7 112.4,131.7 140,180"/>
+<polyline points="140,180 167.6,131.7 166.4,130.7 165.5,129.4 165.1,127.9 165.2,126.3 165.7,124.9 166.7,123.7 168,122.8 169.5,122.4 171.1,122.5 172.6,123 172.6,123 171.3,122 170.5,120.7 170.1,119.2 170.1,117.7 170.7,116.2 171.7,115 173,114.1 174.5,113.7 176.1,113.8 177.5,114.3 177.5,114.3 176.3,113.4 175.4,112.1 175,110.5 175.1,109 175.7,107.5 176.6,106.3 177.9,105.4 179.5,105 181,105.1 182.5,105.7 182.5,105.7 181.3,104.7 180.4,103.4 180,101.9 180.1,100.3 180.6,98.8 181.6,97.6 182.9,96.8 184.4,96.3 186,96.4 187.4,97 187.4,97 186.2,96 185.4,94.7 185,93.2 185,91.6 185.6,90.2 186.6,88.9 187.9,88.1 189.4,87.7 190.9,87.7 192.4,88.3 220,40"/>
+<circle cx="60" cy="40" r="3" fill="#000" stroke="none"/>
+<circle cx="140" cy="180" r="3" fill="#000" stroke="none"/>
+<circle cx="220" cy="40" r="3" fill="#000" stroke="none"/>
+<polyline points="220,40 300,40"/>
+<polyline points="60,40 40,40"/>
+<polyline points="40,40 40,20"/>
+<polyline points="40,20 300,20"/>
+<polyline points="140,180 300,180"/>
+<polyline points="300,20 320,20"/>
+<polyline points="300,40 320,40"/>
+<polyline points="300,180 320,180"/>
+<text x="330" y="20" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">a</text>
+<text x="330" y="40" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">c</text>
+<text x="330" y="180" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">b</text>
+<text x="70" y="118" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">변압기 1</text>
+<text x="210" y="118" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">변압기 2</text>
+<text x="140" y="60" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">3번째 변이 없어요</text>
+<polyline points="80,40 200,40" stroke-dasharray="5 4"/>
+<text x="180" y="205" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">단상 2대로 3상 공급 · 출력 √3P₁</text>
+</svg>
