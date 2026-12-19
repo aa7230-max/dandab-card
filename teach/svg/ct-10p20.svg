@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" width="440" height="280" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="220" y="18" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">보호용 CT 10P20 읽는 법</text>
+<polyline points="60,230 410,230" stroke-width="2"/>
+<polygon points="410,230 401.7,233.5 401.7,226.5" fill="#111"/>
+<polyline points="60,230 60,40" stroke-width="2"/>
+<polygon points="60,40 63.5,48.3 56.5,48.3" fill="#111"/>
+<text x="410" y="248" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">1차 전류 (정격의 몇 배)</text>
+<text x="54" y="50" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">합성오차</text>
+<polyline points="60,80 400,80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="54" y="80" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">10 %</text>
+<polyline points="60.0,221.0 75.5,220.82 91.0,220.28 106.5,219.38 122.0,218.12 137.5,216.5 153.0,214.52 168.5,212.18 184.0,209.48 199.5,206.42 215.0,203.0 230.5,199.22 246.0,195.07999999999998 261.5,190.57999999999998 277.0,185.72 292.5,180.5 308.0,174.92 323.5,168.98 339.0,162.68 354.5,156.02 370.0,149.0" stroke-width="2.4"/>
+<polyline points="370.0,230 370.0,80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="370.0" y="242" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">20배</text>
+<text x="75.5" y="242" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">1배</text>
+<text x="250" y="90" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">10 = 합성오차 한계 10 %</text>
+<text x="250" y="110" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">P = 보호용 (Protection)</text>
+<text x="250" y="130" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">20 = 오차한계계수 (정격의 20배까지)</text>
+<text x="250" y="160" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">정격 1차전류의 20배가 흘러도</text>
+<text x="250" y="176" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">오차가 10 % 안에 들어와요</text>
+</svg>

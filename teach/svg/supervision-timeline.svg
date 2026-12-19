@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" width="460" height="260" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="230" y="18" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">전력시설물 공사감리 · 기한 한눈에</text>
+<polyline points="30,130 440,130" stroke-width="2.4"/>
+<polygon points="440,130 431.7,133.5 431.7,126.5" fill="#111"/>
+<circle cx="60" cy="130" r="6" fill="#111"/>
+<polyline points="60,130 60,92" stroke-width="1.4"/>
+<text x="60" y="50" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">착공신고서</text>
+<text x="60" y="66" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">검토 후 7일 이내</text>
+<text x="60" y="82" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">발주자에게 보고</text>
+<circle cx="150" cy="130" r="6" fill="#111"/>
+<polyline points="150,130 150,168" stroke-width="1.4"/>
+<text x="150" y="180" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">감리원 배치</text>
+<text x="150" y="196" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">30일 이내</text>
+<text x="150" y="212" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">시·도지사 신고</text>
+<circle cx="250" cy="130" r="6" fill="#111"/>
+<polyline points="250,130 250,92" stroke-width="1.4"/>
+<text x="250" y="50" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">시운전 계획</text>
+<text x="250" y="66" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">시운전 30일 이내</text>
+<text x="250" y="82" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">제출받아 검토</text>
+<circle cx="330" cy="130" r="6" fill="#111"/>
+<polyline points="330,130 330,168" stroke-width="1.4"/>
+<text x="330" y="180" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">감리 완료</text>
+<text x="330" y="196" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">완료보고서 30일</text>
+<text x="330" y="212" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">시·도지사 제출</text>
+<circle cx="410" cy="130" r="6" fill="#111"/>
+<polyline points="410,130 410,92" stroke-width="1.4"/>
+<text x="410" y="50" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">최종감리보고서</text>
+<text x="410" y="66" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">기간 종료 후 14일</text>
+<text x="410" y="82" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">발주자 제출</text>
+<text x="230" y="248" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">부진공정: 월간 10 %·누계 5 % 이상 늦으면 만회대책 지시</text>
+</svg>
