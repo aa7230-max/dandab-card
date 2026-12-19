@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="460" height="320" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="230" y="18" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">점광원 수평면 조도</text>
+<polyline points="30,260 430,260" stroke-width="1.4"/>
+<circle cx="110" cy="60" r="9"/>
+<polyline points="104,54 116,66" stroke-width="1.2"/>
+<polyline points="104,66 116,54" stroke-width="1.2"/>
+<polyline points="110,69 110,260" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="100" y="160" font-size="13" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">h = 6 m</text>
+<polyline points="110,60 334,260" stroke-width="1.8"/>
+<circle cx="334" cy="260" r="3" fill="#000" stroke="none"/>
+<text x="344" y="248" font-size="14" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<text x="222" y="278" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">d = 8 m</text>
+<text x="238" y="154" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">r = √(6²+8²) = 10 m</text>
+<polyline points="110,100 111.4,100 112.8,99.9 114.2,99.8 115.6,99.6 117,99.4 118.4,99.1 119.7,98.8 121.1,98.4 122.4,98 123.7,97.6 125.1,97.1 126.3,96.5 127.6,95.9 128.9,95.3 130.1,94.6 131.3,93.9 132.5,93.1 133.6,92.3 134.7,91.4 135.8,90.6 136.9,89.6 137.9,88.7 138.9,87.7 139.8,86.6"/>
+<text x="132.1" y="115.3" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">θ</text>
+<text x="230" y="298" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Eh = (I / r²) × cosθ ,  cosθ = h/r = 0.6</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="280" y="18" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Y → Δ 변환</text>
+<polyline points="140,170 140,132"/>
+<polyline points="140,98 140,60"/>
+<polygon points="134,132 134,98 146,98 146,132" fill="#fff"/>
+<text x="170" y="115" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Ra=2</text>
+<polyline points="140,170 107.7,198.7"/>
+<polyline points="82.3,221.3 50,250"/>
+<polygon points="111.7,203.2 86.3,225.8 78.3,216.8 103.7,194.2" fill="#fff"/>
+<text x="69" y="196" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Rb=2</text>
+<polyline points="140,170 172.3,198.7"/>
+<polyline points="197.7,221.3 230,250"/>
+<polygon points="176.3,194.2 201.7,216.8 193.7,225.8 168.3,203.2" fill="#fff"/>
+<text x="211" y="196" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Rc=6</text>
+<circle cx="140" cy="60" r="3" fill="#000" stroke="none"/>
+<text x="140" y="46" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">a</text>
+<circle cx="50" cy="250" r="3" fill="#000" stroke="none"/>
+<text x="50" y="266" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">b</text>
+<circle cx="230" cy="250" r="3" fill="#000" stroke="none"/>
+<text x="230" y="266" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">c</text>
+<circle cx="140" cy="170" r="3" fill="#000" stroke="none"/>
+<polyline points="420,60 382.3,139.6"/>
+<polyline points="367.7,170.4 330,250"/>
+<polygon points="387.7,142.2 373.1,172.9 362.3,167.8 376.9,137.1" fill="#fff"/>
+<text x="345" y="151" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Rab</text>
+<polyline points="330,250 403,250"/>
+<polyline points="437,250 510,250"/>
+<polygon points="403,244 437,244 437,256 403,256" fill="#fff"/>
+<text x="420" y="268" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Rbc</text>
+<polyline points="510,250 472.3,170.4"/>
+<polyline points="457.7,139.6 420,60"/>
+<polygon points="466.9,172.9 452.3,142.2 463.1,137.1 477.7,167.8" fill="#fff"/>
+<text x="495" y="151" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Rca</text>
+<circle cx="420" cy="60" r="3" fill="#000" stroke="none"/>
+<text x="420" y="46" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">a</text>
+<circle cx="330" cy="250" r="3" fill="#000" stroke="none"/>
+<text x="330" y="266" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">b</text>
+<circle cx="510" cy="250" r="3" fill="#000" stroke="none"/>
+<text x="510" y="266" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">c</text>
+<polyline points="250,150 305,150" stroke-width="1.8"/>
+<polygon points="305,150 296.5,153.1 296.5,146.9" stroke-width="1" fill="#111"/>
+<text x="280" y="288" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">Rab = (RaRb + RbRc + RcRa) ÷ Rc = 28 ÷ 6</text>
+</svg>

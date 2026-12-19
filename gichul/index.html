@@ -52,14 +52,15 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 <div class="top"><a class="home" href="../">← 홈</a><h1>실기 기출 풀이</h1></div>
 <div class="intro"><p>실제 실기 기출을 그대로 풀어요. 문제에는 공식이 없어요 — 시험장처럼 조건을 읽고 공식을 직접 고르세요.</p><p>막히면 힌트가 <b>① 무엇을 구하나 → ② 공식 → ③ 대입</b> 순서로 열려요. 자주 나오는 오답을 적으면 왜 틀렸는지 바로 짚어줘요.</p></div>
 <div class="tabs" id="tabs"></div>
-<div class="chips" id="chips"></div>
+<div class="chips" id="yrchips" aria-label="연도"></div>
+<div class="chips" id="chips" aria-label="주제"></div>
 <p class="prog" id="prog"></p>
 <div id="list"></div>
 </div>
 <script>
 (function(){
 "use strict";
-var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all";
+var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all",year="all";
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -87,12 +88,13 @@ function selfCard(q,d){
  function mark(r){var s=load();s[q.id]=r;save(s);fb.className=r?"fb ok":"fb bad";fb.textContent=r?"⭕ 맞음으로 적어 뒀어요.":"❌ 틀림으로 적어 뒀어요. 힌트를 보고 다시 그려 보세요.";d.querySelector(".d").textContent=r?"✓":"";setProg()}
  ok.onclick=function(){mark(true)};ng.onclick=function(){mark(false)};
 }
-function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)}).sort(function(p,q){return p.round<q.round?1:p.round>q.round?-1:(p.no-q.no)||(p.id<q.id?-1:1)})}
+function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)&&(year==="all"||x.round.slice(0,4)===year)}).sort(function(p,q){return p.round<q.round?1:p.round>q.round?-1:(p.no-q.no)||(p.id<q.id?-1:1)})}
 function render(){
  var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
- tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;topic="all";render()};tabs.appendChild(b)});
- var tps=[];D.items.forEach(function(x){if(x.exam===exam&&tps.indexOf(x.topic)<0)tps.push(x.topic)});
- chips.innerHTML="";["all"].concat(tps).forEach(function(t){var b=el("button",null,t==="all"?"전체":esc(t));b.type="button";b.setAttribute("aria-pressed",t===topic);b.onclick=function(){topic=t;render()};chips.appendChild(b)});
+ tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;year="all";topic="all";render()};tabs.appendChild(b)});
+ var yc={};D.items.forEach(function(x){if(x.exam===exam){var y=x.round.slice(0,4);yc[y]=(yc[y]||0)+1}});var yb=document.getElementById("yrchips");yb.innerHTML="";["all"].concat(Object.keys(yc).sort().reverse()).forEach(function(y){var b=el("button",null,y==="all"?"전체 연도":y+"년 "+yc[y]);b.type="button";b.setAttribute("aria-pressed",y===year);b.onclick=function(){year=y;render()};yb.appendChild(b)});
+ var tc={};D.items.forEach(function(x){if(x.exam===exam)tc[x.topic]=(tc[x.topic]||0)+1});var tps=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
+ chips.innerHTML="";["all"].concat(tps).forEach(function(t){var b=el("button",null,t==="all"?"전체":esc(t)+" "+tc[t]);b.type="button";b.setAttribute("aria-pressed",t===topic);b.onclick=function(){topic=t;render()};chips.appendChild(b)});
  var its=items(),ok=its.filter(function(x){return st[x.id]===true}).length;
  document.getElementById("prog").textContent="맞힌 문제 "+ok+" / "+its.length;
  list.innerHTML="";
