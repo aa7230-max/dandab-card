@@ -426,7 +426,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   /* 문제·사진은 공개 저장소에 없어요: '복원 데이터' 파일을 가져오면 이 기기의 IndexedDB에 저장돼요 */
   var IMG={},DB=null;
   function idb(){return DB||(DB=new Promise(function(res,rej){var r=indexedDB.open("dandab-restore",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv");r.result.createObjectStore("img")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}))}
-  function tx(store,mode,fn){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction(store,mode),st=t.objectStore(store),out=fn(st);t.oncomplete=function(){res(out&&out.result!==undefined?out.result:out)};t.onerror=function(){rej(t.error)}})})}
+  function tx(store,mode,fn){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction(store,mode),st=t.objectStore(store),out=fn(st);t.oncomplete=function(){res(out&&("result" in out)?out.result:out)};t.onerror=function(){rej(t.error)}})})}
   function applyBank(d){
     if(!d)return false;
     BANK.sets.length=0;(d.e&&d.e.sets||[]).forEach(function(x){BANK.sets.push(x)});(d.x&&d.x.sets||[]).forEach(function(x){BANK.sets.push(x)});
