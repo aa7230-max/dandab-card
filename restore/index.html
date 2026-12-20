@@ -444,8 +444,13 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   }
   function dataURLBlob(u){var i=u.indexOf(","),m=/data:([^;]+)/.exec(u),b=atob(u.slice(i+1)),a=new Uint8Array(b.length);for(var j=0;j<b.length;j++)a[j]=b.charCodeAt(j);return new Blob([a],{type:m?m[1]:"image/webp"})}
   function readText(f){
-    if(f.text)return f.text();
-    return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=function(){rej(r.error||new Error("파일을 읽지 못했어요"))};r.readAsText(f,"utf-8")});
+    return new Promise(function(res,rej){
+      var done=false,tm=setTimeout(function(){if(!done){done=true;rej(new Error("파일을 읽는 데 너무 오래 걸려요. 파일을 기기에 내려받은 뒤 다시 골라 주세요"))}},30000);
+      function ok(t){if(!done){done=true;clearTimeout(tm);res(t)}}
+      function bad(e){if(!done){done=true;clearTimeout(tm);rej(e)}}
+      try{var r=new FileReader();r.onload=function(){ok(String(r.result))};r.onerror=function(){if(f.text)f.text().then(ok,bad);else bad(r.error||new Error("파일을 읽지 못했어요"))};r.readAsText(f,"utf-8")}
+      catch(e){if(f.text)f.text().then(ok,bad);else bad(e)}
+    });
   }
   function cv(){var m=/Chrome\/(\d+)/.exec(navigator.userAgent);return m?"Chrome "+m[1]:"브라우저 정보 없음"}
   function status(t,err){var a=$("#rs-status"),b=$("#rs-msg");[a,b].forEach(function(x){if(!x)return;x.textContent=t;x.hidden=!t;x.className="msg"+(err?" err":"")})}
