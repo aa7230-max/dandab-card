@@ -440,7 +440,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     return tx("kv","readonly",function(st){return st.get("bank")}).then(function(d){
       var ok=applyBank(d);$("#rs-empty").hidden=ok;
       return loadImgs().then(function(){if(ok&&!$("#app").hidden&&$("#study").hidden)renderAll()});
-    }).catch(function(e){$("#rs-empty").hidden=SAOK;if(!SAOK)status("이 기기 저장소를 열지 못했어요: "+((e&&e.message)||e)+" ("+cv()+")",true)});
+    }).catch(function(e){$("#rs-empty").hidden=SAOK;if(!SAOK)status("이 기기 저장소를 열지 못했어요: "+((e&&e.message)||e)+" ("+webv()+")",true)});
   }
   function dataURLBlob(u){var i=u.indexOf(","),m=/data:([^;]+)/.exec(u),b=atob(u.slice(i+1)),a=new Uint8Array(b.length);for(var j=0;j<b.length;j++)a[j]=b.charCodeAt(j);return new Blob([a],{type:m?m[1]:"image/webp"})}
   function readText(f){
@@ -452,7 +452,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
       catch(e){if(f.text)f.text().then(ok,bad);else bad(e)}
     });
   }
-  function cv(){var m=/Chrome\/(\d+)/.exec(navigator.userAgent);return m?"Chrome "+m[1]:"브라우저 정보 없음"}
+  function webv(){var m=/Chrome\/(\d+)/.exec(navigator.userAgent);return m?"Chrome "+m[1]:"브라우저 정보 없음"}
   function status(t,err){var a=$("#rs-status"),b=$("#rs-msg");[a,b].forEach(function(x){if(!x)return;x.textContent=t;x.hidden=!t;x.className="msg"+(err?" err":"")})}
   function importFile(f){
     status("가져오는 중… ("+f.name+", "+Math.round(f.size/1024)+"KB) 사진이 많으면 잠깐 걸려요");
@@ -476,7 +476,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
       });
     }).catch(function(e){
       var m=(e&&e.message)||String(e||"알 수 없는 오류");
-      status("가져오지 못했어요 · "+step+" 단계: "+m+" ("+cv()+")",true);
+      status("가져오지 못했어요 · "+step+" 단계: "+m+" ("+webv()+")",true);
       if(BANK.sets.length&&!$("#app").hidden){VIEW="past";renderAll()}
     });
   }
