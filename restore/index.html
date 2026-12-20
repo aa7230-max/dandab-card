@@ -1004,7 +1004,9 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   function startStroke(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.curT=e.pointerType;INK.s.push(INK.cur);INK.r=[];INK.dirty=true;stroke(INK.cur)}
   /* 필기 칸은 늘 펜을 받아요(touch-action:none): 펜을 대도 문제가 위아래로 밀리지 않고, 손 모드에서 펜을 대면 바로 펜으로 바뀌어 써져요.
      손가락은 문제 위에서 한 손가락=밀기, 두 손가락=확대·축소 */
+  var LPD=null;
   cv.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch")LPD={e:e,at:Date.now()};
     if(e.pointerType==="pen"){INK.penSeen=true;e.preventDefault();if(INK.tool==="hand")$("[data-tool=pen]").click()}
     if(INK.tool==="hand"||PZ.mode)return;
     if(e.pointerType==="touch"&&(INK.penSeen||INK.cur))return;
@@ -1042,19 +1044,32 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     var st=$("#stage");
     function d2(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
     function mid(a,b){return [(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}
+    /* S펜도 터치 이벤트(touchType "stylus")를 같이 보내요. 펜 터치는 밀기·확대에서 빼고 화면을 붙잡아 둬요: 밀기·확대는 손가락으로만 */
+    function isSty(t){return t&&t.touchType==="stylus"}
+    function fing(list){return Array.prototype.filter.call(list,function(t){return !isSty(t)})}
     st.addEventListener("touchstart",function(e){
-      if(e.touches.length===2){
-        dropFingerStroke();var a=e.touches[0],b=e.touches[1],m=mid(a,b),r=st.getBoundingClientRect();
+      if(Array.prototype.some.call(e.changedTouches,isSty)){
+        if(e.cancelable)e.preventDefault();
+        INK.penSeen=true;if(PZ.mode==="pan")PZ={mode:null};
+        /* 펜을 손가락(touch)으로 알려 주는 기기: 방금 받은 눌림으로 펜 획을 시작해요 */
+        if(!INK.cur&&LPD&&Date.now()-LPD.at<400&&e.target===cv){if(INK.tool==="hand")$("[data-tool=pen]").click();startStroke(LPD.e)}
+        return;
+      }
+      var f=fing(e.touches);
+      if(f.length===2){
+        dropFingerStroke();var a=f[0],b=f[1],m=mid(a,b),r=st.getBoundingClientRect();
         PZ={mode:"pinch",d:d2(a,b)||1,z:ZM,cx:st.scrollLeft+m[0]-r.left,cy:st.scrollTop+m[1]-r.top};e.preventDefault();
-      }else if(e.touches.length===1&&e.target===cv&&(INK.tool==="hand"||INK.penSeen)){
-        var t=e.touches[0];PZ={mode:"pan",x:t.clientX,y:t.clientY,sl:st.scrollLeft,stp:st.scrollTop};
+      }else if(f.length===1&&e.touches.length===1&&e.target===cv&&(INK.tool==="hand"||INK.penSeen)){
+        var t=f[0];PZ={mode:"pan",x:t.clientX,y:t.clientY,sl:st.scrollLeft,stp:st.scrollTop};
       }
     },{passive:false});
     st.addEventListener("touchmove",function(e){
-      if(PZ.mode==="pinch"&&e.touches.length>=2){e.preventDefault();var a=e.touches[0],b=e.touches[1],m=mid(a,b);zSet(PZ.z*d2(a,b)/PZ.d,m[0],m[1],PZ.cx,PZ.cy,PZ.z,true)}
-      else if(PZ.mode==="pan"&&e.touches.length===1){e.preventDefault();var t=e.touches[0];st.scrollLeft=PZ.sl-(t.clientX-PZ.x);st.scrollTop=PZ.stp-(t.clientY-PZ.y)}
+      var f=fing(e.touches);
+      if(PZ.mode==="pinch"&&f.length>=2){e.preventDefault();var a=f[0],b=f[1],m=mid(a,b);zSet(PZ.z*d2(a,b)/PZ.d,m[0],m[1],PZ.cx,PZ.cy,PZ.z,true)}
+      else if(PZ.mode==="pan"&&f.length===1&&e.touches.length===1){e.preventDefault();var t=f[0];st.scrollLeft=PZ.sl-(t.clientX-PZ.x);st.scrollTop=PZ.stp-(t.clientY-PZ.y)}
+      else if(f.length<e.touches.length&&e.cancelable)e.preventDefault();
     },{passive:false});
-    function end(e){if(PZ.mode==="pinch"&&e.touches.length<2){PZ={mode:null};zApply(false)}else if(PZ.mode==="pan"&&!e.touches.length)PZ={mode:null}}
+    function end(e){var n=fing(e.touches).length;if(PZ.mode==="pinch"&&n<2){PZ={mode:null};zApply(false)}else if(PZ.mode==="pan"&&!n)PZ={mode:null}}
     st.addEventListener("touchend",end);st.addEventListener("touchcancel",end);
   })();
 
