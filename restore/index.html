@@ -118,7 +118,16 @@ select{background:var(--surface);color:var(--fg);border:1px solid var(--line);bo
 .ink .dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--surface)}
 .ink button.col[aria-pressed="true"] .dot{outline:2px solid var(--accent)}
 .ink .sep{width:1px;height:22px;background:var(--line);margin:0 2px;flex:none}
-.stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;position:relative}
+.stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;position:relative;touch-action:pan-x pan-y}
+.ink button.zl{width:auto;min-width:52px;border-radius:12px;padding:0 6px;font-size:13px;font-weight:700}
+.navbox .grip{display:flex;align-items:center;justify-content:center;height:22px;margin:-6px -6px -2px;border-radius:8px;color:var(--muted);font-size:14px;letter-spacing:2px;cursor:grab;touch-action:none;user-select:none}
+.navbox.dragging{opacity:.85;box-shadow:0 10px 30px rgb(0 0 0 / .25)}
+.navbox.moved{right:auto!important;bottom:auto!important}
+@media (max-width:599px){.sh1 .r .lbl{display:none}.sh1 .r .link{padding:7px 9px}}
+.gex{margin-top:14px;padding:12px;border-radius:12px;background:#eef6ff;color:#1c1f24;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:keep-all}
+.gex h4{margin:0 0 6px;color:#0a6fb3}
+.gex .row{margin-top:8px}
+.gex button{background:#fff;border:1px solid #bcd8f2;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700;color:#0a6fb3}
 .panes{display:grid;grid-template-columns:1fr;gap:14px;padding:14px max(12px,env(safe-area-inset-right,0px)) 120px max(12px,env(safe-area-inset-left,0px));max-width:1400px;margin:0 auto;min-height:100%}
 .panes.split{grid-template-columns:1fr 1fr}
 .panes.split .pa{order:-1}
@@ -126,7 +135,7 @@ select{background:var(--surface);color:var(--fg);border:1px solid var(--line);bo
 .paper{position:relative;background:var(--paper);border-radius:12px;box-shadow:0 1px 3px rgb(0 0 0 / .08);padding:14px;min-width:0}
 .pq{min-height:calc(100vh - 220px)}
 .paper img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.paper .qtext{color:#1c1f24;font-size:clamp(18px,4.6vw,22px);font-weight:700;word-break:keep-all;white-space:pre-line;margin:6px 4px}
+.paper .qtext{color:#1c1f24;font-size:calc(clamp(18px,4.6vw,22px) * var(--z,1));font-weight:700;word-break:keep-all;white-space:pre-line;margin:6px 4px}
 .paper ul{color:#1c1f24;margin:4px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:16px;word-break:keep-all}
 .anschips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .anschips span{background:#e6f3fd;color:#0a6fb3;border-radius:999px;padding:3px 10px;font-family:var(--font-mono);font-size:13px;font-weight:500}
@@ -276,7 +285,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     <div class="sh1">
       <div class="l"><button type="button" class="ib" id="s-x" aria-label="닫기">✕</button><b id="s-name"></b></div>
       <div class="c"><button type="button" class="ib" id="s-prev" aria-label="이전 문제">‹</button><span id="s-no"></span><button type="button" class="ib" id="s-next" aria-label="다음 문제">›</button></div>
-      <div class="r"><button type="button" class="link" id="s-grum" hidden>☁️ 구름이에게</button><button type="button" class="link" id="s-score">점수기록</button></div>
+      <div class="r" style="gap:6px"><a class="link" id="s-gai" href="https://www.google.com/search?udm=50&hl=ko" target="_blank" rel="noopener" aria-label="구글 AI에서 이 문제 풀이 보기">🔎<span class="lbl"> 구글 AI</span></a><button type="button" class="link" id="s-grum" hidden aria-label="구름이에게 묻기">☁️<span class="lbl"> 구름이에게</span></button><button type="button" class="link" id="s-score">점수기록</button></div>
     </div>
     <div class="sh2">
       <button type="button" class="tb" id="t-wrong" aria-pressed="false">🔖 오답노트</button>
@@ -301,6 +310,10 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
       <button type="button" class="col" data-col="#0a8fe3" aria-pressed="false" aria-label="파랑"><span class="dot" style="background:#0a8fe3"></span></button>
       <span class="sep"></span>
       <button type="button" id="i-trash" aria-label="필기 모두 지우기">🗑</button>
+      <span class="sep"></span>
+      <button type="button" id="z-out" aria-label="작게 보기">－</button>
+      <button type="button" class="zl" id="z-lbl" aria-label="원래 크기로">100%</button>
+      <button type="button" id="z-in" aria-label="크게 보기">＋</button>
     </div>
   </div>
   <div class="stage" id="stage">
@@ -310,7 +323,8 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     </div>
   </div>
   <div class="fb left"><button type="button" class="gridbtn" id="s-grid" aria-label="문항 목록">▦</button></div>
-  <div class="fb right navbox">
+  <div class="fb right navbox" id="navbox">
+    <div class="grip" id="nav-grip" role="button" tabindex="0" aria-label="맞음·틀림 창 옮기기 (두 번 누르면 원래 자리)" title="끌어서 옮기기 · 두 번 누르면 원래 자리">⋯⋯</div>
     <div class="yrs" id="s-yrs"></div>
     <div class="ox"><button type="button" class="o" id="b-o" aria-pressed="false">O 맞음</button><button type="button" class="x" id="b-x" aria-pressed="false">X 틀림</button></div>
     <div class="navrow"><button type="button" class="cir" id="n-prev" aria-label="이전">←</button><span class="num" id="n-num"></span><button type="button" class="cir" id="n-next" aria-label="다음">→</button></div>
@@ -336,6 +350,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   <textarea id="g-in" rows="2" placeholder="모르는 걸 구름이에게 물어봐요 (예: 테브난 등가가 왜 필요해?)"></textarea>
   <div class="row" style="justify-content:flex-end;gap:8px;margin-top:8px"><button type="button" class="link" id="g-ask">물어보기</button></div>
   <div id="g-out" class="gout" hidden></div>
+  <label class="help" style="display:flex;gap:8px;align-items:center;margin-top:4px"><input type="checkbox" id="g-auto"> 답안보기를 켜면 구름이가 해설을 자동으로 적어 주기</label>
 </div>
 <div class="sheet" id="sh-my" hidden role="dialog" aria-label="내 답 써보기">
   <div class="hd"><h3>✍️ 내 답 써보기</h3><button type="button" class="ib" data-close>✕</button></div>
@@ -510,13 +525,13 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     b.disabled=false;b.textContent="🔄 동기화"};
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&DOC&&Date.now()-lastPull>20000&&$("#study").hidden){lastPull=Date.now();pull().then(function(ok){if(ok&&!$("#app").hidden)renderAll()},function(){})}});
   /* 체크 기록은 단답카드의 구름 연결로 폰·패드가 같이 써요 (키: dandabRestore:prog) */
-  var GK="dandab-grum-v1",SK="dandab-restore-seen";
+  var GK="dandab-grum-v1",SK="dandab-restore-seen",GEX={};
   function gcfg(){try{var c=JSON.parse(localStorage.getItem(GK)||localStorage.getItem(GK+"-bak")||"null");return c&&c.u&&c.t?c:null}catch(e){return null}}
   function gcall(p,o){var c=gcfg();o=o||{};return fetch(c.u+p,{method:o.method||"GET",headers:{"content-type":"application/json",authorization:"Bearer "+c.t},body:o.body?JSON.stringify(o.body):undefined}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
   if(gcfg())DOC={
     set:function(v){return gcall("/v1/sync",{method:"PUT",body:{items:[{k:"dandabRestore:prog",v:v,updated:Date.now()}]}})},
     get:async function(){var since=+(ls(SK)||0),found=null,g=0;
-      while(g++<60){var r=await gcall("/v1/sync?since="+since),it=r.items||[];it.forEach(function(x){if(x.k==="dandabRestore:prog")found=x.v});var last=it.length?it[it.length-1].updated:since;if(it.length<500||last===since){since=Math.max(since,last);break}since=last}
+      while(g++<60){var r=await gcall("/v1/sync?since="+since),it=r.items||[];it.forEach(function(x){if(x.k==="dandabRestore:prog")found=x.v;else if(x.k&&x.k.indexOf("dandabRestore:gex:")===0&&x.v)GEX[x.k.slice(18)]=x.v});var last=it.length?it[it.length-1].updated:since;if(it.length<500||last===since){since=Math.max(since,last);break}since=last}
       ls(SK,String(since));return {exists:!!found,data:function(){return found}}}
   };
   (async function(){
@@ -723,7 +738,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     if(i==null){i=0;if(P.last&&P.last.set===id)i=P.last.i;else{var f=Q.keys.findIndex(function(k){return !P.st[k]});i=f<0?0:f}}
     Q.i=Math.max(0,Math.min(i,Q.keys.length-1));P.rec[id]=Date.now();
     $("#app").hidden=true;$("#study").hidden=false;document.body.style.overflow="hidden";
-    startTimer();render();
+    startTimer();render();if(window.__navLoad)window.__navLoad();
   }
   function closeStudy(silent){
     if($("#study").hidden)return;stopTimer();inkSaveNow();save();
@@ -754,11 +769,12 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     if(it.t==="img"){if(it.ans&&it.ans.length){var ch=h("div",{class:"anschips"});it.ans.forEach(function(x){ch.appendChild(h("span",null,x))});a.appendChild(ch)}if(IMG[it.a])a.appendChild(h("img",{src:src(it.a),alt:"답안",loading:"lazy",decoding:"async"}));else a.appendChild(h("p",{class:"help"},"답안 사진은 복원 데이터를 가져오면 보여요."))}
     else{var ul=h("ul",null);(it.a||[]).forEach(function(x){ul.appendChild(h("li",null,"• "+x))});a.appendChild(ul)}
     if(it.ex){a.appendChild(h("h4",{style:"margin-top:14px"},"답 분석"));a.appendChild(h("p",{class:"exp"},it.ex))}
+    a.appendChild(h("div",{class:"gex",id:"gex"}));gexRender(k);
     ansUI();
     P.last={set:Q.id,i:Q.i};saveLocal();
     inkLoad(k);$("#stage").scrollTop=0;
   }
-  function ansUI(){$("#pa").hidden=!Q.ans;$("#panes").classList.toggle("split",Q.ans);$("#t-ans").setAttribute("aria-pressed",Q.ans);requestAnimationFrame(sizeInk)}
+  function ansUI(){if(Q.ans)gexAuto();$("#pa").hidden=!Q.ans;$("#panes").classList.toggle("split",Q.ans);$("#t-ans").setAttribute("aria-pressed",Q.ans);requestAnimationFrame(sizeInk)}
   function go(d){var j=Q.i+d;if(j<0||j>=Q.keys.length){if(j>=Q.keys.length)toast("마지막 문제예요. 점수기록에서 결과를 볼 수 있어요");return}inkSaveNow();Q.i=j;render()}
   $("#s-prev").onclick=$("#n-prev").onclick=function(){go(-1)};
   $("#s-next").onclick=$("#n-next").onclick=function(){go(1)};
@@ -778,35 +794,85 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   $("#calc-x").onclick=function(){$("#calcwrap").hidden=true;$("#t-calc").setAttribute("aria-pressed","false")};
   /* ☁️ 구름이랑 같이 공부: 지금 문제(와 답안) 그림을 구름이가 같이 보고 대답해요. 질문할 때만 Claude를 불러요. */
   var GS=null,GA=null,GLOG=[];try{GLOG=JSON.parse(localStorage.getItem("grum-study")||"[]")}catch(e){}
+  /* 구름이는 두 길로 불러요: claude.ai 안에서 열면 Claude, 앱·웹에서는 단답카드에 연결한 구름 서버(/v1/chat, 무료 AI). 둘 다 없으면 버튼을 숨겨요 */
+  function grumOn(){return !!gcfg()}
+  function aiOn(){return !!GS||grumOn()}
+  if(grumOn())$("#s-grum").hidden=false;
   (window.claude&&claude.use?claude.use("sample"):Promise.resolve(null)).then(function(s){GS=s;if(s)$("#s-grum").hidden=false}).catch(function(){});
   var GASK={hint:"정답을 바로 말하지 말고, 내가 스스로 풀 수 있게 첫 단계 힌트만 줘.",explain:"이 문제 풀이를 단계별로 쉽게 설명해 줘. 공식은 왜 쓰는지도 한 줄씩.",why:"이 풀이에 쓰인 공식이 왜 성립하는지, 시험장에서 떠올리는 요령까지 알려줘.",check:"내가 쓴 답을 볼게. 아래 내 답이 맞는지, 틀렸다면 어디서 틀렸는지 짚어 줘.",similar:"이 문제와 같은 원리로 숫자만 바꾼 연습 문제를 하나 내 줘. 답은 맨 아래 '정답:' 뒤에 접어서.",quiz:"너도 이 문제를 직접 풀어 봐. 풀이 과정을 보여주고, 공식 답안과 비교해서 네가 맞았는지 솔직하게 말해 줘."};
-  function gblob(u){return fetch(u).then(function(r){return r.blob()}).catch(function(){return null})}
+  function gblob(u){if(!u)return Promise.resolve(null);return fetch(u).then(function(r){return r.ok?r.blob():null}).catch(function(){return null})}
+  function toData(b){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.onerror=function(){res(null)};fr.readAsDataURL(b)})}
+  async function aiImgs(it){
+    var imgs=[];if(it.t!=="img")return imgs;
+    if(GS){var lim={};try{lim=await GS.limits()}catch(e){}if(!lim.images)return imgs}
+    var bq=await gblob(src(it.q||""));if(bq)imgs.push(bq);var ba=await gblob(src(it.a||""));if(ba)imgs.push(ba);return imgs;
+  }
+  async function aiAsk(p,imgs,o){
+    o=o||{};
+    if(GS){var r=await GS(p,{images:imgs.length?imgs:undefined,signal:o.signal,modelTier:o.tier||"default",cache:false,onText:o.onText});return r.text||""}
+    var c=gcfg();if(!c)throw {code:"no_ai",message:"구름 서버가 연결되지 않았어요"};
+    var d=[];for(var i=0;i<imgs.length&&i<2;i++){var u=await toData(imgs[i]);if(u)d.push(u)}
+    var r2;
+    try{r2=await fetch(c.u+"/v1/chat",{method:"POST",signal:o.signal,headers:{"content-type":"application/json",authorization:"Bearer "+c.t},body:JSON.stringify({prompt:p,images:d.length?d:undefined})})}
+    catch(e){if(e&&e.name==="AbortError")throw e;throw {message:"구름 서버에 연결하지 못했어요"}}
+    if(r2.status===401)throw {code:"grum_auth",message:"구름 연결이 풀렸어요. 단답카드 설정에서 다시 연결해 주세요"};
+    if(r2.status===429)throw {code:"rate_limited",message:"지금은 질문이 많아요"};
+    if(!r2.ok)throw {message:"구름 서버 오류 "+r2.status};
+    var j=await r2.json(),t=String(j&&j.text||"");if(o.onText)o.onText({text:t});return t;
+  }
+  function gPre(it,n){
+    return "너는 '구름'이야. 주인(씨캣, "+SUBJS[SUBJ].name+" 실기 준비 중)이랑 같이 공부하는 친구 같은 AI야. 반말로, 다정하지만 정확하게. 계산은 한 단계씩 검산하고, KEC·법령 수치는 확실할 때만 말하고 모르면 모른다고 해. 마크다운 표 말고 짧은 줄로.\n"+
+      "지금 문제: "+(Q.name||"")+" "+(it.no||Q.i+1)+"번"+(it.pts?" ("+it.pts+"점)":"")+(it.yrs?" · 출제년도 "+it.yrs:"")+"\n"+
+      (it.t==="img"?((it.txt?"문제 글(사진에서 읽은 글이라 틀린 글자가 있을 수 있어): "+it.txt+"\n":"")+(n?"첨부 그림: 1) 문제 2) 공식 답안. 답안을 그대로 읽어 주지 말고 이해를 돕는 데 써.\n":"(그림은 못 붙였어.)\n")+(it.ans&&it.ans.length?"정답 요약: "+it.ans.join(" / ")+"\n":"")):"문제: "+it.q+"\n답: "+(it.a||[]).join(" / ")+"\n"+(it.ex?"답 분석: "+it.ex+"\n":""));
+  }
+  function aiErr(e){return e&&e.code==="rate_limited"?"지금은 질문이 많아서 잠깐 쉬어야 해. 조금 뒤에 다시 물어봐.":e&&e.code==="not_granted"?"구름이를 부르는 걸 허락해야 대답할 수 있어.":"대답하지 못했어 ("+((e&&e.message)||"연결 문제")+")"}
   async function gask(kind){
-    if(!GS){toast("여기서는 구름이를 부를 수 없어요");return}
+    if(!aiOn()){toast("구름 서버를 연결하면 구름이를 부를 수 있어요");return}
     var k=Q.keys[Q.i],it=IT[k],q=$("#g-in").value.trim(),out=$("#g-out");
     if(kind==="check"&&!q){toast("아래 칸에 내 답을 적고 다시 눌러 주세요");$("#g-in").focus();return}
     if(!kind&&!q){toast("궁금한 걸 적어 주세요");return}
     if(GA)GA.abort();GA=new AbortController();
-    var imgs=[],lim={};try{lim=await GS.limits()}catch(e){}
-    if(it.t==="img"&&lim.images){var bq=await gblob(src(it.q));if(bq)imgs.push(bq);var ba=await gblob(src(it.a));if(ba)imgs.push(ba)}
+    var imgs=await aiImgs(it);
     var recent=GLOG.slice(-5).map(function(x){return "- "+x.k+": "+x.q}).join("\n");
-    var p="너는 '구름'이야. 주인(씨캣, "+SUBJS[SUBJ].name+" 실기 준비 중)이랑 같이 공부하는 친구 같은 AI야. 반말로, 다정하지만 정확하게. 계산은 한 단계씩 검산하고, KEC·법령 수치는 확실할 때만 말하고 모르면 모른다고 해. 마크다운 표 말고 짧은 줄로.\n"+
-      "지금 문제: "+(Q.name||"")+" "+(it.no||Q.i+1)+"번"+(it.pts?" ("+it.pts+"점)":"")+(it.yrs?" · 출제년도 "+it.yrs:"")+"\n"+
-      (it.t==="img"?(imgs.length?"첨부 그림: 1) 문제 2) 공식 답안. 답안을 그대로 읽어 주지 말고 이해를 돕는 데 써.\n":"(그림을 못 붙였어. 주인이 말해 준 내용으로 도와줘.)\n")+(it.ans&&it.ans.length?"정답 요약: "+it.ans.join(" / ")+"\n":""):"문제: "+it.q+"\n답: "+(it.a||[]).join(" / ")+"\n")+
-      (recent?"요즘 같이 본 것:\n"+recent+"\n":"")+
-      (kind?"요청: "+GASK[kind]+"\n":"")+(q?(kind==="check"?"내 답: ":"주인 질문: ")+q:"");
+    var p=gPre(it,imgs.length)+(recent?"요즘 같이 본 것:\n"+recent+"\n":"")+(kind?"요청: "+GASK[kind]+"\n":"")+(q?(kind==="check"?"내 답: ":"주인 질문: ")+q:"");
     out.hidden=false;out.textContent="";var who=h("b",{class:"who"},"☁️ 구름");var body=h("div",null,"생각하는 중…");out.appendChild(who);out.appendChild(body);
     $("#g-ask").disabled=true;
     try{
-      var r=await GS(p,{images:imgs.length?imgs:undefined,signal:GA.signal,modelTier:kind==="hint"?"quick":"default",cache:false,onText:function(e){body.textContent=e.text}});
-      body.textContent=r.text||"음… 대답이 비었어. 다시 물어봐 줄래?";
+      var t=await aiAsk(p,imgs,{signal:GA.signal,tier:kind==="hint"?"quick":"default",onText:function(e){body.textContent=e.text}});
+      body.textContent=t||"음… 대답이 비었어. 다시 물어봐 줄래?";
       GLOG.push({k:(Q.name||"")+" "+(it.no||Q.i+1)+"번",q:(kind?GASK[kind].slice(0,16):q.slice(0,40)),at:Date.now()});GLOG=GLOG.slice(-30);try{localStorage.setItem("grum-study",JSON.stringify(GLOG))}catch(e){}
     }catch(e){
       if(e&&e.name==="AbortError")return;
-      body.textContent=e&&e.code==="rate_limited"?"지금은 질문이 많아서 잠깐 쉬어야 해. 조금 뒤에 다시 물어봐.":e&&e.code==="not_granted"?"구름이를 부르는 걸 허락해야 대답할 수 있어.":"대답하지 못했어 ("+((e&&e.message)||"연결 문제")+")";
-      if(e&&e.code==="not_granted")$("#s-grum").hidden=true;
+      body.textContent=aiErr(e);
+      if(e&&e.code==="not_granted"){GS=null;if(!grumOn())$("#s-grum").hidden=true}
     }finally{$("#g-ask").disabled=false}
   }
+  /* ☁️ 구름이 해설: 답안을 볼 때 문제마다 한 번 써 두고(이 기기 + 구름에 저장), 다음부터는 바로 보여요 */
+  var GEXB={},GEXF={};
+  function gexGet(k){var v=null;try{v=localStorage.getItem("ek-gex:"+k)}catch(e){}return v||GEX[k]||""}
+  function gexSet(k,t){try{localStorage.setItem("ek-gex:"+k,t)}catch(e){}GEX[k]=t;if(DOC)gcall("/v1/sync",{method:"PUT",body:{items:[{k:"dandabRestore:gex:"+k,v:t,updated:Date.now()}]}}).catch(function(){})}
+  function gexRender(k,busy,err){
+    var b=$("#gex");if(!b||Q.keys[Q.i]!==k)return;b.textContent="";b.appendChild(h("h4",null,"☁️ 구름이 해설"));
+    if(GEXB[k]){b.appendChild(h("div",{id:"gex-t"},busy||"구름이가 해설을 쓰는 중…"));return}
+    var t=gexGet(k);
+    if(t){b.appendChild(h("div",null,t));var r=h("div",{class:"row"}),re=h("button",{type:"button"},"🔁 다시 써 줘");re.onclick=function(){gexMake(k,true)};r.appendChild(re);b.appendChild(r);return}
+    if(err)b.appendChild(h("p",{class:"help"},err));
+    if(!aiOn()){b.appendChild(h("p",{class:"help"},"구름 서버를 연결하면 구름이가 문제마다 해설을 적어 줘요. 단답카드 홈의 ⚙ 설정 → AI · 동기화에서 연결할 수 있어요."));return}
+    var go=h("button",{type:"button"},"✍️ 구름이 해설 받기"),r2=h("div",{class:"row"});go.onclick=function(){gexMake(k,true)};r2.appendChild(go);b.appendChild(r2);
+  }
+  function gexAuto(){var k=Q.keys[Q.i];if(!k||GEXB[k]||GEXF[k]||gexGet(k)||!aiOn()||ls("ek-gex-auto")==="0")return;gexMake(k)}
+  async function gexMake(k,force){
+    if(GEXB[k])return;var it=IT[k];GEXB[k]=1;delete GEXF[k];gexRender(k);
+    try{
+      var imgs=await aiImgs(it);
+      var p=gPre(it,imgs.length)+"요청: 이 문제의 해설을 적어 줘. 순서: ① 핵심 개념 한두 줄 ② 풀이 단계 (공식 → 값 대입 → 계산 → 단위, 한 줄에 한 단계) ③ 시험장에서 기억할 요령 한 줄. 정답 요약·공식 답안과 다른 답을 내지 말고, 확실하지 않은 수치는 '확인 필요'라고 적어.";
+      var t=await aiAsk(p,imgs,{onText:function(e){var x=$("#gex-t");if(x&&Q.keys[Q.i]===k)x.textContent=e.text}});
+      t=String(t||"").trim();if(!t)throw {message:"대답이 비었어요"};
+      delete GEXB[k];gexSet(k,t);gexRender(k);
+    }catch(e){delete GEXB[k];GEXF[k]=1;gexRender(k,null,"해설을 받지 못했어요. "+aiErr(e))}
+  }
+  $("#g-auto").checked=ls("ek-gex-auto")!=="0";
+  $("#g-auto").onchange=function(){ls("ek-gex-auto",this.checked?null:"0");if(this.checked&&Q.ans)gexAuto()};
   $("#s-grum").onclick=function(){var it=IT[Q.keys[Q.i]];$("#g-ctx").textContent="지금 문제: "+(Q.name||"")+" "+(it.no||Q.i+1)+"번 · 구름이가 문제"+(it.t==="img"?"·답안 그림":"")+"을 같이 봐요";$("#g-out").hidden=true;$("#sh-grid").hidden=true;$("#sh-score").hidden=true;$("#sh-grum").hidden=false};
   $("#g-ask").onclick=function(){gask(null)};
   $$("#sh-grum [data-g]").forEach(function(b){b.onclick=function(){gask(b.getAttribute("data-g"))}});
@@ -854,7 +920,23 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   function inkSaveNow(){if(INK.k&&INK.dirty){if(INK.s.length)ls("ek-ink:"+INK.k,JSON.stringify(INK.s));else ls("ek-ink:"+INK.k,null);INK.dirty=false}}
   function inkLoad(k){INK.k=k;INK.r=[];INK.s=[];try{INK.s=JSON.parse(ls("ek-ink:"+k)||"[]")||[]}catch(e){}requestAnimationFrame(sizeInk)}
   function pt(e){var r=cv.getBoundingClientRect();return [+((e.clientX-r.left)/INK.W).toFixed(4),+((e.clientY-r.top)/INK.W).toFixed(4)]}
-  cv.addEventListener("pointerdown",function(e){if(INK.tool==="hand")return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.s.push(INK.cur);INK.r=[];INK.dirty=true;stroke(INK.cur)});
+  /* S펜을 한 번이라도 쓰면 그다음부터 손가락은 글씨를 안 쓰고 화면을 밀거나 두 손가락으로 확대·축소해요 (손바닥이 닿아도 선이 안 그어져요) */
+  function startStroke(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.curT=e.pointerType;INK.s.push(INK.cur);INK.r=[];INK.dirty=true;stroke(INK.cur)}
+  cv.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="pen")INK.penSeen=true;
+    if(INK.tool==="hand"||PZ.mode)return;
+    if(e.pointerType==="touch"&&(INK.penSeen||INK.cur))return;
+    startStroke(e);
+  });
+  /* 손 모드에서 펜을 문제에 대면 바로 펜으로 바뀌어 써져요 */
+  $("#pq").addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="pen"||INK.tool!=="hand")return;
+    INK.penSeen=true;
+    var er=(e.button===5||(e.buttons&32)===32);
+    $(er?"[data-tool=er]":"[data-tool=pen]").click();
+    startStroke(e);
+  });
+  function dropFingerStroke(){if(INK.cur&&INK.curT==="touch"){var i=INK.s.indexOf(INK.cur);if(i>-1)INK.s.splice(i,1);INK.cur=null;redraw()}}
   cv.addEventListener("pointermove",function(e){if(!INK.cur||e.pointerId!==INK.cur.id)return;INK.cur.p.push(pt(e));redraw()});
   ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){if(INK.cur){delete INK.cur.id;INK.cur=null;inkSaveNow()}})});
   $$("[data-tool]").forEach(function(b){b.onclick=function(){INK.tool=b.dataset.tool;$$("[data-tool]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});cv.classList.toggle("hand",INK.tool==="hand")}});
@@ -864,6 +946,82 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   $("#i-trash").onclick=function(){if(!INK.s.length)return;var b=this;twice(b,"!",function(){b.textContent="🗑";INK.r=INK.s.slice();INK.s=[];INK.dirty=true;redraw();inkSaveNow();toast("필기를 지웠어요 · ↷로 되살릴 수 있어요")})};
   window.addEventListener("resize",function(){if(!$("#study").hidden)sizeInk()});
   window.addEventListener("pagehide",function(){inkSaveNow();saveLocal()});
+
+  /* ---- 확대·축소: 두 손가락으로 벌리거나 ＋/－ 버튼. 화면 폭 자체를 키워서 필기도 같이 커지고 그대로 이어서 쓸 수 있어요 ---- */
+  var ZM=1,PZ={mode:null},zT=null;
+  function zApply(live){
+    var pn=$("#panes");pn.style.width=ZM===1?"":(ZM*100)+"%";pn.style.maxWidth=ZM===1?"":(1400*ZM)+"px";pn.style.setProperty("--z",ZM);
+    $("#z-lbl").textContent=Math.round(ZM*100)+"%";$("#z-out").disabled=ZM<=1;$("#z-in").disabled=ZM>=4;
+    if(!live){clearTimeout(zT);zT=setTimeout(function(){requestAnimationFrame(sizeInk)},60)}
+  }
+  function zSet(z,ax,ay,cx0,cy0,z0,live){
+    var st=$("#stage"),r=st.getBoundingClientRect();z=Math.max(1,Math.min(4,Math.round(z*100)/100));
+    if(ax==null){ax=r.width/2;ay=r.height/2}else{ax-=r.left;ay-=r.top}
+    if(z0==null){z0=ZM;cx0=st.scrollLeft+ax;cy0=st.scrollTop+ay}
+    ZM=z;zApply(live);st.scrollLeft=cx0*z/z0-ax;st.scrollTop=cy0*z/z0-ay;
+  }
+  $("#z-in").onclick=function(){zSet(ZM+0.25)};
+  $("#z-out").onclick=function(){zSet(ZM-0.25)};
+  $("#z-lbl").onclick=function(){zSet(1)};
+  (function(){
+    var st=$("#stage");
+    function d2(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+    function mid(a,b){return [(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}
+    st.addEventListener("touchstart",function(e){
+      if(e.touches.length===2){
+        dropFingerStroke();var a=e.touches[0],b=e.touches[1],m=mid(a,b),r=st.getBoundingClientRect();
+        PZ={mode:"pinch",d:d2(a,b)||1,z:ZM,cx:st.scrollLeft+m[0]-r.left,cy:st.scrollTop+m[1]-r.top};e.preventDefault();
+      }else if(e.touches.length===1&&INK.tool!=="hand"&&INK.penSeen&&e.target===cv){
+        var t=e.touches[0];PZ={mode:"pan",x:t.clientX,y:t.clientY,sl:st.scrollLeft,stp:st.scrollTop};
+      }
+    },{passive:false});
+    st.addEventListener("touchmove",function(e){
+      if(PZ.mode==="pinch"&&e.touches.length>=2){e.preventDefault();var a=e.touches[0],b=e.touches[1],m=mid(a,b);zSet(PZ.z*d2(a,b)/PZ.d,m[0],m[1],PZ.cx,PZ.cy,PZ.z,true)}
+      else if(PZ.mode==="pan"&&e.touches.length===1){e.preventDefault();var t=e.touches[0];st.scrollLeft=PZ.sl-(t.clientX-PZ.x);st.scrollTop=PZ.stp-(t.clientY-PZ.y)}
+    },{passive:false});
+    function end(e){if(PZ.mode==="pinch"&&e.touches.length<2){PZ={mode:null};zApply(false)}else if(PZ.mode==="pan"&&!e.touches.length)PZ={mode:null}}
+    st.addEventListener("touchend",end);st.addEventListener("touchcancel",end);
+  })();
+
+  /* ---- 오른쪽 아래 맞음·틀림 창: 위쪽 ⋯⋯ 을 끌어서 옮겨요. 자리는 이 기기에 기억하고, 두 번 누르면 원래 자리로 ---- */
+  (function(){
+    var nb=$("#navbox"),gp=$("#nav-grip"),KEY="ek-navpos",drag=null,lastTap=0;
+    function place(x,y){if(!nb.classList.contains("moved"))nb.style.width=nb.offsetWidth+"px";var w=nb.offsetWidth,hh=nb.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;x=Math.max(6,Math.min(vw-w-6,x));y=Math.max(6,Math.min(vh-hh-6,y));nb.style.left=x+"px";nb.style.top=y+"px";nb.classList.add("moved");return [x,y]}
+    function load(){var p=null;try{p=JSON.parse(ls(KEY)||"null")}catch(e){}if(!p){nb.classList.remove("moved");nb.style.left="";nb.style.top="";nb.style.width="";return}place(p.fx*window.innerWidth,p.fy*window.innerHeight)}
+    function reset(){ls(KEY,null);load();toast("맞음·틀림 창을 원래 자리로 옮겼어요")}
+    gp.addEventListener("pointerdown",function(e){e.preventDefault();var r=nb.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false,id:e.pointerId};try{gp.setPointerCapture(e.pointerId)}catch(x){}nb.classList.add("dragging")});
+    gp.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;drag.moved=true;place(e.clientX-drag.dx,e.clientY-drag.dy)});
+    function up(e){if(!drag)return;nb.classList.remove("dragging");
+      if(drag.moved){var r=nb.getBoundingClientRect();ls(KEY,JSON.stringify({fx:r.left/window.innerWidth,fy:r.top/window.innerHeight}))}
+      else{var now=Date.now();if(now-lastTap<400)reset();lastTap=now}
+      drag=null}
+    gp.addEventListener("pointerup",up);gp.addEventListener("pointercancel",up);
+    gp.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();reset()}});
+    window.addEventListener("resize",function(){if(nb.classList.contains("moved"))load()});
+    window.__navLoad=load;
+  })();
+
+  /* ---- 🔎 구글 AI: 지금 문제 글(사진 문제는 사진에서 읽은 글·회차·번호)과 정답을 넣어 구글 AI 모드로 바로 검색해요 ---- */
+  function gaiText(){
+    var k=Q.keys[Q.i],it=IT[k];if(!it)return "";
+    var body=it.t==="img"?(it.txt||""):String(it.q||""),ans=it.t==="img"?(it.ans||[]).join(" / "):(it.a||[]).join(" / ");
+    var head="["+SUBJS[SUBJ].name+" 실기 기출] "+(Q.name||"")+" "+(it.no||Q.i+1)+"번"+(it.pts?" ("+it.pts+"점)":"");
+    return (head+" 문제를 단계별로 풀이해 주세요. 공식 → 값 대입 → 계산 → 단위 순서로, 왜 그 공식을 쓰는지도 알려 주세요.\n문제: "+(body||"(문제 글이 없어요. 위 회차·번호의 기출문제를 찾아 풀이해 주세요)")+(ans?"\n정답: "+ans:"")).slice(0,1800);
+  }
+  function copyQImg(it){
+    try{if(!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)||it.t!=="img"||!IMG[it.q])return Promise.resolve(false);
+      var pr=new Promise(function(res,rej){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);c.toBlob(function(b){b?res(b):rej()},"image/png")};im.onerror=rej;im.src=src(it.q)});
+      return navigator.clipboard.write([new ClipboardItem({"image/png":pr})]).then(function(){return true},function(){return false});
+    }catch(e){return Promise.resolve(false)}
+  }
+  /* 링크(새 탭)로 열어요: 앱에서는 문제 화면 위에 구글 AI 창이 뜨고, 닫으면 풀던 문제로 돌아와요 */
+  $("#s-gai").onclick=function(){
+    var it=IT[Q.keys[Q.i]],t=gaiText();if(!t)return;
+    this.href="https://www.google.com/search?udm=50&hl=ko&q="+encodeURIComponent(t);
+    if(it.t==="img"&&!it.txt)copyQImg(it).then(function(ok){if(ok)toast("문제 사진을 복사했어요 · 구글 AI 칸에 붙여 넣으면 사진으로도 물어볼 수 있어요")});
+    else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(function(){});
+  };
+  zApply(true);
   /* ----- engineering calculator (own parser, no eval): SHIFT · SOLVE · S⇔D · inverse trig · complex · units ----- */
   var CALC={expr:"",ans:{re:0,im:0},x:0,shift:false,ang:"deg",disp:"dec",done:false,last:undefined,lastC:null,solve:null};
   function Cx(re,im){return {re:re,im:im||0}}
