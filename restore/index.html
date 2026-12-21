@@ -118,7 +118,8 @@ select{background:var(--surface);color:var(--fg);border:1px solid var(--line);bo
 .ink .dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--surface)}
 .ink button.col[aria-pressed="true"] .dot{outline:2px solid var(--accent)}
 .ink .sep{width:1px;height:22px;background:var(--line);margin:0 2px;flex:none}
-.stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;position:relative;touch-action:pan-x pan-y}
+.stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;position:relative;touch-action:pan-x pan-y;overscroll-behavior:none}
+.stage.lock{overflow:hidden;touch-action:none}
 .ink button.zl{width:auto;min-width:52px;border-radius:12px;padding:0 6px;font-size:13px;font-weight:700}
 .navbox .grip{display:flex;align-items:center;justify-content:center;height:22px;margin:-6px -6px -2px;border-radius:8px;color:var(--muted);font-size:14px;letter-spacing:2px;cursor:grab;touch-action:none;user-select:none}
 .navbox.dragging{opacity:.85;box-shadow:0 10px 30px rgb(0 0 0 / .25)}
@@ -1001,7 +1002,8 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   function inkLoad(k){INK.k=k;INK.r=[];INK.s=[];try{INK.s=JSON.parse(ls("ek-ink:"+k)||"[]")||[]}catch(e){}requestAnimationFrame(sizeInk)}
   function pt(e){var r=cv.getBoundingClientRect();return [+((e.clientX-r.left)/INK.W).toFixed(4),+((e.clientY-r.top)/INK.W).toFixed(4)]}
   /* S펜을 한 번이라도 쓰면 그다음부터 손가락은 글씨를 안 쓰고 화면을 밀거나 두 손가락으로 확대·축소해요 (손바닥이 닿아도 선이 안 그어져요) */
-  function startStroke(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.curT=e.pointerType;INK.s.push(INK.cur);INK.r=[];INK.dirty=true;stroke(INK.cur)}
+  function lockStage(){var st=$("#stage");if(st)st.classList.toggle("lock",INK.tool!=="hand"||!!INK.cur)}
+  function startStroke(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.curT=e.pointerType;INK.s.push(INK.cur);INK.r=[];INK.dirty=true;lockStage();stroke(INK.cur)}
   /* 필기 칸은 늘 펜을 받아요(touch-action:none): 펜을 대도 문제가 위아래로 밀리지 않고, 손 모드에서 펜을 대면 바로 펜으로 바뀌어 써져요.
      손가락은 문제 위에서 한 손가락=밀기, 두 손가락=확대·축소 */
   var LPD=null;
@@ -1015,8 +1017,8 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   cv.addEventListener("contextmenu",function(e){e.preventDefault()});
   function dropFingerStroke(){if(INK.cur&&INK.curT==="touch"){var i=INK.s.indexOf(INK.cur);if(i>-1)INK.s.splice(i,1);INK.cur=null;redraw()}}
   cv.addEventListener("pointermove",function(e){if(!INK.cur||e.pointerId!==INK.cur.id)return;INK.cur.p.push(pt(e));redraw()});
-  ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){if(INK.cur){delete INK.cur.id;INK.cur=null;inkSaveNow()}})});
-  $$("[data-tool]").forEach(function(b){b.onclick=function(){INK.tool=b.dataset.tool;$$("[data-tool]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});cv.classList.toggle("hand",INK.tool==="hand")}});
+  ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){if(INK.cur){delete INK.cur.id;INK.cur=null;inkSaveNow()}lockStage()})});
+  $$("[data-tool]").forEach(function(b){b.onclick=function(){INK.tool=b.dataset.tool;$$("[data-tool]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});cv.classList.toggle("hand",INK.tool==="hand");PZ={mode:null};lockStage()}});
   $$("[data-col]").forEach(function(b){b.onclick=function(){INK.col=b.dataset.col;$$("[data-col]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(INK.tool==="hand"||INK.tool==="er")$("[data-tool=pen]").click()}});
   $("#i-undo").onclick=function(){if(INK.s.length){INK.r.push(INK.s.pop());INK.dirty=true;redraw();inkSaveNow()}};
   $("#i-redo").onclick=function(){if(INK.r.length){INK.s.push(INK.r.pop());INK.dirty=true;redraw();inkSaveNow()}};
@@ -1056,10 +1058,11 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
         return;
       }
       var f=fing(e.touches);
+      if(INK.cur||INK.tool!=="hand"){if(e.cancelable)e.preventDefault();PZ={mode:null};return}
       if(f.length===2){
         dropFingerStroke();var a=f[0],b=f[1],m=mid(a,b),r=st.getBoundingClientRect();
         PZ={mode:"pinch",d:d2(a,b)||1,z:ZM,cx:st.scrollLeft+m[0]-r.left,cy:st.scrollTop+m[1]-r.top};e.preventDefault();
-      }else if(f.length===1&&e.touches.length===1&&e.target===cv&&(INK.tool==="hand"||INK.penSeen)){
+      }else if(f.length===1&&e.touches.length===1&&e.target===cv&&INK.tool==="hand"){
         var t=f[0];PZ={mode:"pan",x:t.clientX,y:t.clientY,sl:st.scrollLeft,stp:st.scrollTop};
       }
     },{passive:false});
