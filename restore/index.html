@@ -326,7 +326,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
       <button type="button" id="i-trash" aria-label="필기 모두 지우기">🗑</button>
       <span class="sep"></span>
       <button type="button" id="z-out" aria-label="작게 보기">－</button>
-      <button type="button" class="zl" id="z-lbl" aria-label="원래 크기로">100%</button>
+      <button type="button" class="zl" id="z-lbl" aria-label="원래 크기로">100%</button><span id="ink-auto" role="status" style="font-size:12px;color:var(--muted);white-space:nowrap">자동 · 펜=쓰기 손=줌</span>
       <button type="button" id="z-in" aria-label="크게 보기">＋</button>
     </div>
   </div>
@@ -1002,16 +1002,16 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   function inkLoad(k){INK.k=k;INK.r=[];INK.s=[];try{INK.s=JSON.parse(ls("ek-ink:"+k)||"[]")||[]}catch(e){}requestAnimationFrame(sizeInk)}
   function pt(e){var r=cv.getBoundingClientRect();return [+((e.clientX-r.left)/INK.W).toFixed(4),+((e.clientY-r.top)/INK.W).toFixed(4)]}
   /* S펜을 한 번이라도 쓰면 그다음부터 손가락은 글씨를 안 쓰고 화면을 밀거나 두 손가락으로 확대·축소해요 (손바닥이 닿아도 선이 안 그어져요) */
-  function lockStage(){var st=$("#stage");if(st)st.classList.toggle("lock",INK.tool!=="hand"||!!INK.cur)}
+  function lockStage(){var st=$("#stage");if(st)st.classList.toggle("lock",!!INK.cur)}
+  function inkAuto(t){var el=$("#ink-auto");if(el)el.textContent=t}
   function startStroke(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.curT=e.pointerType;INK.s.push(INK.cur);INK.r=[];INK.dirty=true;lockStage();stroke(INK.cur)}
   /* 필기 칸은 늘 펜을 받아요(touch-action:none): 펜을 대도 문제가 위아래로 밀리지 않고, 손 모드에서 펜을 대면 바로 펜으로 바뀌어 써져요.
      손가락은 문제 위에서 한 손가락=밀기, 두 손가락=확대·축소 */
   var LPD=null;
   cv.addEventListener("pointerdown",function(e){
-    if(e.pointerType==="touch")LPD={e:e,at:Date.now()};
-    if(e.pointerType==="pen"){INK.penSeen=true;e.preventDefault();if(INK.tool==="hand")$("[data-tool=pen]").click()}
-    if(INK.tool==="hand"||PZ.mode)return;
-    if(e.pointerType==="touch"&&(INK.penSeen||INK.cur))return;
+    if(e.pointerType==="touch"){LPD={e:e,at:Date.now()};inkAuto("자동 · 손=줌·밀기");return}
+    if(e.pointerType==="pen"){INK.penSeen=true;e.preventDefault();inkAuto("자동 · 펜=쓰기");if(INK.tool==="hand")$("[data-tool=pen]").click()}
+    if(INK.tool==="hand"||PZ.mode||INK.cur)return;
     startStroke(e);
   });
   cv.addEventListener("contextmenu",function(e){e.preventDefault()});
@@ -1058,11 +1058,11 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
         return;
       }
       var f=fing(e.touches);
-      if(INK.cur||INK.tool!=="hand"){if(e.cancelable)e.preventDefault();PZ={mode:null};return}
+      if(INK.cur){if(e.cancelable)e.preventDefault();PZ={mode:null};return}
       if(f.length===2){
         dropFingerStroke();var a=f[0],b=f[1],m=mid(a,b),r=st.getBoundingClientRect();
         PZ={mode:"pinch",d:d2(a,b)||1,z:ZM,cx:st.scrollLeft+m[0]-r.left,cy:st.scrollTop+m[1]-r.top};e.preventDefault();
-      }else if(f.length===1&&e.touches.length===1&&e.target===cv&&INK.tool==="hand"){
+      }else if(f.length===1&&e.touches.length===1&&e.target===cv){
         var t=f[0];PZ={mode:"pan",x:t.clientX,y:t.clientY,sl:st.scrollLeft,stp:st.scrollTop};
       }
     },{passive:false});
