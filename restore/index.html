@@ -993,18 +993,22 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
 
   /* ---- ink (필기) ---- */
   var cv=$("#inkc"),cx=cv.getContext("2d"),INK={k:null,s:[],r:[],tool:"hand",col:"#1c1f24",cur:null,W:1,dirty:false};
-  function sizeInk(){var p=$("#pq"),w=p.clientWidth,hh=p.clientHeight,d=window.devicePixelRatio||1;if(!w)return;INK.W=w;cv.width=Math.round(w*d);cv.height=Math.round(hh*d);cx.setTransform(d,0,0,d,0,0);redraw()}
+  function sizeInk(){var p=$("#pq"),w=p.clientWidth,hh=p.clientHeight,d=window.devicePixelRatio||1;if(!w)return;INK.W=w;INK.H=hh;cv.width=Math.round(w*d);cv.height=Math.round(hh*d);cx.setTransform(d,0,0,d,0,0);redraw()}
+  /* 그림이 늦게 뜨거나 줌·답안 분할로 문제 칸 크기가 바뀌면 캔버스도 바로 같은 크기로 맞춰요.
+     안 맞추면 캔버스 그림이 늘어나 펜을 댄 지점과 그려지는 지점이 어긋나요 */
+  if(window.ResizeObserver){var inkROt=null;new ResizeObserver(function(){if(INK.cur||(typeof PZ!=="undefined"&&PZ.mode==="pinch"))return;cancelAnimationFrame(inkROt);inkROt=requestAnimationFrame(sizeInk)}).observe($("#pq"))}
   function stroke(s){var p=s.p,W=INK.W;if(!p.length)return;cx.save();
     cx.globalCompositeOperation=s.t==="er"?"destination-out":"source-over";cx.globalAlpha=s.t==="hl"?.32:1;cx.strokeStyle=s.t==="hl"?"#ffd400":s.c;cx.lineWidth=(s.t==="er"?.045:s.t==="hl"?.022:.0035)*W;cx.lineCap=cx.lineJoin="round";
     cx.beginPath();cx.moveTo(p[0][0]*W,p[0][1]*W);for(var i=1;i<p.length;i++)cx.lineTo(p[i][0]*W,p[i][1]*W);if(p.length===1)cx.lineTo(p[0][0]*W+.1,p[0][1]*W);cx.stroke();cx.restore()}
   function redraw(){cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.restore();INK.s.forEach(stroke)}
   function inkSaveNow(){if(INK.k&&INK.dirty){if(INK.s.length)ls("ek-ink:"+INK.k,JSON.stringify(INK.s));else ls("ek-ink:"+INK.k,null);INK.dirty=false}}
   function inkLoad(k){INK.k=k;INK.r=[];INK.s=[];try{INK.s=JSON.parse(ls("ek-ink:"+k)||"[]")||[]}catch(e){}requestAnimationFrame(sizeInk)}
-  function pt(e){var r=cv.getBoundingClientRect();return [+((e.clientX-r.left)/INK.W).toFixed(4),+((e.clientY-r.top)/INK.W).toFixed(4)]}
+  /* 좌표는 옛 너비(INK.W)가 아니라 지금 화면에 보이는 캔버스 너비로 나눠요: 줌 직후에도 댄 지점 그대로 찍혀요 */
+  function pt(e){var r=cv.getBoundingClientRect(),w=r.width||INK.W;return [+((e.clientX-r.left)/w).toFixed(4),+((e.clientY-r.top)/w).toFixed(4)]}
   /* S펜을 한 번이라도 쓰면 그다음부터 손가락은 글씨를 안 쓰고 화면을 밀거나 두 손가락으로 확대·축소해요 (손바닥이 닿아도 선이 안 그어져요) */
   function lockStage(){var st=$("#stage");if(st)st.classList.toggle("lock",!!INK.cur)}
   function inkAuto(t){var el=$("#ink-auto");if(el)el.textContent=t}
-  function startStroke(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.curT=e.pointerType;INK.s.push(INK.cur);INK.r=[];INK.dirty=true;lockStage();stroke(INK.cur)}
+  function startStroke(e){e.preventDefault();var p=$("#pq");if(p.clientWidth!==INK.W||p.clientHeight!==INK.H)sizeInk();try{cv.setPointerCapture(e.pointerId)}catch(x){}INK.cur={t:INK.tool,c:INK.col,p:[pt(e)],id:e.pointerId};INK.curT=e.pointerType;INK.s.push(INK.cur);INK.r=[];INK.dirty=true;lockStage();stroke(INK.cur)}
   /* 필기 칸은 늘 펜을 받아요(touch-action:none): 펜을 대도 문제가 위아래로 밀리지 않고, 손 모드에서 펜을 대면 바로 펜으로 바뀌어 써져요.
      손가락은 문제 위에서 한 손가락=밀기, 두 손가락=확대·축소 */
   var LPD=null;
@@ -1016,7 +1020,7 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   });
   cv.addEventListener("contextmenu",function(e){e.preventDefault()});
   function dropFingerStroke(){if(INK.cur&&INK.curT==="touch"){var i=INK.s.indexOf(INK.cur);if(i>-1)INK.s.splice(i,1);INK.cur=null;redraw()}}
-  cv.addEventListener("pointermove",function(e){if(!INK.cur||e.pointerId!==INK.cur.id)return;INK.cur.p.push(pt(e));redraw()});
+  cv.addEventListener("pointermove",function(e){if(!INK.cur||e.pointerId!==INK.cur.id)return;var evs=e.getCoalescedEvents?e.getCoalescedEvents():null;if(evs&&evs.length)evs.forEach(function(x){INK.cur.p.push(pt(x))});else INK.cur.p.push(pt(e));redraw()});
   ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){if(INK.cur){delete INK.cur.id;INK.cur=null;inkSaveNow()}lockStage()})});
   $$("[data-tool]").forEach(function(b){b.onclick=function(){INK.tool=b.dataset.tool;$$("[data-tool]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});cv.classList.toggle("hand",INK.tool==="hand");PZ={mode:null};lockStage()}});
   $$("[data-col]").forEach(function(b){b.onclick=function(){INK.col=b.dataset.col;$$("[data-col]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(INK.tool==="hand"||INK.tool==="er")$("[data-tool=pen]").click()}});
