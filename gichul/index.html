@@ -88,7 +88,7 @@ function selfCard(q,d){
  function mark(r){var s=load();s[q.id]=r;save(s);fb.className=r?"fb ok":"fb bad";fb.textContent=r?"⭕ 맞음으로 적어 뒀어요.":"❌ 틀림으로 적어 뒀어요. 힌트를 보고 다시 그려 보세요.";d.querySelector(".d").textContent=r?"✓":"";setProg()}
  ok.onclick=function(){mark(true)};ng.onclick=function(){mark(false)};
 }
-function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)&&(year==="all"||x.round.slice(0,4)===year)}).sort(function(p,q){return p.round<q.round?1:p.round>q.round?-1:(p.no-q.no)||(p.id<q.id?-1:1)})}
+function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)&&(year==="all"||x.round.slice(0,4)===year)}).sort(function(p,q){return p.round<q.round?1:p.round>q.round?-1:((p.kind||"").localeCompare(q.kind||""))||(p.no-q.no)||(p.id<q.id?-1:1)})}
 function render(){
  var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
  tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;year="all";topic="all";render()};tabs.appendChild(b)});
@@ -100,7 +100,7 @@ function render(){
  list.innerHTML="";
  its.forEach(function(q){
   var d=el("details");var rd=q.round.split("-");
-  d.appendChild(el("summary",null,"<span class='a'>"+esc(rd[0])+"년 "+esc(rd[1])+"회 "+q.no+"번</span>"+esc(q.topic)+"<span class='d'>"+(st[q.id]===true?"✓":"")+"</span>"));
+  d.appendChild(el("summary",null,"<span class='a'>"+esc(rd[0])+"년 "+esc(rd[1])+"회 "+(q.kind?esc(q.kind)+" ":"")+q.no+"번</span>"+esc(q.topic)+"<span class='d'>"+(st[q.id]===true?"✓":"")+"</span>"));
   d.appendChild(el("div","meta",[q.pts?q.pts+"점":"",q.src||"",q.cnt?"출제 "+q.cnt+"회":""].filter(Boolean).map(esc).join(" · ")));
   d.appendChild(el("div","qt",esc(q.q)));
   (q.figs||[]).forEach(function(f){d.appendChild(fig(f,"문제 그림"))});
