@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" font-family="sans-serif" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="300" y="22" font-size="15" text-anchor="middle" fill="#111" stroke="none">지게차 안정 조건: W × a ≤ G × b (앞바퀴 = 받침점)</text>
+<line x1="40" y1="270" x2="560" y2="270" stroke-width="2"/>
+<rect x="270" y="150" width="200" height="80" stroke-width="2.5" fill="#f3efe6"/>
+<line x1="250" y1="90" x2="250" y2="250" stroke-width="3"/>
+<line x1="250" y1="250" x2="150" y2="250" stroke-width="3"/>
+<rect x="150" y="200" width="90" height="48" stroke-width="2.5" fill="#e9eef7"/>
+<text x="195" y="229" font-size="15" text-anchor="middle" fill="#111" stroke="none">W 화물</text>
+<circle cx="300" cy="248" r="22" stroke-width="2.5"/>
+<circle cx="440" cy="248" r="22" stroke-width="2.5"/>
+<polygon points="300,270 290,290 310,290" fill="#b5532d" stroke="#b5532d"/>
+<text x="300" y="308" font-size="13" text-anchor="middle" fill="#b5532d" stroke="none">앞바퀴(받침점)</text>
+<circle cx="400" cy="190" r="6" fill="#111"/>
+<text x="410" y="185" font-size="14" fill="#111" stroke="none">G 차체 무게중심</text>
+<line x1="195" y1="130" x2="195" y2="196" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M 195 196 l -5 -10 m 5 10 l 5 -10" stroke="#1f5fa8" stroke-width="2.5"/>
+<line x1="400" y1="196" x2="400" y2="240" stroke="#2f7d3a" stroke-width="2.5"/>
+<path d="M 400 240 l -5 -10 m 5 10 l 5 -10" stroke="#2f7d3a" stroke-width="2.5"/>
+<line x1="195" y1="330" x2="300" y2="330" stroke="#1f5fa8"/>
+<text x="247" y="348" font-size="14" text-anchor="middle" fill="#1f5fa8" stroke="none">a = 0.5 m</text>
+<line x1="300" y1="330" x2="400" y2="330" stroke="#2f7d3a"/>
+<text x="350" y="324" font-size="14" text-anchor="middle" fill="#2f7d3a" stroke="none">b = 1 m</text>
+<line x1="195" y1="322" x2="195" y2="338"/><line x1="300" y1="322" x2="300" y2="338"/><line x1="400" y1="322" x2="400" y2="338"/>
+<text x="470" y="80" font-size="14" text-anchor="middle" fill="#333" stroke="none">W × 0.5 ≤ 1 × 1</text>
+<text x="470" y="102" font-size="14" text-anchor="middle" fill="#333" stroke="none">→ W ≤ 2 톤</text>
+</svg>
