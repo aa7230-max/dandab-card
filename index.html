@@ -1165,6 +1165,14 @@ details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:1
       <input type="password" id="ai-grum-t" placeholder="서버 비밀번호 (구름 앱 개발자 설정과 같은 값)" aria-label="구름 서버 비밀번호" autocomplete="off">
       <div class="row"><button type="button" class="ghost sm" id="ai-grum-save">연결</button><button type="button" class="ghost sm" id="ai-grum-off">끊기</button></div>
     </div>
+    <div class="aibox" id="cs-box" hidden>
+      <div class="srow"><b>🃏 구름 자동 동기화 <small class="help">(공부 기록 자동 저장 · 새 기기 자동 복원)</small></b><span class="aist" id="cs-st">열쇠 필요</span></div>
+      <input type="password" id="cs-key" placeholder="구름 열쇠 (gk_… 로 시작하는 값)" aria-label="구름 열쇠 (gk_…)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input type="url" id="cs-url" placeholder="https://si-character-server.seacat.workers.dev" aria-label="구름 서버 주소" autocomplete="off">
+      <div class="row"><button type="button" class="ghost sm" id="cs-connect">연결</button><button type="button" class="ghost sm" id="cs-now" disabled>지금 동기화</button><button type="button" class="ghost sm" id="cs-off" disabled>해제</button></div>
+      <button type="button" class="ghost sm" id="cs-shadow-restore" hidden>↩ 덮어쓰기 전 기록 되살리기</button>
+      <p class="help" id="cs-msg" role="status">구름 열쇠(gk_…로 시작하는 값)를 넣고 [연결]을 누르면 끝나요. 구름 서버 비밀번호(APP_TOKEN)가 아니라 gk_ 열쇠예요. 학습 기록이 바뀌면 3초 뒤 저절로 구름에 저장하고, 앱을 새로 깔거나 다른 기기에서 연결하면 저절로 불러와요. 사진·설정·열쇠는 올리지 않아요. (위의 '구름 서버' 무료 AI 연결과는 따로 동작해요.)</p>
+    </div>
     <div class="aibox">
       <div class="srow"><b>🖥 맥미니 Ollama <small class="help">(인터넷 없이 · 맥에서 열 때)</small></b><span class="aist" id="ai-oll-st"></span></div>
       <div class="row"><input type="url" id="ai-oll-u" aria-label="Ollama 주소" style="flex:2"><input type="text" id="ai-oll-m" aria-label="Ollama 모델" style="flex:1"></div>
@@ -4749,4 +4757,4 @@ details.fold .fbody{display:flex;flex-direction:column;gap:12px;padding-bottom:1
   renderSplash();
   initRemote();
 })();
-</script><script defer src="worksheets.js?v=70"></script><script defer src="teach-elec.js?v=70"></script><script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){})}</script></body></html>
+</script><script defer src="worksheets.js?v=70"></script><script defer src="teach-elec.js?v=70"></script><script defer src="clover-sync.js?v=1"></script><script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){})}</script></body></html>
