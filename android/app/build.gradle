@@ -3,6 +3,33 @@ plugins { id 'com.android.application' }
 // 푸시할 때마다 GitHub Actions 실행 번호가 버전이 돼요 (덮어쓰기 설치 가능)
 def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
 
+// 릴리스 서명 키는 저장소에 넣지 않고 환경변수(GitHub Secrets)로만 받아요.
+// 네 값이 모두 있을 때만 release 서명을 쓰고, 하나도 없으면 debug 서명으로 빌드해요.
+// (일부만 설정된 채로 빌드한 것은 설정 실수이므로 바로 오류를 내요)
+def releaseSigningEnv = [
+    RELEASE_STORE_FILE    : System.getenv('RELEASE_STORE_FILE'),
+    RELEASE_STORE_PASSWORD: System.getenv('RELEASE_STORE_PASSWORD'),
+    RELEASE_KEY_ALIAS     : System.getenv('RELEASE_KEY_ALIAS'),
+    RELEASE_KEY_PASSWORD  : System.getenv('RELEASE_KEY_PASSWORD'),
+]
+def missingSigningEnv = releaseSigningEnv.findAll { k, v -> !v }.keySet().sort()
+def hasReleaseSigning = missingSigningEnv.isEmpty()
+
+if (!hasReleaseSigning && missingSigningEnv.size() < releaseSigningEnv.size()) {
+    throw new GradleException("릴리스 서명 환경변수가 일부만 설정돼 있어요. 빠진 값: ${missingSigningEnv.join(', ')}")
+}
+if (hasReleaseSigning && !file(releaseSigningEnv.RELEASE_STORE_FILE).exists()) {
+    throw new GradleException("릴리스 키 파일(RELEASE_STORE_FILE)을 찾을 수 없어요: ${releaseSigningEnv.RELEASE_STORE_FILE}")
+}
+if (!hasReleaseSigning) {
+    // main 브랜치 CI 빌드에서 키 없이 돌면 debug 서명 APK가 릴리스에 올라가 기존 앱을 덮어쓸 수 없게 돼요.
+    // 그래서 main CI에서는 키가 없으면 빌드를 멈춰요(PR·로컬 빌드는 debug 서명으로 계속 돼요).
+    if (System.getenv('GITHUB_ACTIONS') == 'true' && System.getenv('GITHUB_REF') == 'refs/heads/main') {
+        throw new GradleException("main 브랜치 CI 빌드인데 릴리스 서명 키 환경변수(RELEASE_STORE_FILE·RELEASE_STORE_PASSWORD·RELEASE_KEY_ALIAS·RELEASE_KEY_PASSWORD)가 없어요. debug 서명 APK가 릴리스(app-latest)에 올라가지 않도록 빌드를 멈춰요. GitHub Secrets(DANDAB_KEYSTORE_B64·DANDAB_STORE_PASSWORD·DANDAB_KEY_ALIAS·DANDAB_KEY_PASSWORD)와 .github/workflows/android.yml 변경이 모두 반영됐는지 확인하세요.")
+    }
+    logger.warn("[dandab] 릴리스 서명 키 환경변수(RELEASE_STORE_FILE·RELEASE_STORE_PASSWORD·RELEASE_KEY_ALIAS·RELEASE_KEY_PASSWORD)가 없어 debug 서명으로 빌드해요. 이 APK는 릴리스에 올리면 안 돼요.")
+}
+
 android {
     namespace 'com.seacat.dandab'
     compileSdk 34
@@ -14,11 +41,23 @@ android {
         versionName "1.0." + runNo
     }
     signingConfigs {
-        // 같은 키로 서명해야 새 판을 덮어써서 깔 수 있어요
-        release { storeFile file('release.jks'); storePassword 'dandabcard'; keyAlias 'dandab'; keyPassword 'dandabcard' }
+        // 같은 키로 서명해야 새 판을 덮어써서 깔 수 있어요.
+        // 키는 환경변수(RELEASE_STORE_FILE·RELEASE_STORE_PASSWORD·RELEASE_KEY_ALIAS·RELEASE_KEY_PASSWORD)로만 들어와요.
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseSigningEnv.RELEASE_STORE_FILE)
+                storePassword releaseSigningEnv.RELEASE_STORE_PASSWORD
+                keyAlias releaseSigningEnv.RELEASE_KEY_ALIAS
+                keyPassword releaseSigningEnv.RELEASE_KEY_PASSWORD
+            }
+        }
     }
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.release }
+        release {
+            minifyEnabled false
+            // 키가 없으면 debug 서명으로 빌드해요(검증용). 이 APK는 서명이 달라 기존 앱 위에 덮어쓸 수 없어요.
+            signingConfig hasReleaseSigning ? signingConfigs.release : signingConfigs.debug
+        }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
 }

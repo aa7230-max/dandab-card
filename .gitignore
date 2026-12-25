@@ -1,0 +1,30 @@
+# 서명 키·비밀 값 (저장소에 커밋하지 않아요)
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+
+# 비밀 값이 담긴 로컬 설정
+local.properties
+secrets.properties
+
+# Android / Gradle 빌드 결과물
+build/
+.gradle/
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.cxx/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

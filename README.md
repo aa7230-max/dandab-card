@@ -12,4 +12,9 @@ GitHub Pages 주소를 휴대폰·태블릿 홈 화면에 추가하면, 인터�
 - 🔄 업데이트: 먼저 릴리스에 새 앱이 있는지 보고, 있으면 받아서 설치 화면을 열어요(덮어쓰기라 기록 유지). 없으면 웹 캐시만 비우고 최신 화면을 다시 받은 뒤 '최신 화면이에요 ✓'를 보여줘요.
 - 💾 기록: 앱을 닫을 때마다 공부 기록(localStorage, 연결 설정 제외)을 `다운로드/단답카드/dandab-backup.json`에 자동 백업해요. 새로 깐 뒤 처음 열면 불러올지 물어요.
 - 빌드: `android/`를 바꿔 main에 합치면 GitHub Actions가 APK를 만들어 릴리스 `app-latest`에 `dandab-card.apk`로 올려요 (무료).
-- 앱 자체를 새로 받아야 할 때만 릴리스에서 APK를 다시 깔면 돼요. 같은 키(`android/app/release.jks`)로 서명해 덮어쓰기 설치가 돼요.
+- 앱 자체를 새로 받아야 할 때만 릴리스에서 APK를 다시 깔면 돼요. 같은 키로 서명해 덮어쓰기 설치가 돼요.
+- 서명 키는 저장소에 넣지 않고 GitHub Secrets로만 넣어요. 예전에 저장소 안에 있던 `android/app/release.jks`는 공개 저장소에 노출됐으므로 폐기했고, 새 키를 Secrets에 등록해요:
+  - `DANDAB_KEYSTORE_B64`: 새 keystore 파일을 base64로 인코딩한 값
+  - `DANDAB_STORE_PASSWORD`, `DANDAB_KEY_ALIAS`, `DANDAB_KEY_PASSWORD`
+  - PR 빌드는 Secrets가 없으면 debug 서명으로만 빌드해요. main에 푸시했는데 Secrets가 없거나 일부만 있으면 debug 서명 APK가 릴리스에 올라가지 않도록 빌드를 오류로 멈춰요.
+- 키를 새로 바꾸면 서명이 달라 예전 앱 위에 덮어쓸 수 없어요. 폰에서 앱의 💾 기록 → 지금 백업을 누른 뒤(또는 `다운로드/단답카드/dandab-backup.json` 확인) 앱을 삭제하고 새 APK를 설치해 기록을 불러오세요.
