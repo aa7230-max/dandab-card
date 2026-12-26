@@ -5,14 +5,18 @@
  * 자동으로 되살려 줘요. 수동 백업(dandab-backup.json)·기존 구름 서버(무료 AI) 연결은 그대로예요.
  *
  * 서버 계약 (clover PR #491 · server/src/dandab-sync.js)
- *   GET  {url}/v1/dandab/sync   Authorization: Bearer gk_...
+ *   GET  {url}/v1/dandab/sync   Authorization: Bearer <글래스 열쇠>
  *        → 200 { ok:true, updatedAt, version, data }   (저장 전이면 updatedAt:0, version:0, data:null)
- *   PUT  {url}/v1/dandab/sync   Authorization: Bearer gk_...
+ *   PUT  {url}/v1/dandab/sync   Authorization: Bearer <글래스 열쇠>
  *        본문 { data, clientUpdatedAt?, deviceId? }   → 200 { ok:true, updatedAt, version }
  *        본문 전체 2MiB(2,097,152B) 초과 → 413 · 분당 120회 초과 → 429 · 열쇠 없음/틀림 → 401
+ *   글래스 열쇠 = 구름 앱 → 설정 → 글래스 → [주소·열쇠 보기]에 보이는 값.
+ *   서버(server/src/bridge.js bridgeKey)는 GLASSES_API_KEY/OPENAI_BRIDGE_KEY 가 설정돼 있으면 그 값을,
+ *   없으면 APP_TOKEN 에서 파생한 gk_… 값을 그대로 써요. 그래서 접두사(gk_)로 미리 막지 않고
+ *   서버가 401로 판단하게 둬요.
  *
  * 지키는 선 (공개 저장소)
- *  · 열쇠(gk_...)는 사용자가 넣은 이 기기의 localStorage('dandab-clover-sync-auth')에만 있어요.
+ *  · 열쇠는 사용자가 넣은 이 기기의 localStorage('dandab-clover-sync-auth')에만 있어요.
  *    코드·URL·화면 문구·오류 메시지·로그 어디에도 열쇠 원문을 찍지 않아요.
  *  · 올리는 것은 가벼운 학습 기록만. 사진(data:image) · 손글씨 획 · 연결 설정/열쇠 · 임시 화면 상태는 빼요.
  *    (허용 목록에 있는 키만 올리고, dandab2 안의 사진 값은 지워요 · 본문 전체 2MiB 가드)
@@ -42,6 +46,7 @@
   var TIMEOUT_MS = 15000;                         // 요청 하나의 최대 대기
   var HEARTBEAT_MS = 30000;
   var RELOAD_GUARD_MS = 4000;
+  var AUTH_MSG = "구름 열쇠가 맞지 않아요. 구름 앱 → 설정 → 글래스 → [주소·열쇠 보기]에서 복사한 열쇠(gk_… 또는 설정된 글래스 열쇠)인지 확인해 주세요. (구름 서버 비밀번호 APP_TOKEN은 안 돼요)";
 
   /* ---------- 올리는 키 허용 목록 (tier 가 작을수록 꼭 지켜요) ----------
    * 0 = 핵심 진도 · 1 = 보조 기록 · 2 = 문제별 큰 글(한도가 넘으면 먼저 빼요)
@@ -379,6 +384,7 @@
     loadCfg();
     var state = "off";
     var uiMsg = "";
+    var clearKeyField = false;   // [해제] 때만 입력칸을 비워요 (연결 실패·401 때는 입력한 값을 그대로 둬요)
     var busy = false, again = false, current = null;
     var timer = null, retryTimer = null, heartbeatTimer = null;
     var lastPullAt = 0, lastAttemptAt = 0, lastReloadAt = 0;
@@ -441,7 +447,7 @@
       if (state === "auth" || state === "toolarge" || state === "error") return " err";
       return "";
     }
-    var DEFAULT_HELP = "구름 열쇠(gk_…로 시작하는 값)를 넣고 [연결]을 누르면 끝나요. 구름 서버 비밀번호(APP_TOKEN)가 아니라 gk_ 열쇠예요. " +
+    var DEFAULT_HELP = "구름 앱 → 설정 → 글래스 → [주소·열쇠 보기]에서 복사한 열쇠(gk_… 또는 설정된 글래스 열쇠)를 넣고 [연결]을 누르면 끝나요. 구름 서버 비밀번호(APP_TOKEN)는 안 돼요. " +
       "학습 기록이 바뀌면 3초 뒤 저절로 구름에 저장하고, 앱을 새로 깔거나 다른 기기에서 연결하면 저절로 불러와요. 사진·설정·열쇠는 올리지 않아요. " +
       "(위의 '구름 서버' 무료 AI 연결과는 따로 동작해요.)";
 
@@ -451,7 +457,11 @@
       var st = el("cs-st");
       if (st) { st.textContent = statusText(); st.className = "aist" + statusClass(); }
       var keyEl = el("cs-key");
-      if (keyEl && doc.activeElement !== keyEl) keyEl.value = cfg.key || "";
+      if (keyEl && doc.activeElement !== keyEl) {
+        if (cfg.key) keyEl.value = cfg.key;
+        else if (clearKeyField) { keyEl.value = ""; clearKeyField = false; }
+        // cfg.key 가 비어 있어도(연결 실패·401) 사용자가 입력해 둔 칸 값은 지우지 않아요 — 비우는 건 [해제] 때만
+      }
       var urlEl = el("cs-url");
       if (urlEl && doc.activeElement !== urlEl) urlEl.value = cfg.url || DEFAULT_URL;
       var msgEl = el("cs-msg");
@@ -530,7 +540,7 @@
       if (r && r.status === 401) {
         cfg.authBad = true; saveCfg();
         clearTimer(); if (retryTimer) { clearT(retryTimer); retryTimer = null; }
-        uiMsg = "구름 열쇠가 맞지 않아요. gk_로 시작하는 구름 열쇠인지 확인해 주세요. (구름 서버 비밀번호 APP_TOKEN은 안 돼요)";
+        uiMsg = AUTH_MSG;
         setState("auth");
         return { ok: false, action: "auth" };
       }
@@ -741,12 +751,9 @@
     function connect(keyValue, urlValue) {
       var key = String(keyValue == null ? "" : keyValue).trim();
       var url = normalizeUrl(urlValue);
-      if (!key) { uiMsg = "구름 열쇠(gk_…)를 넣어 주세요."; refreshUI(); return Promise.resolve({ ok: false, action: "need-key" }); }
-      if (!/^gk_/.test(key)) {
-        uiMsg = "구름 열쇠는 gk_로 시작해요. 구름 서버 비밀번호(APP_TOKEN)가 아니라 글래스·단답카드용 구름 열쇠(gk_…)를 넣어 주세요.";
-        refreshUI();
-        return Promise.resolve({ ok: false, action: "bad-key" });
-      }
+      if (!key) { uiMsg = "구름 열쇠를 넣어 주세요. 구름 앱 → 설정 → 글래스 → [주소·열쇠 보기]에서 복사한 값이에요."; refreshUI(); return Promise.resolve({ ok: false, action: "need-key" }); }
+      // 접두사(gk_) 검사는 하지 않아요 — 서버가 설정된 글래스 열쇠(f… 등)를 쓰면 gk_로 시작하지 않고,
+      // 맞는 열쇠인지는 서버(/v1/dandab/sync)가 401로 판단해요.
       if (!/^https:\/\/\S+$/i.test(url)) {
         uiMsg = "구름 서버 주소는 https://로 시작해야 해요.";
         refreshUI();
@@ -767,8 +774,8 @@
           // 열쇠가 틀리면 이전 연결 상태로 되돌려요 (저장은 안 하고, 맞지 않는다고 알려요)
           cfg = prev; saveCfg();
           state = "auth";
-          uiMsg = "구름 열쇠가 맞지 않아요. gk_로 시작하는 열쇠인지 확인해 주세요. (구름 서버 비밀번호 APP_TOKEN은 안 돼요)";
-          refreshUI();
+          uiMsg = AUTH_MSG;
+          refreshUI();   // cfg.key 가 비어 있어도 입력칸에 넣은 값은 그대로 남아요
           return r;
         }
         if (r && r.ok) {
@@ -793,6 +800,7 @@
       cfg.key = ""; cfg.authBad = false; cfg.dirty = false; cfg.localChangedAt = 0;
       cfg.baseUpdatedAt = 0; cfg.version = 0; cfg.lastHash = ""; cfg.flash = "";
       saveCfg();
+      clearKeyField = true;   // 해제할 때만 입력칸을 비워요
       uiMsg = "자동 동기화를 해제했어요. 기록은 이 기기에 그대로 있고, 구름에 있던 기록도 남아 있어요.";
       setState("off");
       return { ok: true, action: "off" };
@@ -839,7 +847,7 @@
     function wireUI() {
       var c = el("cs-connect"); if (c) c.onclick = function () { connect(el("cs-key") ? el("cs-key").value : "", el("cs-url") ? el("cs-url").value : ""); };
       var n = el("cs-now"); if (n) n.onclick = function () {
-        if (!cfg.key) { uiMsg = "먼저 구름 열쇠(gk_…)를 넣고 [연결]을 눌러 주세요."; refreshUI(); return; }
+        if (!cfg.key) { uiMsg = "먼저 구름 열쇠를 넣고 [연결]을 눌러 주세요."; refreshUI(); return; }
         uiMsg = "동기화 중…"; refreshUI(); runSync(true);
       };
       var f = el("cs-off"); if (f) f.onclick = function () { disconnect(); };

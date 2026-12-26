@@ -14,6 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const FAKE_KEY = 'gk_' + '4b'.repeat(20);          // 시험용 가짜 gk_ 열쇠 (실제 아님)
 const OTHER_KEY = 'gk_' + '7c'.repeat(20);
+const FKEY = 'f' + 'test'.repeat(6);                // 시험용 가짜 글래스 열쇠 (gk_로 시작하지 않음 · 실제 아님)
 const T0 = 1900000000000;                            // 2030-03-17 무렵 ms
 
 /* ---------- 가짜 localStorage ---------- */
@@ -67,13 +68,36 @@ function makeServer(o = {}) {
   return s;
 }
 
+/* ---------- 가짜 DOM (cs-* 입력칸·버튼) ---------- */
+function makeDoc() {
+  const els = new Map();
+  for (const id of ['cs-box', 'cs-st', 'cs-key', 'cs-url', 'cs-connect', 'cs-now', 'cs-off', 'cs-msg', 'cs-shadow-restore']) {
+    els.set(id, {
+      id, value: '', textContent: '', className: '', disabled: false, hidden: false,
+      onclick: null, _ls: {},
+      addEventListener(type, fn) { (this._ls[type] = this._ls[type] || []).push(fn); }
+    });
+  }
+  const doc = {
+    activeElement: null, hidden: false, _ls: {},
+    getElementById(id) { return els.get(id) || null; },
+    addEventListener(type, fn) { (doc._ls[type] = doc._ls[type] || []).push(fn); }
+  };
+  return { doc, els };
+}
+async function waitFor(cond, ms = 500) {
+  const until = Date.now() + ms;
+  while (Date.now() < until) { if (cond()) return true; await sleep(5); }
+  return cond();
+}
+
 /* ---------- 가짜 환경 → 인스턴스 (테스트 끝나면 타이머 정리) ---------- */
 function makeInst(o = {}, t) {
   const storage = o.storage || makeStorage();
   const server = o.server || makeServer();
   const clock = { t: o.t ?? T0 };
   const env = {
-    storage, fetchFn: server.fetch, doc: null, win: null,
+    storage, fetchFn: server.fetch, doc: o.doc || null, win: null,
     navigator: { onLine: true }, location: null, session: null,
     debounceMs: o.debounceMs ?? 5000, retryMs: o.retryMs ?? 600000, pullMinGapMs: 0,
     timeoutMs: 5000, heartbeatMs: 1e9, stalePullMs: 1e9, maxBodyBytes: CS.MAX_BODY_BYTES,
@@ -459,11 +483,17 @@ test('흐름: 401(열쇠 틀림) → 상태 "열쇠가 맞지 않아요", 메시
   assert.equal(inst.getStatus(), '열쇠가 맞지 않아요');
   for (const s of [inst.getStatus(), inst.getMessage()]) assert.equal(s.includes(FAKE_KEY), false);
   assert.match(inst.getMessage(), /gk_/);
-  // 열쇠 형식이 틀린 경우(gk_ 아님)는 아예 요청하지 않음
+  // gk_로 시작하지 않아도(서버에 설정된 글래스 열쇠 등) 앱이 미리 막지 않고 서버에 물어봐요 → 서버가 401
   const n = server.requests.length;
   const bad = await inst.connect('APP_TOKEN_비밀번호', '');
-  assert.equal(bad.action, 'bad-key');
-  assert.equal(server.requests.length, n);
+  assert.equal(bad.action, 'auth');
+  assert.equal(server.requests.length, n + 1, 'gk_ 접두사로 막지 않고 서버가 판정해요');
+  assert.equal(inst.getConfig().key, '', '401이면 열쇠를 저장하지 않아요');
+  // 빈 값은 요청하지 않음
+  const n0 = server.requests.length;
+  const empty = await inst.connect('   ', '');
+  assert.equal(empty.action, 'need-key');
+  assert.equal(server.requests.length, n0);
   // 이미 연결된 열쇠가 만료된 경우
   server.acceptedKey = FAKE_KEY;
   await inst.connect(FAKE_KEY, '');
@@ -480,6 +510,71 @@ test('흐름: 401(열쇠 틀림) → 상태 "열쇠가 맞지 않아요", 메시
   await sleep(80);
   assert.equal(server.requests.length, n2, '열쇠가 틀린 동안은 자동 재시도하지 않아요');
   assert.equal(inst.getStatus().includes(FAKE_KEY), false);
+});
+
+test('흐름: gk_로 시작하지 않는 글래스 열쇠(f… 등)도 막지 않고 서버로 보내 200이면 연결·저장된다', async (t) => {
+  const storage = makeStorage({ 'dandab2': seedState() });
+  const server = makeServer({ acceptedKey: FKEY });
+  const { inst } = makeInst({ storage, server }, t);
+  const r = await inst.connect(FKEY, '');
+  assert.equal(r.ok, true);
+  assert.equal(r.action, 'pushed');
+  assert.equal(inst.getConfig().key, FKEY);
+  assert.equal(inst.getState(), 'synced');
+  assert.equal(server.requests.length, 2, 'GET 으로 확인하고 PUT으로 올려요');
+  assert.equal(server.requests[0].headers.Authorization, 'Bearer ' + FKEY);
+  assert.equal(JSON.parse(server.data.keys.dandab2).status.c1, 'know');
+});
+
+test('입력칸: 401이면 cfg.key는 저장하지 않되 입력칸에 넣은 값은 남는다', async (t) => {
+  const { doc, els } = makeDoc();
+  const storage = makeStorage({ 'dandab2': seedState() });
+  const server = makeServer({ acceptedKey: OTHER_KEY });
+  const { inst } = makeInst({ storage, server, doc }, t);
+  inst.init();
+  els.get('cs-key').value = FKEY;
+  els.get('cs-connect').onclick();   // [연결] 버튼 — 성공하든 실패하든 버튼만 누르고 결과를 안 기다려요
+  assert.equal(await waitFor(() => inst.getState() === 'auth'), true);
+  assert.equal(inst.getConfig().key, '', '틀린 열쇠는 설정에 저장하지 않아요');
+  assert.equal(JSON.parse(storage.getItem(CS.CONFIG_KEY)).key, '');
+  assert.equal(els.get('cs-key').value, FKEY, '입력칸 값은 지워지지 않아요');
+  assert.equal(server.requests.length, 1);
+  assert.equal(server.requests[0].headers.Authorization, 'Bearer ' + FKEY);
+  assert.match(inst.getMessage(), /주소·열쇠 보기/);
+  // 다시 refreshUI 가 돌아도 칸은 그대로
+  inst.refreshUI();
+  assert.equal(els.get('cs-key').value, FKEY);
+});
+
+test('입력칸: [지금 동기화]를 [연결] 없이 눌러도 입력칸 값이 사라지지 않는다', async (t) => {
+  const { doc, els } = makeDoc();
+  const storage = makeStorage();
+  const server = makeServer();
+  const { inst } = makeInst({ storage, server, doc }, t);
+  inst.init();
+  els.get('cs-key').value = FKEY;
+  els.get('cs-now').onclick();
+  assert.equal(inst.getConfig().key, '');
+  assert.equal(els.get('cs-key').value, FKEY);
+  assert.match(inst.getMessage(), /먼저 구름 열쇠를 넣고/);
+  assert.equal(server.requests.length, 0);
+});
+
+test('입력칸: [해제]할 때만 입력칸을 비운다', async (t) => {
+  const { doc, els } = makeDoc();
+  const storage = makeStorage({ 'dandab2': seedState() });
+  const server = makeServer();
+  const { inst } = makeInst({ storage, server, doc }, t);
+  inst.init();
+  els.get('cs-key').value = FAKE_KEY;
+  els.get('cs-connect').onclick();
+  assert.equal(await waitFor(() => inst.getState() === 'synced'), true);
+  assert.equal(els.get('cs-key').value, FAKE_KEY);
+  inst.disconnect();
+  assert.equal(inst.getState(), 'off');
+  assert.equal(els.get('cs-key').value, '');
+  inst.refreshUI();
+  assert.equal(els.get('cs-key').value, '');
 });
 
 test('흐름: 413(2MiB 초과)·429(분당 한도)·500 처리', async (t) => {
@@ -709,7 +804,7 @@ test('index.html: 설정에 자동 동기화 칸이 있고, clover-sync.js를 �
 test('sw.js: clover-sync.js를 오프라인 캐시 목록에 넣는다', () => {
   const sw = readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   assert.ok(sw.includes('"clover-sync.js"'));
-  assert.match(sw, /const C="dandab-v91"/);
+  assert.match(sw, /const C="dandab-v93"/);
 });
 
 test('normalizeUrl · relTime · 상태 문구', () => {
