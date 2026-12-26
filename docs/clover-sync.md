@@ -8,8 +8,10 @@
 ## 쓰는 법 (사용자 1회 입력)
 
 1. 단답카드 홈 → **⚙ 설정** → **AI · 동기화** → **🃏 구름 자동 동기화** 칸
-2. **구름 열쇠(`gk_…` 로 시작하는 값)** 를 넣고 **[연결]**
-   - 구름 서버 비밀번호(`APP_TOKEN`)가 **아니라** 글래스·단답카드용으로 만든 `gk_` 열쇠예요. `APP_TOKEN`을 넣으면 401이 와요.
+2. 구름 앱 → **설정** → **글래스** → **[주소·열쇠 보기]** 에서 복사한 열쇠(**`gk_…`** 또는 서버에 설정된 글래스 열쇠)를 넣고 **[연결]**
+   - 구름 서버 비밀번호(`APP_TOKEN`)는 **안 돼요** — 넣으면 서버가 401을 줘요.
+   - 앱은 접두사(`gk_`)로 미리 막지 않아요. 서버(`server/src/bridge.js` `bridgeKey`)는 `GLASSES_API_KEY`/`OPENAI_BRIDGE_KEY`가 설정돼 있으면 **그 값을 그대로** 글래스 열쇠로 쓰고, 없을 때만 `APP_TOKEN`에서 파생한 `gk_…` 값을 써요. 그래서 `f…`처럼 `gk_`로 시작하지 않는 글래스 열쇠도 그대로 보내 서버가 판정해요.
+   - 연결이 실패(401·주소 오류 등)해도 입력칸에 넣은 열쇠는 지워지지 않아요(고쳐서 다시 **[연결]**). 칸을 비우는 건 **[해제]** 때만이에요.
    - 서버 주소는 기본값 `https://si-character-server.seacat.workers.dev` (바꿀 수 있어요)
 3. 끝. 그 뒤로는
    - 기록이 바뀌면 **3초 뒤 자동 저장**(PUT)
@@ -23,7 +25,7 @@
 | | |
 |---|---|
 | Base URL | `https://si-character-server.seacat.workers.dev` |
-| 인증 | `Authorization: Bearer <gk_…>` (`gk_` 열쇠 전용 · `APP_TOKEN`은 401) |
+| 인증 | `Authorization: Bearer <글래스 열쇠>` (`bridgeKey(env)` 값 그대로 — `gk_…` 파생 열쇠 또는 설정된 `GLASSES_API_KEY` · `APP_TOKEN`은 401) |
 | GET `/v1/dandab/sync` | 저장 전 `200 { ok:true, updatedAt:0, version:0, data:null }` · 저장 후 `200 { ok:true, updatedAt:<ms>, version:<n>, data:{…} }` |
 | PUT `/v1/dandab/sync` | `Content-Type: application/json` · 본문 `{ data, clientUpdatedAt?, deviceId? }` → `200 { ok:true, updatedAt, version }` |
 | 한도 | 요청 본문 전체 **2 MiB(2,097,152B)** 초과 → `413 { ok:false, error:"payload_too_large", maxBytes }`, 분당 120회 초과 → `429 { ok:false, error:"rate_limited", retryAfter }` |
@@ -76,7 +78,7 @@
 
 | 키 | 저장하는 곳 | 왜 빼나 |
 |---|---|---|
-| `dandab-clover-sync-auth` | `clover-sync.js` | **구름 열쇠(`gk_…`)·동기화 기준**. 이 기기 localStorage에만. 이름에 `auth`가 있어 Android 자동 백업(`MainActivity.SKIP_RE`)에서도 빠짐 |
+| `dandab-clover-sync-auth` | `clover-sync.js` | **구름 열쇠(글래스 열쇠)·동기화 기준**. 이 기기 localStorage에만. 이름에 `auth`가 있어 Android 자동 백업(`MainActivity.SKIP_RE`)에서도 빠짐 |
 | `dandab-clover-sync-shadow` | `clover-sync.js` | 덮어쓰기 전 이 기기 기록 보관본(기기 안에만 · `[↩ 덮어쓰기 전 기록 되살리기]`) |
 | `dandab-grum-v1`, `dandab-grum-v1-bak`, `dandab-grum-seen` | `index.html` | 기존 '구름 서버(무료 AI·기기 간 저장)' 연결 정보 — **서버 비밀번호(APP_TOKEN)** 포함 |
 | `game-integrations-config-v1`, `game-integrations-local-v1` | `integrations.js` | Supabase/Dify/Langflow 열쇠·설정 |
@@ -134,6 +136,7 @@
 
 ## 보안 (공개 저장소 원칙)
 - 실제 `gk_…` 열쇠·개인 이메일·비밀번호는 코드·문서·테스트·커밋에 없어요. 테스트는 문자열을 붙여 만든 **가짜 열쇠**만 써요.
+- 앱은 열쇠 접두사로 미리 막지 않고(빈 값만 막음) 서버의 401 판정을 따르고, 401이면 `cfg.key`를 저장하지 않되 입력칸에 넣은 값은 남겨 둬요.
 - 열쇠는 사용자가 입력한 기기의 `localStorage('dandab-clover-sync-auth')`에만 저장하고, URL·상태 문구·오류 메시지·콘솔 어디에도 원문을 찍지 않아요.
 - URL은 `https://`만, 요청은 `Authorization` 헤더로만 보내요(쿼리 문자열에 열쇠를 붙이지 않음).
 - 올리는 본문에서 열쇠·다른 통합 열쇠·사진(`data:image`)을 빼요. 본문 2MiB 상한(서버도 413).
