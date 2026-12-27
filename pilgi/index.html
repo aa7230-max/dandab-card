@@ -112,6 +112,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .hist button{border:0;background:none;width:36px;height:44px;font-size:20px;color:var(--mut)}
 .exp{font-family:"Noto Serif KR",serif;font-size:18px;line-height:1.65;white-space:pre-wrap;padding:20px 6px;flex:1}
 .exp mark{background:var(--hl);color:inherit}
+.eimg{margin-top:14px;white-space:normal}.eimg img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
 .ans{font-family:"Noto Sans KR",sans-serif;font-weight:800;font-size:17px;margin-bottom:10px}
 .ans.ok{color:var(--ok)}.ans.no{color:var(--bad)}
 .lock{color:var(--mut);text-align:center;padding:40px 10px;font-family:"Noto Sans KR",sans-serif;font-size:16px}
@@ -208,6 +209,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const expImgs = q => (q.expImg || []).map(src => `<div class="eimg"><img src="${esc(src)}" alt="${esc(q.no)}번 해설 그림" loading="lazy"></div>`).join('');
 const markup = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -541,7 +543,7 @@ function draw() {
   else {
     const v = pick == null || !q.answer ? '' : pick === q.answer ? '<div class="ans ok">맞았어요</div>' : '<div class="ans no">틀렸어요</div>';
     const whyRow = pick != null && q.answer && pick !== q.answer ? `<div class="chips" style="margin:0 0 8px">${WHY.map(w => `<button class="chip" data-why="${w}" aria-pressed="${whys[q.id] === w}">${w}</button>`).join('')}</div>` : '';
-    body = v + whyRow + `<div class="ans">정답 ${q.answer ? NUM[q.answer - 1] : '미확인'}${hq !== q && hq.exp ? ` <small style="color:var(--mut);font-weight:500">(${esc(shortEx(exOf(hq.exam)))} 해설)</small>` : ''}</div>` + (panel === 'exp' ? (hq.exp || q.exp ? markup(hq.exp || q.exp) : '<span style="color:var(--mut)">해설 없음</span>') : '') + (panel === 'exp' ? wrongWhy(q, pick) : '');
+    body = v + whyRow + `<div class="ans">정답 ${q.answer ? NUM[q.answer - 1] : '미확인'}${hq !== q && hq.exp ? ` <small style="color:var(--mut);font-weight:500">(${esc(shortEx(exOf(hq.exam)))} 해설)</small>` : ''}</div>` + (panel === 'exp' ? (hq.exp || q.exp ? markup(hq.exp || q.exp) : '<span style="color:var(--mut)">해설 없음</span>') + expImgs(hq.exp ? hq : q) : '') + (panel === 'exp' ? wrongWhy(q, pick) : '');
   }
   $('sRight').innerHTML = `<div class="rh"><button class="tb" data-panel="exp" aria-pressed="${panel !== 'hist'}">해설</button><span class="div"></span>
       <button class="tb cnt" data-panel="hist" aria-pressed="${panel === 'hist'}">출제연도<b>총 ${esc(q.cnt || hist.length)}회</b></button><span class="div"></span>
