@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="380" height="300" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="200" y="10" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R</text>
+<polyline points="200,18 200,40" stroke="#111" stroke-width="2"/>
+<polyline points="200,40 200,52" stroke="#111" stroke-width="2"/>
+<polyline points="200,72 200,84" stroke="#111" stroke-width="2"/>
+<polyline points="200,52 191,70" stroke="#111" stroke-width="2"/>
+<polyline points="189,72 200,72" stroke="#111" stroke-width="2"/>
+<polyline points="196,61 210,61" stroke="#111" stroke-width="2"/>
+<polyline points="210,56 210,66" stroke="#111" stroke-width="2"/>
+<text x="222" y="62" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OFF(현장)</text>
+<polyline points="200,84 200,96" stroke="#111" stroke-width="2"/>
+<polyline points="200,116 200,128" stroke="#111" stroke-width="2"/>
+<polyline points="200,96 191,114" stroke="#111" stroke-width="2"/>
+<polyline points="189,116 200,116" stroke="#111" stroke-width="2"/>
+<polyline points="196,105 210,105" stroke="#111" stroke-width="2"/>
+<polyline points="210,100 210,110" stroke="#111" stroke-width="2"/>
+<text x="222" y="106" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OFF(사무실)</text>
+<polyline points="200,128 200,140" stroke="#111" stroke-width="2"/>
+<polyline points="110,140 290,140" stroke="#111" stroke-width="2"/>
+<circle cx="200" cy="140" r="3.5" fill="#111"/>
+<polyline points="110,140 110,150" stroke="#111" stroke-width="2"/>
+<polyline points="200,140 200,150" stroke="#111" stroke-width="2"/>
+<polyline points="290,140 290,150" stroke="#111" stroke-width="2"/>
+<polyline points="110,150 110,162" stroke="#111" stroke-width="2"/>
+<polyline points="110,182 110,194" stroke="#111" stroke-width="2"/>
+<polyline points="110,162 119,180" stroke="#111" stroke-width="2"/>
+<polyline points="115,171 125,171" stroke="#111" stroke-width="2"/>
+<polyline points="125,166 125,176" stroke="#111" stroke-width="2"/>
+<text x="88" y="172" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">ON(현장)</text>
+<polyline points="200,150 200,162" stroke="#111" stroke-width="2"/>
+<polyline points="200,182 200,194" stroke="#111" stroke-width="2"/>
+<polyline points="200,162 209,180" stroke="#111" stroke-width="2"/>
+<polyline points="205,171 215,171" stroke="#111" stroke-width="2"/>
+<polyline points="215,166 215,176" stroke="#111" stroke-width="2"/>
+<text x="222" y="172" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">ON(사무실)</text>
+<polyline points="290,150 290,162" stroke="#111" stroke-width="2"/>
+<polyline points="290,182 290,194" stroke="#111" stroke-width="2"/>
+<polyline points="290,162 299,180" stroke="#111" stroke-width="2"/>
+<text x="312" y="172" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="110,194 110,206 290,206 290,194" stroke="#111" stroke-width="2"/>
+<polyline points="200,194 200,206" stroke="#111" stroke-width="2"/>
+<circle cx="200" cy="206" r="3.5" fill="#111"/>
+<polyline points="200,206 200,218" stroke="#111" stroke-width="2"/>
+<polyline points="200,218 200,225" stroke="#111" stroke-width="2"/>
+<circle cx="200" cy="240" r="15"/>
+<text x="200" y="240" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="200,255 200,262" stroke="#111" stroke-width="2"/>
+<polyline points="200,262 200,275" stroke="#111" stroke-width="2"/>
+<text x="200" y="287" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">S</text>
+</svg>

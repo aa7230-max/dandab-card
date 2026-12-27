@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<rect x="70" y="40" width="200" height="140"/>
+<circle cx="70" cy="40" r="5" fill="#111"/>
+<circle cx="270" cy="40" r="5" fill="#111"/>
+<circle cx="270" cy="180" r="5" fill="#111"/>
+<circle cx="70" cy="180" r="5" fill="#111"/>
+<text x="55" y="30" font-size="14" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">A</text>
+<text x="285" y="30" font-size="14" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">B</text>
+<text x="285" y="190" font-size="14" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">C</text>
+<text x="55" y="190" font-size="14" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">D</text>
+<text x="170" y="28" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">0.1 Ω</text>
+<text x="170" y="195" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">0.1 Ω</text>
+<text x="300" y="110" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">0.1 Ω</text>
+<text x="40" y="110" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">0.1 Ω</text>
+<text x="80" y="60" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">100 V</text>
+<polyline points="270,40 270,10" stroke="#111" stroke-width="2"/>
+<text x="285" y="12" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">30 A</text>
+<polyline points="70,180 70,215" stroke="#111" stroke-width="2"/>
+<text x="85" y="213" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">50 A</text>
+</svg>

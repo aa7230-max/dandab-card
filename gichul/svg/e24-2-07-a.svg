@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" width="220" height="80" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<rect x="30" y="25" width="120" height="30"/>
+<circle cx="90" cy="40" r="10"/>
+<text x="90" y="70" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">F40×2</text>
+</svg>
