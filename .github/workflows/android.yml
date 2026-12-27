@@ -19,12 +19,51 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: gradle :app:assembleRelease --no-daemon
+      - name: 릴리스 서명 키(Secrets) 확인
+        id: keystore
+        env:
+          DANDAB_KEYSTORE_B64: ${{ secrets.DANDAB_KEYSTORE_B64 }}
+          DANDAB_STORE_PASSWORD: ${{ secrets.DANDAB_STORE_PASSWORD }}
+          DANDAB_KEY_ALIAS: ${{ secrets.DANDAB_KEY_ALIAS }}
+          DANDAB_KEY_PASSWORD: ${{ secrets.DANDAB_KEY_PASSWORD }}
+        run: |
+          missing=""
+          for name in DANDAB_KEYSTORE_B64 DANDAB_STORE_PASSWORD DANDAB_KEY_ALIAS DANDAB_KEY_PASSWORD; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -z "$missing" ]; then
+            echo "has_keystore=true" >> "$GITHUB_OUTPUT"
+            echo "릴리스 서명 키 Secrets 4개를 모두 확인했어요."
+          elif [ "$missing" = " DANDAB_KEYSTORE_B64 DANDAB_STORE_PASSWORD DANDAB_KEY_ALIAS DANDAB_KEY_PASSWORD" ]; then
+            echo "has_keystore=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::릴리스 서명 키 Secrets가 아직 없어요. PR이면 debug 서명으로 빌드하고, main이면 빌드를 멈춰요(debug 서명 APK가 릴리스에 올라가지 않게)."
+          else
+            echo "::error::릴리스 서명 키 Secrets가 일부만 등록돼 있어요. 빠진 이름:$missing"
+            exit 1
+          fi
+      - name: 릴리스 키 꺼내기 (Secrets → 임시 파일)
+        if: steps.keystore.outputs.has_keystore == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.DANDAB_KEYSTORE_B64 }}
+        run: |
+          printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/release.jks"
+          test -s "$RUNNER_TEMP/release.jks"
+      - name: 릴리스 서명으로 빌드
+        if: steps.keystore.outputs.has_keystore == 'true'
+        env:
+          RELEASE_STORE_FILE: ${{ runner.temp }}/release.jks
+          RELEASE_STORE_PASSWORD: ${{ secrets.DANDAB_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.DANDAB_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.DANDAB_KEY_PASSWORD }}
+        run: gradle :app:assembleRelease --no-daemon
+      - name: 서명 키 없이 빌드 (PR·로컬용 debug 서명. main에서는 키가 없으면 여기서 멈춤)
+        if: steps.keystore.outputs.has_keystore != 'true'
+        run: gradle :app:assembleRelease --no-daemon
       - run: cp app/build/outputs/apk/release/app-release.apk ../dandab-card.apk
       - uses: actions/upload-artifact@v4
         with: { name: dandab-card-apk, path: dandab-card.apk, retention-days: 7 }
-      - name: 최신 APK를 릴리스로 올리기 (main에서만)
-        if: github.ref == 'refs/heads/main'
+      - name: 최신 APK를 릴리스로 올리기 (main에서만, 릴리스 서명 키가 있을 때만)
+        if: github.ref == 'refs/heads/main' && steps.keystore.outputs.has_keystore == 'true'
         working-directory: .
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |

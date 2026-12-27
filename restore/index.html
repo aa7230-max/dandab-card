@@ -125,6 +125,7 @@ select{background:var(--surface);color:var(--fg);border:1px solid var(--line);bo
 .navbox.dragging{opacity:.85;box-shadow:0 10px 30px rgb(0 0 0 / .25)}
 .navbox.moved{right:auto!important;bottom:auto!important}
 @media (max-width:599px){.sh1 .r .lbl{display:none}.sh1 .r .link{padding:7px 9px}}
+.simbox{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px}.simbox h4{margin:0 0 8px}.simbox button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}.simbox .back{background:var(--accent);color:var(--on-accent);font-weight:700}
 .gex{margin-top:14px;padding:12px;border-radius:12px;background:#eef6ff;color:#1c1f24;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:keep-all}
 .gex h4{margin:0 0 6px;color:#0a6fb3}
 .gex .row{margin-top:8px}
@@ -785,10 +786,50 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
     if(it.t==="img"){if(it.ans&&it.ans.length){var ch=h("div",{class:"anschips"});it.ans.forEach(function(x){ch.appendChild(h("span",null,x))});a.appendChild(ch)}if(IMG[it.a])a.appendChild(h("img",{src:src(it.a),alt:"답안",loading:"lazy",decoding:"async"}));else a.appendChild(h("p",{class:"help"},"답안 사진은 복원 데이터를 가져오면 보여요."))}
     else{var ul=h("ul",null);(it.a||[]).forEach(function(x){ul.appendChild(h("li",null,"• "+x))});a.appendChild(ul)}
     if(it.ex){a.appendChild(h("h4",{style:"margin-top:14px"},"답 분석"));a.appendChild(h("p",{class:"exp"},it.ex))}
-    a.appendChild(h("div",{class:"gex",id:"gex"}));gexRender(k);
+    a.appendChild(h("div",{class:"gex",id:"gex"}));gexRender(k);a.appendChild(simBox(k));
     ansUI();
-    P.last={set:Q.id,i:Q.i};saveLocal();
+    if(Q.id&&Q.id.indexOf("sim:")!==0){P.last={set:Q.id,i:Q.i};saveLocal()}
     inkLoad(k);$("#stage").scrollTop=0;
+  }
+
+  /* ---- 비슷한 복원 문제 연결 + 풀던 문제로 돌아가기 ---- */
+  var SIMSTACK=[];try{SIMSTACK=JSON.parse(localStorage.getItem("ek-sim-stack")||"[]")}catch(e){}
+  function simSave(){try{localStorage.setItem("ek-sim-stack",JSON.stringify(SIMSTACK.slice(-10)))}catch(e){}}
+  function simWords(it){return ((it.txt||"")+" "+(it.q||"")+" "+((it.ans||[]).join(" "))+" "+(it.ex||"")).toLowerCase().match(/[가-힣a-z][가-힣a-z0-9]{1,}/g)||[]}
+  function similarKeys(k){
+    var it=IT[k];if(!it)return[];
+    var mine={};simWords(it).forEach(function(w){mine[w]=1});
+    var mySets={};SETS.forEach(function(st){if(st.keys.indexOf(k)>-1)mySets[st.id]=st.kind});
+    return ALL.filter(function(x){return x!==k&&IT[x]&&where(x)}).map(function(x){
+      var score=0,seen={};
+      simWords(IT[x]).forEach(function(w){if(mine[w]&&!seen[w]){seen[w]=1;score+=w.length>2?2:1}});
+      SETS.forEach(function(st){if(mySets[st.id]&&st.keys.indexOf(x)>-1)score+=st.kind==="round"?1:6});
+      if(IT[x].hot>1)score+=1;
+      return {k:x,score:score};
+    }).filter(function(r){return r.score>=4}).sort(function(a,b){return b.score-a.score}).slice(0,5);
+  }
+  function simBox(k){
+    var box=h("div",{class:"simbox"});
+    if(SIMSTACK.length){
+      var back=h("button",{type:"button",class:"back"},"↩ 풀던 문제로 돌아가기 ("+SIMSTACK[SIMSTACK.length-1].name+" "+(SIMSTACK[SIMSTACK.length-1].i+1)+"번)");
+      back.onclick=function(){var t=SIMSTACK.pop();simSave();inkSaveNow();openSet(t.id,t.i)};
+      box.appendChild(back);
+    }
+    box.appendChild(h("h4",null,"비슷한 복원 문제"));
+    var list=similarKeys(k);
+    if(!list.length){box.appendChild(h("p",{class:"help"},"연결할 비슷한 복원 문제를 찾지 못했어요."));return box}
+    list.forEach(function(r){
+      var it=IT[r.k],ws=where(r.k);
+      var label=(ws?ws.name+" · ":"")+(it.no||"")+"번"+(it.yrs?" · "+it.yrs:"")+(P.st[r.k]==="k"?" · 맞음":P.st[r.k]==="d"?" · 틀림":" · 아직 안 풂");
+      var b=h("button",{type:"button"},label);
+      b.onclick=function(){
+        if(Q.id&&Q.id.indexOf("sim:")!==0)SIMSTACK.push({id:Q.id,name:Q.name,i:Q.i});
+        simSave();inkSaveNow();
+        Q.id="sim:"+r.k;Q.name="비슷한 문제";Q.keys=[r.k];Q.i=0;Q.ans=false;render();
+      };
+      box.appendChild(b);
+    });
+    return box;
   }
   function ansUI(){if(Q.ans)gexAuto();$("#pa").hidden=!Q.ans;$("#panes").classList.toggle("split",Q.ans);$("#t-ans").setAttribute("aria-pressed",Q.ans);requestAnimationFrame(sizeInk)}
   function go(d){var j=Q.i+d;if(j<0||j>=Q.keys.length){if(j>=Q.keys.length)toast("마지막 문제예요. 점수기록에서 결과를 볼 수 있어요");return}inkSaveNow();Q.i=j;render()}
