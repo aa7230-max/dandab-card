@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="60" y="20" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">A변전소</text>
+<text x="250" y="20" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">B변전소</text>
+<polyline points="20,60 440,60" stroke="#111" stroke-width="2"/>
+<path d="M60,40 a2.5,2.5 0 0 1 0,5.0 a2.5,2.5 0 0 1 0,5.0 a2.5,2.5 0 0 1 0,5.0 a2.5,2.5 0 0 1 0,5.0"/>
+<path d="M60,60 a2.5,2.5 0 0 1 0,5.0 a2.5,2.5 0 0 1 0,5.0 a2.5,2.5 0 0 1 0,5.0 a2.5,2.5 0 0 1 0,5.0"/>
+<text x="60" y="98" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">154/66 kV</text>
+<text x="60" y="112" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">%Z_TS = 0.7 %</text>
+<text x="155" y="40" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">송전선 %Z_L = 0.9 %</text>
+<rect x="225" y="50" width="30" height="20"/>
+<text x="240" y="85" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(a)</text>
+<polyline points="110,30 110,90" stroke="#111" stroke-width="2" stroke-dasharray="4 4"/>
+<polyline points="215,30 215,90" stroke="#111" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="360" y="40" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">→ 66/6.6 kV 변압기 2대 (%Z 7% 각각)</text>
+</svg>

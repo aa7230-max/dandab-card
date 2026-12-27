@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 215" width="400" height="215" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="18" y="40" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<text x="18" y="190" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="30,40 180,40 180,60 200,60" stroke="#111" stroke-width="2"/>
+<circle cx="70" cy="40" r="3.5" fill="#111"/>
+<polyline points="70,40 70,150 120,150" stroke="#111" stroke-width="2"/>
+<path d="M120,141 L136,150 L120,159 Z"/>
+<circle cx="140" cy="150" r="4"/>
+<polyline points="144,150 200,150" stroke="#111" stroke-width="2"/>
+<polyline points="30,190 180,190 180,170 200,170" stroke="#111" stroke-width="2"/>
+<circle cx="100" cy="190" r="3.5" fill="#111"/>
+<polyline points="100,190 100,80 120,80" stroke="#111" stroke-width="2"/>
+<path d="M120,71 L136,80 L120,89 Z"/>
+<circle cx="140" cy="80" r="4"/>
+<polyline points="144,80 200,80" stroke="#111" stroke-width="2"/>
+<path d="M200,50 H225 A20,20 0 0 1 225,90 H200 Z"/>
+<path d="M200,140 H225 A20,20 0 0 1 225,180 H200 Z"/>
+<polyline points="245,70 265,70 265,105 292,105" stroke="#111" stroke-width="2"/>
+<polyline points="245,160 265,160 265,125 292,125" stroke="#111" stroke-width="2"/>
+<path d="M288,95 Q318,95 338,115 Q318,135 288,135 Q300,115 288,95 Z"/>
+<polyline points="338,115 365,115" stroke="#111" stroke-width="2"/>
+<text x="378" y="115" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">X</text>
+</svg>

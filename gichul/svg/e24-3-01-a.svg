@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="60,30 60,190" stroke="#111" stroke-width="2"/>
+<text x="60" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">0</text>
+<polyline points="90,30 90,190" stroke="#111" stroke-width="2"/>
+<text x="90" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">1</text>
+<polyline points="120,30 120,190" stroke="#111" stroke-width="2"/>
+<text x="120" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">2</text>
+<polyline points="150,30 150,190" stroke="#111" stroke-width="2"/>
+<text x="150" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">3</text>
+<polyline points="180,30 180,190" stroke="#111" stroke-width="2"/>
+<text x="180" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">4</text>
+<polyline points="210,30 210,190" stroke="#111" stroke-width="2"/>
+<text x="210" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">5</text>
+<polyline points="240,30 240,190" stroke="#111" stroke-width="2"/>
+<text x="240" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">6</text>
+<polyline points="270,30 270,190" stroke="#111" stroke-width="2"/>
+<text x="270" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">7</text>
+<polyline points="300,30 300,190" stroke="#111" stroke-width="2"/>
+<text x="300" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">8</text>
+<polyline points="330,30 330,190" stroke="#111" stroke-width="2"/>
+<text x="330" y="22" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">9</text>
+<polyline points="40,50 350,50" stroke="#111" stroke-width="2"/>
+<text x="395" y="54" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R20 → L0</text>
+<polyline points="40,90 350,90" stroke="#111" stroke-width="2"/>
+<text x="395" y="94" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R21 → L1</text>
+<polyline points="40,130 350,130" stroke="#111" stroke-width="2"/>
+<text x="395" y="134" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R22 → L2</text>
+<polyline points="40,170 350,170" stroke="#111" stroke-width="2"/>
+<text x="395" y="174" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">R23 → L3</text>
+<circle cx="90" cy="50" r="5" fill="#111"/>
+<circle cx="150" cy="50" r="5" fill="#111"/>
+<circle cx="210" cy="50" r="5" fill="#111"/>
+<circle cx="270" cy="50" r="5" fill="#111"/>
+<circle cx="330" cy="50" r="5" fill="#111"/>
+<circle cx="120" cy="90" r="5" fill="#111"/>
+<circle cx="150" cy="90" r="5" fill="#111"/>
+<circle cx="240" cy="90" r="5" fill="#111"/>
+<circle cx="270" cy="90" r="5" fill="#111"/>
+<circle cx="180" cy="130" r="5" fill="#111"/>
+<circle cx="210" cy="130" r="5" fill="#111"/>
+<circle cx="240" cy="130" r="5" fill="#111"/>
+<circle cx="270" cy="130" r="5" fill="#111"/>
+<circle cx="300" cy="170" r="5" fill="#111"/>
+<circle cx="330" cy="170" r="5" fill="#111"/>
+<text x="200" y="210" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">● = 다이오드 (10진 입력선과 2진 출력선이 만나는 곳)</text>
+</svg>

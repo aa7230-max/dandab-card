@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440" width="500" height="440" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="40,20 460,20" stroke="#111" stroke-width="2"/>
+<text x="250" y="14" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">전력회사 변전소</text>
+<polyline points="120,20 120,180" stroke="#111" stroke-width="2"/>
+<rect x="110" y="40" width="20" height="20"/>
+<text x="104" y="54" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB12</text>
+<text x="136" y="54" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC12</text>
+<rect x="110" y="130" width="20" height="20"/>
+<text x="104" y="144" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB1</text>
+<text x="136" y="144" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC1</text>
+<polyline points="380,20 380,180" stroke="#111" stroke-width="2"/>
+<rect x="370" y="40" width="20" height="20"/>
+<text x="364" y="54" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB13</text>
+<text x="396" y="54" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC13</text>
+<rect x="370" y="130" width="20" height="20"/>
+<text x="364" y="144" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB2</text>
+<text x="396" y="144" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC2</text>
+<polyline points="60,95 440,95" stroke="#111" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="450" y="99" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">수급 경계</text>
+<polyline points="120,180 380,180" stroke="#111" stroke-width="2"/>
+<text x="240" y="174" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">F1</text>
+<polyline points="256,161 263,168 253,172 261,179" stroke="#c00" stroke-width="2"/>
+<polyline points="120,180 120,330" stroke="#111" stroke-width="2"/>
+<rect x="110" y="200" width="20" height="20"/>
+<text x="104" y="214" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB3</text>
+<text x="136" y="214" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC3</text>
+<circle cx="120" cy="255" r="12"/>
+<text x="120" y="255" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">TR</text>
+<text x="150" y="259" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">RDf1</text>
+<rect x="110" y="290" width="20" height="20"/>
+<text x="104" y="304" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB4</text>
+<text x="136" y="304" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC4</text>
+<polyline points="380,180 380,330" stroke="#111" stroke-width="2"/>
+<rect x="370" y="200" width="20" height="20"/>
+<text x="364" y="214" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB5</text>
+<text x="396" y="214" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC5</text>
+<circle cx="380" cy="255" r="12"/>
+<text x="380" y="255" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">TR</text>
+<text x="410" y="259" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">RDf2</text>
+<rect x="370" y="290" width="20" height="20"/>
+<text x="364" y="304" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB6</text>
+<text x="396" y="304" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC6</text>
+<text x="78" y="262" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">F2</text>
+<polyline points="88,249 95,256 85,260 93,267" stroke="#c00" stroke-width="2"/>
+<polyline points="60,330 440,330" stroke="#111" stroke-width="2"/>
+<rect x="240" y="320" width="20" height="20"/>
+<text x="234" y="334" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB7</text>
+<text x="266" y="334" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC7</text>
+<text x="250" y="352" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(연락)</text>
+<text x="172" y="322" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">F3</text>
+<polyline points="188,309 195,316 185,320 193,327" stroke="#c00" stroke-width="2"/>
+<polyline points="80,330 80,410" stroke="#111" stroke-width="2"/>
+<rect x="70" y="360" width="20" height="20"/>
+<text x="64" y="374" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB8</text>
+<text x="96" y="374" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC8</text>
+<polyline points="170,330 170,410" stroke="#111" stroke-width="2"/>
+<rect x="160" y="360" width="20" height="20"/>
+<text x="154" y="374" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB9</text>
+<text x="186" y="374" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC9</text>
+<polyline points="330,330 330,410" stroke="#111" stroke-width="2"/>
+<rect x="320" y="360" width="20" height="20"/>
+<text x="314" y="374" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB10</text>
+<text x="346" y="374" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC10</text>
+<polyline points="420,330 420,410" stroke="#111" stroke-width="2"/>
+<rect x="410" y="360" width="20" height="20"/>
+<text x="404" y="374" font-size="10" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">CB11</text>
+<text x="436" y="374" font-size="10" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OC11</text>
+<text x="70" y="430" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">F4</text>
+<polyline points="86,417 93,424 83,428 91,435" stroke="#c00" stroke-width="2"/>
+</svg>
