@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" width="420" height="140" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<circle cx="50" cy="70" r="20"/>
+<text x="50" y="70" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">G</text>
+<polyline points="70,70 110,70" stroke="#111" stroke-width="2"/>
+<circle cx="126" cy="70" r="16"/>
+<circle cx="146" cy="70" r="16"/>
+<polyline points="162,70 220,70" stroke="#111" stroke-width="2"/>
+<rect x="220" y="58" width="90" height="24"/>
+<text x="265.0" y="70.0" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">선로</text>
+<polyline points="310,70 360,70" stroke="#111" stroke-width="2"/>
+<path d="M350 55 L366 70 L354 72 L370 88" stroke="#c00" fill="none" stroke-width="2.5"/><text x="372" y="52" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">P</text>
+<text x="50" y="108" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">%X 90</text>
+<text x="50" y="123" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(360 MVA)</text>
+<text x="136" y="108" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">%X 15</text>
+<text x="136" y="123" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(400 MVA)</text>
+<text x="265" y="108" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">%Z 12+j20</text>
+<text x="265" y="123" font-size="10" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">(400 MVA)</text>
+<text x="210" y="20" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">100 MVA 기준: j25 + j3.75 + (3 + j5)</text>
+</svg>
