@@ -2215,4 +2215,9 @@ requestAnimationFrame(tick);window.__gameReady=true;var __b=document.getElementB
  renderTaskBtn();
 })();
 </script>
-<script defer src="integrations.js"></script></body></html>
+<script defer src="integrations.js"></script>
+<script src="machines/m.js?v=2"></script>
+<script>/* 문제 카드에 기계가 나오면 그림 버튼을 카드 아래에 붙여요 */
+(function(){var card=document.getElementById("card");if(!card||!window.DDMach)return;
+ function slot(){var x=card.querySelector("#gcard-mc");if(!x){x=document.createElement("div");x.id="gcard-mc";card.appendChild(x)}return x}
+ DDMach.bind(slot,function(){var x=card.querySelector("#gcard-mc");return card.textContent.replace(x?x.textContent:"","")},[card],{when:function(){return !!card.querySelector(".qHead,.bigQ")},label:"🔧 그림으로 보기"})})();</script></body></html>

@@ -205,7 +205,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </section>
 <div class="dlg" id="dlg"><div id="dlgIn"></div></div>
 
-<script src="../machines/m.js?v=1"></script>
+<script src="../machines/m.js?v=2"></script><script src="../machines/obj.js?v=1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -557,6 +557,7 @@ function draw() {
     const ex = $('sRight').querySelector('.exp');
     if (ex && reveal && panel === 'exp') { const r = DDMach.row(DDMach.find((hq.exp || q.exp || '') + ' ' + (q.q || ''))); if (r) ex.appendChild(r); }
   }
+  if (window.DDObj && reveal) { const ex2 = $('sRight').querySelector('.exp'); if (ex2) ex2.appendChild(DDObj.box(q.id, {q: q.q})); }
   drawOmr();
   paintMemo();
 }

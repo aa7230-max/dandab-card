@@ -64,7 +64,7 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 <p class="prog" id="prog"></p>
 <div id="list"></div>
 </div>
-<script src="../machines/m.js?v=1"></script>
+<script src="../machines/m.js?v=2"></script><script src="../machines/obj.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -140,13 +140,13 @@ function render(){
   d.appendChild(el("div","qt",esc(q.q)));
   (q.figs||[]).forEach(function(f){d.appendChild(fig(f,"문제 그림"))});
   if(window.DDMach){var mr=DDMach.row(DDMach.find(q.q));if(mr)d.appendChild(mr)}
-  if(q.type==="self"){selfCard(q,d);list.appendChild(d);return}
+  if(q.type==="self"){selfCard(q,d);if(window.DDObj)d.appendChild(DDObj.box(q.id,{q:q.q}));list.appendChild(d);return}
   var inp=el("div","inp"),input=document.createElement("input");input.type="text";input.inputMode=q.type==="num"?"decimal":"text";
   input.placeholder=q.type==="num"?"답 (숫자"+(q.unit?", 단위 "+q.unit:"")+")":q.type==="exact"?"답 (예: AB+C)":"답을 쉼표로 구분해 적어요";input.setAttribute("aria-label","답");
   var chk=el("button",null,"답 확인");chk.type="button";chk.style.cssText="border:2px solid var(--blue);background:var(--blueb);color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px";
   inp.appendChild(input);inp.appendChild(chk);d.appendChild(inp);
   var fb=el("div","fb"),hint=el("p","hint"),row=el("div","row"),hb=el("button",null,"막혔어요 · 힌트"),sb=el("button",null,"풀이 보기");hb.type=sb.type="button";
-  row.appendChild(hb);row.appendChild(sb);if(window.DDMach)row.appendChild(DDMach.findBtn(q.q));d.appendChild(fb);d.appendChild(hint);d.appendChild(row);
+  row.appendChild(hb);row.appendChild(sb);if(window.DDMach){row.appendChild(DDMach.findBtn(q.q));if(q.exam==="safe"&&DDMach.videoBtn)row.appendChild(DDMach.videoBtn(q.q))}d.appendChild(fb);d.appendChild(hint);d.appendChild(row);
   var sol=el("div","ans",esc(q.sol));sol.style.display="none";(q.afigs||[]).forEach(function(f){sol.appendChild(fig(f,"답안 그림"))});d.appendChild(sol);
   if(window.DDMach){var qm=DDMach.find(q.q),sr=DDMach.row(DDMach.find(q.sol).filter(function(m){return qm.indexOf(m)<0}),"🔧 풀이에 나온 기계");if(sr)sol.appendChild(sr)}
   var hi=0;hb.onclick=function(){var n=Math.min(hi,q.hints.length-1);hint.style.display="block";hint.textContent="힌트 "+(n+1)+"/"+q.hints.length+": "+q.hints[n];hi++};
@@ -157,6 +157,7 @@ function render(){
    else{var tp=q.type==="num"?trapOf(q,input.value):null;fb.className="fb bad";fb.textContent=tp?"❌ 함정에 걸렸어요. "+tp.why:"❌ 아쉬워요. 힌트를 하나씩 열어 보고 다시 풀어 보세요."}
    paint(q,d)}
   chk.onclick=go;input.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+  if(window.DDObj)d.appendChild(DDObj.box(q.id,{q:q.q}));
   list.appendChild(d);
  });
  if(!its.length)list.appendChild(el("p","empty",flt==="review"?"다시 볼 문제가 없어요. 틀림·헷갈림으로 체크한 문제가 여기 모여요.":flt==="todo"?"이 범위는 다 체크했어요.":"아직 풀이가 붙은 문제가 없어요."));
