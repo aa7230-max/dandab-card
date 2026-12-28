@@ -45,6 +45,10 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 .chk{margin:6px 0 8px;padding-left:22px}.chk li{margin:2px 0}
 .selfrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.selfrow button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px}
 .meta{font-size:13px;color:var(--mut);font-weight:700}
+.mk{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}.mk span{font-size:13px;color:var(--mut);font-weight:700}.mk button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;min-height:38px}.mk button[aria-pressed=true].ok{background:var(--okb);border-color:#2e9e5b}.mk button[aria-pressed=true].hm{background:#fff4dc;border-color:#d99a00}.mk button[aria-pressed=true].ng{background:var(--warnb);border-color:#d64545}
+.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:4px 0 2px}.bar i{display:block;height:100%}.bar .ok{background:#2e9e5b}.bar .hm{background:#e0a400}.bar .ng{background:#d64545}
+.tip{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.more{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;margin:2px 0 10px}.more b{font-size:15px}.more .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.more select{font:inherit;font-weight:800;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}.more a{display:inline-flex;align-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:800;text-decoration:none;min-height:44px}.more a[aria-disabled=true]{opacity:.45;pointer-events:none}.more small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -52,8 +56,11 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 <div class="top"><a class="home" href="../">← 홈</a><h1>실기 기출 풀이</h1></div>
 <div class="intro"><p>실제 실기 기출을 그대로 풀어요. 문제에는 공식이 없어요 — 시험장처럼 조건을 읽고 공식을 직접 고르세요.</p><p>막히면 힌트가 <b>① 무엇을 구하나 → ② 공식 → ③ 대입</b> 순서로 열려요. 자주 나오는 오답을 적으면 왜 틀렸는지 바로 짚어줘요.</p></div>
 <div class="tabs" id="tabs"></div>
+<div class="more" id="more" hidden></div>
 <div class="chips" id="yrchips" aria-label="연도"></div>
 <div class="chips" id="chips" aria-label="주제"></div>
+<div class="chips" id="fchips" aria-label="보기 방식"></div>
+<p class="tip">추천 순서: 🔥 빈출부터 풀고 → ❌·🤔 다시 보기 → 안 푼 문제. 맞음·헷갈림·틀림 체크는 폰·패드가 구름으로 같이 써요.</p>
 <p class="prog" id="prog"></p>
 <div id="list"></div>
 </div>
@@ -61,7 +68,19 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 <script>
 (function(){
 "use strict";
-var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all",year="all";
+var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all",year="all",flt="all",hotFirst=false;
+/* 진도 체크: 맞음(ok)·헷갈림(hm)·틀림(ng). 이 기기에 저장하고, 구름이 연결돼 있으면 dandabGichul:mark로 같이 써요 */
+var MK="dandab-gichul-mark-v1",GK="dandab-grum-v1",MSK="dandab-gichul-mark-seen";
+function marks(){try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return{}}}
+function markOf(id){var m=marks()[id];if(m&&m[0])return m[0];if(m)return"";var s=load()[id];return s===true?"ok":s===false?"ng":""}
+function gcfg(){try{var c=JSON.parse(localStorage.getItem(GK)||localStorage.getItem(GK+"-bak")||"null");return c&&c.u&&c.t?c:null}catch(e){return null}}
+function gcall(p,o){var c=gcfg();o=o||{};return fetch(c.u+p,{method:o.method||"GET",headers:{"content-type":"application/json",authorization:"Bearer "+c.t},body:o.body?JSON.stringify(o.body):undefined}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+var pushT=null;function pushMarks(){if(!gcfg())return;clearTimeout(pushT);pushT=setTimeout(function(){gcall("/v1/sync",{method:"PUT",body:{items:[{k:"dandabGichul:mark",v:marks(),updated:Date.now()}]}}).catch(function(){})},1500)}
+function setMark(id,m){var a=marks();a[id]=[m||"",Date.now()];try{localStorage.setItem(MK,JSON.stringify(a))}catch(e){}pushMarks()}
+async function pullMarks(){if(!gcfg())return false;var since=+(localStorage.getItem(MSK)||0),found=null,g=0;
+ while(g++<40){var r=await gcall("/v1/sync?since="+since),it=r.items||[];it.forEach(function(x){if(x.k==="dandabGichul:mark"&&x.v)found=x.v});var last=it.length?it[it.length-1].updated:since;if(it.length<500||last===since){since=Math.max(since,last);break}since=last}
+ localStorage.setItem(MSK,String(since));if(!found)return false;var a=marks(),ch=false;Object.keys(found).forEach(function(k){var v=found[k];if(v&&(!a[k]||(v[1]||0)>(a[k][1]||0))){a[k]=v;ch=true}});if(ch)localStorage.setItem(MK,JSON.stringify(a));return ch}
+var ICON={ok:"⭕",hm:"🤔",ng:"❌"};
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -73,7 +92,11 @@ function grade(q,v){if(v==null||String(v).trim()==="")return null;
  var t=String(v).replace(/\s/g,""),hit=0;q.keys.forEach(function(g){if(g.some(function(k){return t.indexOf(k.replace(/\s/g,""))>=0}))hit++});return hit>=(q.need||q.keys.length)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function fig(f,alt){var i=document.createElement("img");i.className="fig";i.src="svg/"+f;i.alt=alt;i.loading="lazy";i.decoding="async";return i}
-function setProg(){var its2=items(),s=load();document.getElementById("prog").textContent="맞힌 문제 "+its2.filter(function(x){return s[x.id]===true}).length+" / "+its2.length}
+function setProg(){var its2=base(),c={ok:0,hm:0,ng:0};its2.forEach(function(x){var m=markOf(x.id);if(m)c[m]++});var n=its2.length,done=c.ok+c.hm+c.ng,w=function(k){return n?(c[k]/n*100).toFixed(2):0};
+ document.getElementById("prog").innerHTML="체크한 문제 <b>"+done+" / "+n+"</b> · ⭕ 맞음 "+c.ok+" · 🤔 헷갈림 "+c.hm+" · ❌ 틀림 "+c.ng+'<span class="bar"><i class="ok" style="width:'+w("ok")+'%"></i><i class="hm" style="width:'+w("hm")+'%"></i><i class="ng" style="width:'+w("ng")+'%"></i></span>'}
+function markRow(q,d){var r=el("div","mk");r.appendChild(el("span",null,"진도 체크"));[["ok","⭕ 맞음"],["hm","🤔 헷갈림"],["ng","❌ 틀림"]].forEach(function(o){var b=el("button",o[0],o[1]);b.type="button";b.setAttribute("aria-pressed",markOf(q.id)===o[0]);
+  b.onclick=function(){var m=markOf(q.id)===o[0]?"":o[0];setMark(q.id,m);paint(q,d)};r.appendChild(b)});return r}
+function paint(q,d){var m=markOf(q.id);d.querySelector(".d").textContent=m?ICON[m]:"";d.querySelectorAll(".mk button").forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains(m))});setProg()}
 function selfCard(q,d){
  var cmp=el("button",null,"답안과 비교하기");cmp.type="button";cmp.style.cssText="border:2px solid var(--blue);background:var(--blueb);color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:800;min-height:44px";
  var hint=el("p","hint"),hb=el("button",null,"막혔어요 · 힌트"),row=el("div","row");hb.type="button";row.appendChild(cmp);row.appendChild(hb);if(window.DDMach)row.appendChild(DDMach.findBtn(q.q));
@@ -86,23 +109,34 @@ function selfCard(q,d){
  var fb=el("div","fb"),sr=el("div","selfrow"),ok=el("button",null,"⭕ 맞았어요"),ng=el("button",null,"❌ 틀렸어요");ok.type=ng.type="button";sr.appendChild(ok);sr.appendChild(ng);box.appendChild(sr);box.appendChild(fb);
  d.appendChild(box);
  cmp.onclick=function(){box.style.display=box.style.display==="none"?"block":"none"};
- function mark(r){var s=load();s[q.id]=r;save(s);fb.className=r?"fb ok":"fb bad";fb.textContent=r?"⭕ 맞음으로 적어 뒀어요.":"❌ 틀림으로 적어 뒀어요. 힌트를 보고 다시 그려 보세요.";d.querySelector(".d").textContent=r?"✓":"";setProg()}
+ function mark(r){var s=load();s[q.id]=r;save(s);setMark(q.id,r?"ok":"ng");fb.className=r?"fb ok":"fb bad";fb.textContent=r?"⭕ 맞음으로 적어 뒀어요.":"❌ 틀림으로 적어 뒀어요. 힌트를 보고 다시 그려 보세요.";paint(q,d)}
  ok.onclick=function(){mark(true)};ng.onclick=function(){mark(false)};
 }
-function items(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)&&(year==="all"||x.round.slice(0,4)===year)}).sort(function(p,q){return p.round<q.round?1:p.round>q.round?-1:((p.kind||"").localeCompare(q.kind||""))||(p.no-q.no)||(p.id<q.id?-1:1)})}
+function base(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)&&(year==="all"||x.round.slice(0,4)===year)})}
+function items(){return base().filter(function(x){var m=markOf(x.id);return flt==="all"||(flt==="todo"&&!m)||(flt==="review"&&(m==="ng"||m==="hm"))||(flt==="hot"&&(x.cnt||1)>=3)}).sort(function(p,q){return (hotFirst?((q.cnt||1)-(p.cnt||1)):0)||(p.round<q.round?1:p.round>q.round?-1:((p.kind||"").localeCompare(q.kind||""))||(p.no-q.no)||(p.id<q.id?-1:1))})}
+var MODU="https://www.moducbt.com/category/%EC%A0%84%EA%B8%B0%EA%B8%B0%EC%82%AC%EC%8B%A4%EA%B8%B0-%EA%B8%B0%EC%B6%9C-%EA%B3%BC%EB%85%84%EB%8F%84-%EC%95%94%EA%B8%B0%EC%9E%A5",moreY=null;
+function renderMore(){var m=document.getElementById("more");if(exam!=="elec"){m.hidden=true;return}m.hidden=false;
+ var y=moreY||(year!=="all"?year:"2026");m.innerHTML="<b>📂 다른 기출도 연도별로 풀기</b>";
+ var r=el("div","r"),sel=document.createElement("select");sel.setAttribute("aria-label","연도 고르기");for(var i=2026;i>=2001;i--){var o=document.createElement("option");o.value=o.textContent=String(i);if(String(i)===y)o.selected=true;sel.appendChild(o)}
+ var a1=document.createElement("a"),a2=document.createElement("a");
+ function upd(){var v=sel.value;moreY=v;a1.href="../restore/?subj=e&y="+v;a1.textContent="📘 크몽 "+v+"년 문제";a2.textContent="🖥️ 모두CBT "+v+"년";var ok=+v>=2018;a2.href=ok?MODU:"#";a2.setAttribute("aria-disabled",ok?"false":"true");a2.title=ok?"":"모두CBT는 2018년부터 있어요"}
+ a2.target="_blank";a2.rel="noopener";sel.onchange=upd;upd();r.appendChild(sel);r.appendChild(a1);r.appendChild(a2);m.appendChild(r);
+ m.appendChild(el("small",null,"크몽 문제는 이 기기에 가져온 복원 데이터로 열려요(앱 밖으로 안 나가요). 모두CBT는 새 창으로 열려요. 그 사이트 목록에서 같은 연도를 고르면 돼요. 2017년 이전은 크몽만 있어요."))}
 function render(){
  var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
  tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;year="all";topic="all";render()};tabs.appendChild(b)});
- var yc={};D.items.forEach(function(x){if(x.exam===exam){var y=x.round.slice(0,4);yc[y]=(yc[y]||0)+1}});var yb=document.getElementById("yrchips");yb.innerHTML="";["all"].concat(Object.keys(yc).sort().reverse()).forEach(function(y){var b=el("button",null,y==="all"?"전체 연도":y+"년 "+yc[y]);b.type="button";b.setAttribute("aria-pressed",y===year);b.onclick=function(){year=y;render()};yb.appendChild(b)});
+ renderMore();
+ var yc={},yd={};D.items.forEach(function(x){if(x.exam===exam){var y=x.round.slice(0,4);yc[y]=(yc[y]||0)+1;if(markOf(x.id))yd[y]=(yd[y]||0)+1}});var yb=document.getElementById("yrchips");yb.innerHTML="";["all"].concat(Object.keys(yc).sort().reverse()).forEach(function(y){var b=el("button",null,y==="all"?"전체 연도":y+"년 "+(yd[y]||0)+"/"+yc[y]);b.type="button";b.setAttribute("aria-pressed",y===year);b.onclick=function(){year=y;render()};yb.appendChild(b)});
+ var fb2=document.getElementById("fchips");fb2.innerHTML="";[["all","전체 문제"],["todo","안 푼 문제"],["review","❌·🤔 다시 보기"],["hot","🔥 빈출(3회 이상)"]].forEach(function(o){var b=el("button",null,o[1]);b.type="button";b.setAttribute("aria-pressed",flt===o[0]);b.onclick=function(){flt=o[0];render()};fb2.appendChild(b)});
+ var hb2=el("button",null,"출제 많은 순");hb2.type="button";hb2.setAttribute("aria-pressed",hotFirst);hb2.onclick=function(){hotFirst=!hotFirst;render()};fb2.appendChild(hb2);
  var tc={};D.items.forEach(function(x){if(x.exam===exam)tc[x.topic]=(tc[x.topic]||0)+1});var tps=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
  chips.innerHTML="";["all"].concat(tps).forEach(function(t){var b=el("button",null,t==="all"?"전체":esc(t)+" "+tc[t]);b.type="button";b.setAttribute("aria-pressed",t===topic);b.onclick=function(){topic=t;render()};chips.appendChild(b)});
- var its=items(),ok=its.filter(function(x){return st[x.id]===true}).length;
- document.getElementById("prog").textContent="맞힌 문제 "+ok+" / "+its.length;
+ var its=items();setProg();
  list.innerHTML="";
  its.forEach(function(q){
   var d=el("details");var rd=q.round.split("-");
-  d.appendChild(el("summary",null,"<span class='a'>"+esc(rd[0])+"년 "+esc(rd[1])+"회 "+(q.kind?esc(q.kind)+" ":"")+q.no+"번</span>"+esc(q.topic)+"<span class='d'>"+(st[q.id]===true?"✓":"")+"</span>"));
-  d.appendChild(el("div","meta",[q.pts?q.pts+"점":"",q.src||"",q.cnt?"출제 "+q.cnt+"회":""].filter(Boolean).map(esc).join(" · ")));
+  d.appendChild(el("summary",null,"<span class='a'>"+esc(rd[0])+"년 "+esc(rd[1])+"회 "+(q.kind?esc(q.kind)+" ":"")+q.no+"번</span>"+esc(q.topic)+"<span class='d'>"+(ICON[markOf(q.id)]||"")+"</span>"));
+  d.appendChild(el("div","meta",[(q.cnt||1)>=3?"🔥 빈출":"",q.pts?q.pts+"점":"",q.src||"",q.cnt?"출제 "+q.cnt+"회":""].filter(Boolean).map(esc).join(" · ")));d.appendChild(markRow(q,d));
   d.appendChild(el("div","qt",esc(q.q)));
   (q.figs||[]).forEach(function(f){d.appendChild(fig(f,"문제 그림"))});
   if(window.DDMach){var mr=DDMach.row(DDMach.find(q.q));if(mr)d.appendChild(mr)}
@@ -118,17 +152,17 @@ function render(){
   var hi=0;hb.onclick=function(){var n=Math.min(hi,q.hints.length-1);hint.style.display="block";hint.textContent="힌트 "+(n+1)+"/"+q.hints.length+": "+q.hints[n];hi++};
   sb.onclick=function(){sol.style.display=sol.style.display==="none"?"block":"none"};
   function go(){var r=grade(q,input.value);if(r===null){fb.className="fb bad";fb.textContent="답을 적어 주세요. 모르겠으면 힌트부터 열어 보세요.";return}
-   var s=load();s[q.id]=r;save(s);
+   var s=load();s[q.id]=r;save(s);if(markOf(q.id)!=="hm"||r)setMark(q.id,r?"ok":"ng");
    if(r){fb.className="fb ok";fb.textContent="⭕ 맞았어요!\n"+q.sol}
    else{var tp=q.type==="num"?trapOf(q,input.value):null;fb.className="fb bad";fb.textContent=tp?"❌ 함정에 걸렸어요. "+tp.why:"❌ 아쉬워요. 힌트를 하나씩 열어 보고 다시 풀어 보세요."}
-   d.querySelector(".d").textContent=r?"✓":"";var its2=items();document.getElementById("prog").textContent="맞힌 문제 "+its2.filter(function(x){return load()[x.id]===true}).length+" / "+its2.length}
+   paint(q,d)}
   chk.onclick=go;input.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
   if(window.DDObj)d.appendChild(DDObj.box(q.id,{q:q.q}));
   list.appendChild(d);
  });
- if(!its.length)list.appendChild(el("p","empty","아직 풀이가 붙은 문제가 없어요."));
+ if(!its.length)list.appendChild(el("p","empty",flt==="review"?"다시 볼 문제가 없어요. 틀림·헷갈림으로 체크한 문제가 여기 모여요.":flt==="todo"?"이 범위는 다 체크했어요.":"아직 풀이가 붙은 문제가 없어요."));
 }
-fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){D=d;render()})
+fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){D=d;pullMarks().then(function(ch){if(ch)render()},function(){});render()})
  .catch(function(){document.getElementById("list").innerHTML="<p class='empty'>기출을 못 불러왔어요. 인터넷 연결 후 다시 열어 보세요.</p>"});
 })();
 </script>

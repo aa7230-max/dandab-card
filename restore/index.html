@@ -651,6 +651,8 @@ select.subj{font-weight:700;font-size:15px;padding:6px 10px;border-radius:10px}
   $$(".subjseg button").forEach(function(b){b.onclick=function(){setSubj(b.dataset.s);VIEW="past";renderAll();window.scrollTo(0,0)}});
   $("#rec-clear").onclick=function(){var b=this;twice(b,"한 번 더 누르면 비워요",function(){P.rec={};save();renderPast()})};
   $("#subj").onchange=function(){setSubj(this.value);VIEW="past";renderAll();window.scrollTo(0,0)};setSubj(SUBJ);
+  /* 다른 화면에서 ?subj=e&y=2015 로 오면 그 연도 폴더를 바로 열어요 */
+  (function(){try{var p=new URLSearchParams(location.search),sj=p.get("subj"),y=p.get("y");if(sj==="e"||sj==="s"){setSubj(sj);VIEW="past"}if(y&&/^\d{4}$/.test(y))FOLD[SUBJ]={y:y}}catch(e){}})();
 
   /* S펜 지우개: 뒤집은 끝(button 5 / buttons 32)이나 옆 버튼(button 2)을 누르면 잠깐 지우개로 바꿔 지우고, 떼면 원래 도구로 돌아가요 */
   (function(){
