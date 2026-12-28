@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 195" width="420" height="195" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="30" y="40" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">a상</text>
+<polyline points="40,40 260,40" stroke="#111" stroke-width="2"/>
+<polyline points="251.7,43.5 260,40 251.7,36.5" stroke="#111" stroke-width="2"/>
+<text x="150" y="28" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">제3고조파 20.5 A (같은 위상)</text>
+<text x="30" y="80" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">b상</text>
+<polyline points="40,80 260,80" stroke="#111" stroke-width="2"/>
+<polyline points="251.7,83.5 260,80 251.7,76.5" stroke="#111" stroke-width="2"/>
+<text x="150" y="68" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">제3고조파 20.5 A (같은 위상)</text>
+<text x="30" y="120" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">c상</text>
+<polyline points="40,120 260,120" stroke="#111" stroke-width="2"/>
+<polyline points="251.7,123.5 260,120 251.7,116.5" stroke="#111" stroke-width="2"/>
+<text x="150" y="108" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">제3고조파 20.5 A (같은 위상)</text>
+<polyline points="260,40 300,40 300,160" stroke="#111" stroke-width="2"/>
+<polyline points="260,80 300,80" stroke="#111" stroke-width="2"/>
+<polyline points="260,120 300,120" stroke="#111" stroke-width="2"/>
+<circle cx="300" cy="80" r="3.5" fill="#111"/>
+<circle cx="300" cy="120" r="3.5" fill="#111"/>
+<text x="320" y="90" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">부하 Y 중성점</text>
+<polyline points="300,160 40,160" stroke="#c00" stroke-width="3"/>
+<polyline points="48.3,156.5 40,160 48.3,163.5" stroke="#c00" stroke-width="3"/>
+<text x="30" y="160" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">N</text>
+<text x="170" y="178" font-size="12" text-anchor="middle" fill="#c00" stroke="none" dominant-baseline="central" font-weight="700">중성선: 20.5 × 3 = 61.5 A</text>
+</svg>
