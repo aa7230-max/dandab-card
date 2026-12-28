@@ -1953,6 +1953,7 @@ function renderDay(day,box){
   if(q.src)qbox.appendChild(el("span","ws-src","출처: "+esc(q.src)));
   qbox.appendChild(el("div","qt",esc(q.q)));
   (q.fig||[]).forEach(function(f){var im=document.createElement("img");im.className="ws-fig";im.src=f;im.alt="문제 그림";im.loading="lazy";qbox.appendChild(im)});
+  if(window.DDMach){var mr=DDMach.row(DDMach.find(q.q));if(mr)qbox.appendChild(mr)}
   var input=document.createElement("input");input.type=q.type==="num"?"number":"text";
   if(q.type==="num"){input.step="any";input.inputMode="decimal";input.placeholder="숫자만 적어요"+(q.unit?" ("+q.unit+")":"")}
   else input.placeholder="말로 외운 뒤 적어보세요";
@@ -1964,8 +1965,10 @@ function renderDay(day,box){
   if(day.video&&q.vt!=null){var vBtn=el("button","ghost","🎬 이 문제 영상 풀이");vBtn.type="button";
    vBtn.onclick=function(){var c=videoCtl[day.id];if(c)c.seek(q.vt);card.scrollIntoView({behavior:"smooth",block:"start"})};
    row.appendChild(vBtn)}
+  if(window.DDMach)row.appendChild(DDMach.findBtn(q.q));
   qbox.appendChild(row);qbox.appendChild(hint);qbox.appendChild(fb);
   var sol=el("details","ws-sol","<summary>풀이 보기</summary><p>"+esc(q.sol)+"</p>");qbox.appendChild(sol);
+  if(window.DDMach){var qm=DDMach.find(q.q),sm=DDMach.find(q.sol).filter(function(m){return qm.indexOf(m)<0}),sr=DDMach.row(sm,"🔧 풀이에 나온 기계");if(sr)sol.appendChild(sr)}
   var hi=0;
   hintBtn.onclick=function(){hint.style.display="block";hint.textContent="힌트 "+Math.min(hi+1,q.hints.length)+"/"+q.hints.length+": "+q.hints[Math.min(hi,q.hints.length-1)];hi++};
   function doCheck(){
