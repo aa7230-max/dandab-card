@@ -48,6 +48,7 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 .mk{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}.mk span{font-size:13px;color:var(--mut);font-weight:700}.mk button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;min-height:38px}.mk button[aria-pressed=true].ok{background:var(--okb);border-color:#2e9e5b}.mk button[aria-pressed=true].hm{background:#fff4dc;border-color:#d99a00}.mk button[aria-pressed=true].ng{background:var(--warnb);border-color:#d64545}
 .bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:4px 0 2px}.bar i{display:block;height:100%}.bar .ok{background:#2e9e5b}.bar .hm{background:#e0a400}.bar .ng{background:#d64545}
 .tip{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.more{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;margin:2px 0 10px}.more b{font-size:15px}.more .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.more select{font:inherit;font-weight:800;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}.more a{display:inline-flex;align-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:800;text-decoration:none;min-height:44px}.more a[aria-disabled=true]{opacity:.45;pointer-events:none}.more small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -55,6 +56,7 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 <div class="top"><a class="home" href="../">← 홈</a><h1>실기 기출 풀이</h1></div>
 <div class="intro"><p>실제 실기 기출을 그대로 풀어요. 문제에는 공식이 없어요 — 시험장처럼 조건을 읽고 공식을 직접 고르세요.</p><p>막히면 힌트가 <b>① 무엇을 구하나 → ② 공식 → ③ 대입</b> 순서로 열려요. 자주 나오는 오답을 적으면 왜 틀렸는지 바로 짚어줘요.</p></div>
 <div class="tabs" id="tabs"></div>
+<div class="more" id="more" hidden></div>
 <div class="chips" id="yrchips" aria-label="연도"></div>
 <div class="chips" id="chips" aria-label="주제"></div>
 <div class="chips" id="fchips" aria-label="보기 방식"></div>
@@ -112,9 +114,18 @@ function selfCard(q,d){
 }
 function base(){return D.items.filter(function(x){return x.exam===exam&&(topic==="all"||x.topic===topic)&&(year==="all"||x.round.slice(0,4)===year)})}
 function items(){return base().filter(function(x){var m=markOf(x.id);return flt==="all"||(flt==="todo"&&!m)||(flt==="review"&&(m==="ng"||m==="hm"))||(flt==="hot"&&(x.cnt||1)>=3)}).sort(function(p,q){return (hotFirst?((q.cnt||1)-(p.cnt||1)):0)||(p.round<q.round?1:p.round>q.round?-1:((p.kind||"").localeCompare(q.kind||""))||(p.no-q.no)||(p.id<q.id?-1:1))})}
+var MODU="https://www.moducbt.com/category/%EC%A0%84%EA%B8%B0%EA%B8%B0%EC%82%AC%EC%8B%A4%EA%B8%B0-%EA%B8%B0%EC%B6%9C-%EA%B3%BC%EB%85%84%EB%8F%84-%EC%95%94%EA%B8%B0%EC%9E%A5",moreY=null;
+function renderMore(){var m=document.getElementById("more");if(exam!=="elec"){m.hidden=true;return}m.hidden=false;
+ var y=moreY||(year!=="all"?year:"2026");m.innerHTML="<b>📂 다른 기출도 연도별로 풀기</b>";
+ var r=el("div","r"),sel=document.createElement("select");sel.setAttribute("aria-label","연도 고르기");for(var i=2026;i>=2001;i--){var o=document.createElement("option");o.value=o.textContent=String(i);if(String(i)===y)o.selected=true;sel.appendChild(o)}
+ var a1=document.createElement("a"),a2=document.createElement("a");
+ function upd(){var v=sel.value;moreY=v;a1.href="../restore/?subj=e&y="+v;a1.textContent="📘 크몽 "+v+"년 문제";a2.textContent="🖥️ 모두CBT "+v+"년";var ok=+v>=2018;a2.href=ok?MODU:"#";a2.setAttribute("aria-disabled",ok?"false":"true");a2.title=ok?"":"모두CBT는 2018년부터 있어요"}
+ a2.target="_blank";a2.rel="noopener";sel.onchange=upd;upd();r.appendChild(sel);r.appendChild(a1);r.appendChild(a2);m.appendChild(r);
+ m.appendChild(el("small",null,"크몽 문제는 이 기기에 가져온 복원 데이터로 열려요(앱 밖으로 안 나가요). 모두CBT는 새 창으로 열려요. 그 사이트 목록에서 같은 연도를 고르면 돼요. 2017년 이전은 크몽만 있어요."))}
 function render(){
  var st=load(),tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),list=document.getElementById("list");
  tabs.innerHTML="";Object.keys(D.exams).forEach(function(k){var b=el("button",null,esc(D.exams[k])+" ("+D.items.filter(function(x){return x.exam===k}).length+")");b.type="button";b.setAttribute("aria-pressed",k===exam);b.onclick=function(){exam=k;year="all";topic="all";render()};tabs.appendChild(b)});
+ renderMore();
  var yc={},yd={};D.items.forEach(function(x){if(x.exam===exam){var y=x.round.slice(0,4);yc[y]=(yc[y]||0)+1;if(markOf(x.id))yd[y]=(yd[y]||0)+1}});var yb=document.getElementById("yrchips");yb.innerHTML="";["all"].concat(Object.keys(yc).sort().reverse()).forEach(function(y){var b=el("button",null,y==="all"?"전체 연도":y+"년 "+(yd[y]||0)+"/"+yc[y]);b.type="button";b.setAttribute("aria-pressed",y===year);b.onclick=function(){year=y;render()};yb.appendChild(b)});
  var fb2=document.getElementById("fchips");fb2.innerHTML="";[["all","전체 문제"],["todo","안 푼 문제"],["review","❌·🤔 다시 보기"],["hot","🔥 빈출(3회 이상)"]].forEach(function(o){var b=el("button",null,o[1]);b.type="button";b.setAttribute("aria-pressed",flt===o[0]);b.onclick=function(){flt=o[0];render()};fb2.appendChild(b)});
  var hb2=el("button",null,"출제 많은 순");hb2.type="button";hb2.setAttribute("aria-pressed",hotFirst);hb2.onclick=function(){hotFirst=!hotFirst;render()};fb2.appendChild(hb2);
