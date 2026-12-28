@@ -205,6 +205,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </section>
 <div class="dlg" id="dlg"><div id="dlgIn"></div></div>
 
+<script src="../machines/m.js?v=1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -550,6 +551,12 @@ function draw() {
       <span class="hist"><button data-hist="-1" aria-label="이전 출제">‹</button>${esc(shortEx(exOf(hq.exam)))} · ${esc(hq.no)}<button data-hist="1" aria-label="다음 출제">›</button></span></div>
     <div class="exp">${body}</div>
     <div class="pager"><button class="circ" data-go="-1" aria-label="이전 문제" ${S.idx === 0 ? 'disabled' : ''}>←</button><b>${S.idx + 1}<small> / ${tot}</small></b><button class="circ" data-go="1" aria-label="다음 문제" ${S.idx === tot - 1 ? 'disabled' : ''}>→</button></div>`;
+  if (window.DDMach) {
+    const qt = $('sLeft').querySelector('.qtool'), sb0 = qt && qt.querySelector('#sSubmit, .bm');
+    if (qt) qt.insertBefore(DDMach.findBtn(() => String(q.q || '').replace(/==|\*\*/g, '') + ' ' + (q.choices || []).join(' '), '🖼 그림 찾기'), sb0);
+    const ex = $('sRight').querySelector('.exp');
+    if (ex && reveal && panel === 'exp') { const r = DDMach.row(DDMach.find((hq.exp || q.exp || '') + ' ' + (q.q || ''))); if (r) ex.appendChild(r); }
+  }
   drawOmr();
   paintMemo();
 }
