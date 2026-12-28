@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 185" width="340" height="185" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<g transform="translate(30,0)"><polyline points="40,40 40,75" stroke="#111" stroke-width="2"/>
+<circle cx="40" cy="95" r="20"/>
+<text x="40" y="95" font-size="16" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">~</text>
+<polyline points="40,115 40,160" stroke="#111" stroke-width="2"/>
+<text x="14" y="95" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">220 V</text>
+<polyline points="40,40 220,40 220,55" stroke="#111" stroke-width="2"/>
+<polyline points="40,160 220,160 220,145" stroke="#111" stroke-width="2"/>
+<polyline points="220,55 150,100" stroke="#111" stroke-width="2"/>
+<polyline points="220,55 290,100" stroke="#111" stroke-width="2"/>
+<polyline points="150,100 220,145" stroke="#111" stroke-width="2"/>
+<polyline points="290,100 220,145" stroke="#111" stroke-width="2"/>
+<text x="172" y="62" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">10 Ω</text>
+<text x="268" y="62" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">60 Ω</text>
+<text x="172" y="138" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">40 Ω</text>
+<text x="268" y="138" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">20 Ω</text>
+<circle cx="150" cy="100" r="3.5" fill="#111"/>
+<circle cx="290" cy="100" r="3.5" fill="#111"/>
+<text x="140" y="100" font-size="13" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">a</text>
+<text x="300" y="100" font-size="13" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">b</text>
+</g></svg>

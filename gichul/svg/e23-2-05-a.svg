@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" width="440" height="210" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="40,60 40,82" stroke="#111" stroke-width="2"/>
+<circle cx="40" cy="100" r="18"/>
+<text x="40" y="100" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">~</text>
+<polyline points="40,118 40,140" stroke="#111" stroke-width="2"/>
+<text x="16" y="100" font-size="13" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">V</text>
+<polyline points="40,60 260,60 260,40" stroke="#111" stroke-width="2"/>
+<polyline points="40,140 260,140 260,160" stroke="#111" stroke-width="2"/>
+<polyline points="260,40 284.3,64.3" stroke="#111" stroke-width="2"/>
+<polyline points="295.7,75.7 320,100" stroke="#111" stroke-width="2"/>
+<polyline points="290.0,58.7 278.7,70.0 295.7,75.7 290.0,58.7" stroke="#111" stroke-width="2"/>
+<polyline points="301.3,70.0 290.0,81.3" stroke="#111" stroke-width="2"/>
+<polyline points="260,160 284.3,135.7" stroke="#111" stroke-width="2"/>
+<polyline points="295.7,124.3 320,100" stroke="#111" stroke-width="2"/>
+<polyline points="278.7,130.0 290.0,141.3 295.7,124.3 278.7,130.0" stroke="#111" stroke-width="2"/>
+<polyline points="290.0,118.7 301.3,130.0" stroke="#111" stroke-width="2"/>
+<polyline points="200,100 224.3,75.7" stroke="#111" stroke-width="2"/>
+<polyline points="235.7,64.3 260,40" stroke="#111" stroke-width="2"/>
+<polyline points="218.7,70.0 230.0,81.3 235.7,64.3 218.7,70.0" stroke="#111" stroke-width="2"/>
+<polyline points="230.0,58.7 241.3,70.0" stroke="#111" stroke-width="2"/>
+<polyline points="200,100 224.3,124.3" stroke="#111" stroke-width="2"/>
+<polyline points="235.7,135.7 260,160" stroke="#111" stroke-width="2"/>
+<polyline points="230.0,118.7 218.7,130.0 235.7,135.7 230.0,118.7" stroke="#111" stroke-width="2"/>
+<polyline points="241.3,130.0 230.0,141.3" stroke="#111" stroke-width="2"/>
+<circle cx="260" cy="40" r="3.5" fill="#111"/>
+<circle cx="260" cy="160" r="3.5" fill="#111"/>
+<polyline points="320,100 380,100 380,120" stroke="#111" stroke-width="2"/>
+<polyline points="380,120 373,123.33333333333333 387,130.0 373,136.66666666666666 387,143.33333333333334 373,150.0 387,156.66666666666669 380,160" stroke="#111" stroke-width="2"/>
+<text x="396" y="140.0" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">R</text>
+<polyline points="380,160 380,190 200,190 200,100" stroke="#111" stroke-width="2"/>
+<text x="395" y="95" font-size="14" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">+</text>
+<text x="395" y="195" font-size="14" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">−</text>
+</svg>

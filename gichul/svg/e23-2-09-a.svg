@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="380" height="300" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="60,20 330,20" stroke="#111" stroke-width="2"/>
+<polyline points="60,280 330,280" stroke="#111" stroke-width="2"/>
+<text x="40" y="20" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">R</text>
+<text x="40" y="280" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">S</text>
+<polyline points="200,20 200,40" stroke="#111" stroke-width="2"/>
+<polyline points="200,40 200,52" stroke="#111" stroke-width="2"/>
+<polyline points="200,72 200,84" stroke="#111" stroke-width="2"/>
+<polyline points="200,52 191,70" stroke="#111" stroke-width="2"/>
+<polyline points="189,72 200,72" stroke="#111" stroke-width="2"/>
+<polyline points="196,61 210,61" stroke="#111" stroke-width="2"/>
+<polyline points="210,56 210,66" stroke="#111" stroke-width="2"/>
+<text x="222" y="62" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OFF 현장</text>
+<polyline points="200,84 200,96" stroke="#111" stroke-width="2"/>
+<polyline points="200,116 200,128" stroke="#111" stroke-width="2"/>
+<polyline points="200,96 191,114" stroke="#111" stroke-width="2"/>
+<polyline points="189,116 200,116" stroke="#111" stroke-width="2"/>
+<polyline points="196,105 210,105" stroke="#111" stroke-width="2"/>
+<polyline points="210,100 210,110" stroke="#111" stroke-width="2"/>
+<text x="222" y="106" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">OFF 제어실</text>
+<polyline points="200,128 200,140" stroke="#111" stroke-width="2"/>
+<polyline points="110,140 290,140" stroke="#111" stroke-width="2"/>
+<circle cx="200" cy="140" r="3.5" fill="#111"/>
+<polyline points="110,140 110,158" stroke="#111" stroke-width="2"/>
+<polyline points="110,158 110,170" stroke="#111" stroke-width="2"/>
+<polyline points="110,190 110,202" stroke="#111" stroke-width="2"/>
+<polyline points="110,170 119,188" stroke="#111" stroke-width="2"/>
+<polyline points="115,179 125,179" stroke="#111" stroke-width="2"/>
+<polyline points="125,174 125,184" stroke="#111" stroke-width="2"/>
+<text x="88" y="180" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">ON 현장</text>
+<polyline points="110,202 110,220" stroke="#111" stroke-width="2"/>
+<polyline points="200,140 200,158" stroke="#111" stroke-width="2"/>
+<polyline points="200,158 200,170" stroke="#111" stroke-width="2"/>
+<polyline points="200,190 200,202" stroke="#111" stroke-width="2"/>
+<polyline points="200,170 209,188" stroke="#111" stroke-width="2"/>
+<polyline points="205,179 215,179" stroke="#111" stroke-width="2"/>
+<polyline points="215,174 215,184" stroke="#111" stroke-width="2"/>
+<text x="222" y="180" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">ON 제어실</text>
+<polyline points="200,202 200,220" stroke="#111" stroke-width="2"/>
+<polyline points="290,140 290,158" stroke="#111" stroke-width="2"/>
+<polyline points="290,158 290,170" stroke="#111" stroke-width="2"/>
+<polyline points="290,190 290,202" stroke="#111" stroke-width="2"/>
+<polyline points="290,170 299,188" stroke="#111" stroke-width="2"/>
+<text x="312" y="180" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="290,202 290,220" stroke="#111" stroke-width="2"/>
+<polyline points="110,220 290,220" stroke="#111" stroke-width="2"/>
+<circle cx="200" cy="220" r="3.5" fill="#111"/>
+<polyline points="200,220 200,236" stroke="#111" stroke-width="2"/>
+<polyline points="200,228 200,235" stroke="#111" stroke-width="2"/>
+<circle cx="200" cy="250" r="15"/>
+<text x="200" y="250" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">MC</text>
+<polyline points="200,265 200,272" stroke="#111" stroke-width="2"/>
+<polyline points="200,272 200,280" stroke="#111" stroke-width="2"/>
+</svg>
