@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 430" width="420" height="430" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="10" y="30" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">(1)</text>
+<text x="40" y="40" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polyline points="45,40 200,40" stroke="#111" stroke-width="2"/>
+<text x="40" y="90" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="45,90 120,90" stroke="#111" stroke-width="2"/>
+<text x="40" y="120" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">C</text>
+<polyline points="45,120 70,120" stroke="#111" stroke-width="2"/>
+<path d="M70,111 L86,120 L70,129 Z"/>
+<circle cx="90" cy="120" r="4"/>
+<polyline points="94,120 120,120 120,112" stroke="#111" stroke-width="2"/>
+<path d="M120,80 H145 A20,20 0 0 1 145,120 H120 Z"/>
+<polyline points="120,90 120,90" stroke="#111" stroke-width="2"/>
+<polyline points="165,100 185,100 185,60 200,60" stroke="#111" stroke-width="2"/>
+<path d="M200,30 Q230,30 250,50 Q230,70 200,70 Q212,50 200,30 Z"/>
+<polyline points="250,50 275,50" stroke="#111" stroke-width="2"/>
+<text x="280" y="50" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">Y</text>
+<text x="10" y="160" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">(2) NAND만</text>
+<text x="40" y="180" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polyline points="45,180 60,180" stroke="#111" stroke-width="2"/>
+<circle cx="60" cy="180" r="3.5" fill="#111"/>
+<polyline points="60,180 60,172 80,172" stroke="#111" stroke-width="2"/>
+<polyline points="60,180 60,188 80,188" stroke="#111" stroke-width="2"/>
+<path d="M80,160 H105 A20,20 0 0 1 105,200 H80 Z"/>
+<circle cx="129" cy="180" r="4"/>
+<polyline points="133,180 250,180 250,200 260,200" stroke="#111" stroke-width="2"/>
+<text x="40" y="260" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">C</text>
+<polyline points="45,260 60,260" stroke="#111" stroke-width="2"/>
+<circle cx="60" cy="260" r="3.5" fill="#111"/>
+<polyline points="60,260 60,252 80,252" stroke="#111" stroke-width="2"/>
+<polyline points="60,260 60,268 80,268" stroke="#111" stroke-width="2"/>
+<path d="M80,240 H105 A20,20 0 0 1 105,280 H80 Z"/>
+<circle cx="129" cy="260" r="4"/>
+<polyline points="133,260 150,260 150,238 170,238" stroke="#111" stroke-width="2"/>
+<text x="40" y="222" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="45,222 170,222" stroke="#111" stroke-width="2"/>
+<path d="M170,210 H195 A20,20 0 0 1 195,250 H170 Z"/>
+<circle cx="219" cy="230" r="4"/>
+<polyline points="223,230 250,230 250,216 260,216" stroke="#111" stroke-width="2"/>
+<path d="M260,188 H285 A20,20 0 0 1 285,228 H260 Z"/>
+<circle cx="309" cy="208" r="4"/>
+<polyline points="313,208 335,208" stroke="#111" stroke-width="2"/>
+<text x="340" y="208" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">Y</text>
+<text x="10" y="310" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">(3) NOR만</text>
+<text x="40" y="330" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polyline points="45,330 220,330 220,342 230,342" stroke="#111" stroke-width="2"/>
+<text x="40" y="370" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="45,370 60,370" stroke="#111" stroke-width="2"/>
+<circle cx="60" cy="370" r="3.5" fill="#111"/>
+<polyline points="60,370 60,362 80,362" stroke="#111" stroke-width="2"/>
+<polyline points="60,370 60,378 82,378" stroke="#111" stroke-width="2"/>
+<path d="M80,350 Q110,350 130,370 Q110,390 80,390 Q92,370 80,350 Z"/>
+<circle cx="134" cy="370" r="4"/>
+<polyline points="138,370 150,370 150,380 160,380" stroke="#111" stroke-width="2"/>
+<text x="40" y="405" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">C</text>
+<polyline points="45,405 150,405 150,396 160,396" stroke="#111" stroke-width="2"/>
+<path d="M160,368 Q190,368 210,388 Q190,408 160,408 Q172,388 160,368 Z"/>
+<circle cx="214" cy="388" r="4"/>
+<polyline points="218,388 222,388 222,358 230,358" stroke="#111" stroke-width="2"/>
+<path d="M230,330 Q260,330 280,350 Q260,370 230,370 Q242,350 230,330 Z"/>
+<circle cx="284" cy="350" r="4"/>
+<polyline points="288,350 300,350" stroke="#111" stroke-width="2"/>
+<circle cx="300" cy="350" r="3.5" fill="#111"/>
+<polyline points="300,350 300,342 312,342" stroke="#111" stroke-width="2"/>
+<polyline points="300,350 300,358 312,358" stroke="#111" stroke-width="2"/>
+<path d="M312,330 Q342,330 362,350 Q342,370 312,370 Q324,350 312,330 Z"/>
+<circle cx="366" cy="350" r="4"/>
+<polyline points="370,350 385,350" stroke="#111" stroke-width="2"/>
+<text x="390" y="350" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">Y</text>
+</svg>

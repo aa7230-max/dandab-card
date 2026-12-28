@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 160" width="450" height="160" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<circle cx="40" cy="60" r="18"/>
+<text x="40" y="60" font-size="15" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">G</text>
+<polyline points="58,60 90,60" stroke="#111" stroke-width="2"/>
+<rect x="90" y="48" width="50" height="24"/>
+<text x="115.0" y="60.0" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polyline points="140,60 170,60" stroke="#111" stroke-width="2"/>
+<path d="M180,40 a5.0,5.0 0 0 1 0,10.0 a5.0,5.0 0 0 1 0,10.0 a5.0,5.0 0 0 1 0,10.0 a5.0,5.0 0 0 1 0,10.0"/>
+<path d="M196,40 a5.0,5.0 0 0 0 0,10.0 a5.0,5.0 0 0 0 0,10.0 a5.0,5.0 0 0 0 0,10.0 a5.0,5.0 0 0 0 0,10.0"/>
+<text x="188" y="28" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">T₁</text>
+<polyline points="205,60 250,60" stroke="#111" stroke-width="2"/>
+<rect x="250" y="48" width="50" height="24"/>
+<text x="275.0" y="60.0" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="300,60 330,60" stroke="#111" stroke-width="2"/>
+<path d="M340,40 a5.0,5.0 0 0 1 0,10.0 a5.0,5.0 0 0 1 0,10.0 a5.0,5.0 0 0 1 0,10.0 a5.0,5.0 0 0 1 0,10.0"/>
+<path d="M356,40 a5.0,5.0 0 0 0 0,10.0 a5.0,5.0 0 0 0 0,10.0 a5.0,5.0 0 0 0 0,10.0 a5.0,5.0 0 0 0 0,10.0"/>
+<text x="348" y="28" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">T₂</text>
+<polyline points="365,60 420,60" stroke="#111" stroke-width="2"/>
+<path d="M410 52 L424 68 M424 52 L410 68" stroke="#c00"/><text x="417" y="40" font-size="13" text-anchor="middle" fill="#c00" stroke="none" dominant-baseline="central" font-weight="700">S</text>
+<polyline points="348,82 348,110" stroke="#111" stroke-width="2"/>
+<circle cx="348" cy="128" r="18"/>
+<text x="348" y="128" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">C</text>
+<text x="188" y="98" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">11/154 kV</text>
+</svg>

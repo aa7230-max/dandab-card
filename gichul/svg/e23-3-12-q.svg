@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 130" width="280" height="130" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<text x="30" y="40" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">A</text>
+<polyline points="35,40 80,40" stroke="#111" stroke-width="2"/>
+<text x="30" y="70" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">B</text>
+<polyline points="35,70 80,70" stroke="#111" stroke-width="2"/>
+<path d="M80,35 H105 A20,20 0 0 1 105,75 H80 Z"/>
+<polyline points="125,55 150,55 150,62 170,62" stroke="#111" stroke-width="2"/>
+<text x="30" y="110" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">C</text>
+<polyline points="35,110 150,110 150,78 170,78" stroke="#111" stroke-width="2"/>
+<path d="M170,50 Q200,50 220,70 Q200,90 170,90 Q182,70 170,50 Z"/>
+<polyline points="220,70 245,70" stroke="#111" stroke-width="2"/>
+<text x="250" y="70" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">Z</text>
+</svg>

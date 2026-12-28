@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" width="440" height="210" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<polyline points="120,60 320,60" stroke="#111" stroke-width="2"/>
+<text x="220" y="48" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">11 %</text>
+<polyline points="120,40 120,80" stroke="#111" stroke-width="2"/>
+<polyline points="320,40 320,80" stroke="#111" stroke-width="2"/>
+<text x="120" y="28" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">①</text>
+<text x="320" y="28" font-size="14" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">②</text>
+<polyline points="60,60 120,60" stroke="#111" stroke-width="2"/>
+<text x="60" y="45" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">전원 40 %</text>
+<polyline points="320,60 380,60" stroke="#111" stroke-width="2"/>
+<text x="380" y="45" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">전원 4 %</text>
+<polyline points="120,80 200,160" stroke="#111" stroke-width="2"/>
+<polyline points="320,80 240,160" stroke="#111" stroke-width="2"/>
+<polyline points="180,160 260,160" stroke="#111" stroke-width="2"/>
+<text x="150" y="125" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">3.2 %</text>
+<text x="290" y="125" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">7.8 %</text>
+<text x="220" y="178" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">③ F (3상 단락)</text>
+<path d="M212 152 L228 168 M228 152 L212 168" stroke="#c00"/><text x="220" y="200" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">154 kV, 100 MVA 기준</text>
+</svg>

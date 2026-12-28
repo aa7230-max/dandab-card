@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 210" width="490" height="210" font-family="sans-serif" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<g transform="translate(10,0)"><text x="40" y="30" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">L1</text>
+<polyline points="45,30 460,30" stroke="#111" stroke-width="2"/>
+<text x="40" y="50" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">L2</text>
+<polyline points="45,50 460,50" stroke="#111" stroke-width="2"/>
+<text x="40" y="70" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">L3</text>
+<polyline points="45,70 460,70" stroke="#111" stroke-width="2"/>
+<text x="40" y="90" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">N</text>
+<polyline points="45,90 460,90" stroke="#111" stroke-width="2"/>
+<text x="40" y="110" font-size="11" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">PE</text>
+<polyline points="45,110 460,110" stroke="#111" stroke-width="2"/>
+<polyline points="70,90 70,150" stroke="#111" stroke-width="2"/>
+<polyline points="70,110 70,110" stroke="#111" stroke-width="2"/>
+<circle cx="70" cy="90" r="3.5" fill="#111"/>
+<circle cx="70" cy="110" r="3.5" fill="#111"/>
+<polyline points="58,150 82,150" stroke="#111" stroke-width="2"/>
+<polyline points="62,155 78,155" stroke="#111" stroke-width="2"/>
+<polyline points="66,160 74,160" stroke="#111" stroke-width="2"/>
+<text x="70" y="178" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">전원측 접지</text>
+<circle cx="160" cy="30" r="3.5" fill="#111"/>
+<polyline points="160,30 160,140" stroke="#111" stroke-width="2"/>
+<circle cx="180" cy="50" r="3.5" fill="#111"/>
+<polyline points="180,50 180,140" stroke="#111" stroke-width="2"/>
+<circle cx="200" cy="70" r="3.5" fill="#111"/>
+<polyline points="200,70 200,140" stroke="#111" stroke-width="2"/>
+<circle cx="220" cy="90" r="3.5" fill="#111"/>
+<polyline points="220,90 220,140" stroke="#111" stroke-width="2"/>
+<circle cx="250" cy="110" r="3.5" fill="#111"/>
+<polyline points="250,110 250,150 230,150" stroke="#111" stroke-width="2"/>
+<rect x="145" y="140" width="95" height="40" stroke-dasharray="4 3"/>
+<text x="192" y="198" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">노출도전부</text>
+<circle cx="330" cy="30" r="3.5" fill="#111"/>
+<polyline points="330,30 330,140" stroke="#111" stroke-width="2"/>
+<circle cx="350" cy="50" r="3.5" fill="#111"/>
+<polyline points="350,50 350,140" stroke="#111" stroke-width="2"/>
+<circle cx="370" cy="70" r="3.5" fill="#111"/>
+<polyline points="370,70 370,140" stroke="#111" stroke-width="2"/>
+<circle cx="390" cy="90" r="3.5" fill="#111"/>
+<polyline points="390,90 390,140" stroke="#111" stroke-width="2"/>
+<circle cx="420" cy="110" r="3.5" fill="#111"/>
+<polyline points="420,110 420,150 400,150" stroke="#111" stroke-width="2"/>
+<rect x="315" y="140" width="95" height="40" stroke-dasharray="4 3"/>
+<text x="362" y="198" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">노출도전부</text>
+</g></svg>
