@@ -20,5 +20,4 @@
 <circle cx="210" cy="90" r="13"/>
 <text x="210" y="90" font-size="13" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">V</text>
 <polyline points="230,90 260,90 260,130" stroke="#111" stroke-width="2"/>
-<text x="210" y="15" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">ρ = 2πaR (R = V ÷ I)</text>
 </svg>

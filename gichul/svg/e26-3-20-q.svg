@@ -5,7 +5,7 @@
 <circle cx="60" cy="40" r="8"/>
 <text x="76" y="40" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">광원 I = 350 cd</text>
 <polyline points="60,40 300,220" stroke="#06c" stroke-width="2"/>
-<text x="190" y="120" font-size="12" text-anchor="start" fill="#06c" stroke="none" dominant-baseline="central">r = 10 m</text>
+<text x="190" y="120" font-size="13" text-anchor="start" fill="#06c" stroke="none" dominant-baseline="central">r</text>
 <polyline points="300,120 300,220" stroke="#111" stroke-width="4"/>
 <text x="310" y="150" font-size="11" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">수직면</text>
 <circle cx="300" cy="220" r="3.5" fill="#111"/>

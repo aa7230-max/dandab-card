@@ -11,5 +11,4 @@
 <text x="181" y="110" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">66/345 kV 500 MVA</text>
 <text x="181" y="126" font-size="11" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">%Z = 20 %</text>
 <text x="345" y="110" font-size="11" text-anchor="middle" fill="#c00" stroke="none" dominant-baseline="central">2차측 3상 단락</text>
-<text x="200" y="20" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">1000 MVA 기준으로 환산: 60 % + 40 % = 100 %</text>
 </svg>

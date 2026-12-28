@@ -8,5 +8,4 @@
 <text x="206" y="80" font-size="12" text-anchor="start" fill="#111" stroke="none" dominant-baseline="central">이도 D ≤ 9 m</text>
 <text x="200" y="24" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central" font-weight="700">경간 S = ?</text>
 <text x="30" y="120" font-size="12" text-anchor="end" fill="#111" stroke="none" dominant-baseline="central">15 m</text>
-<text x="200" y="180" font-size="12" text-anchor="middle" fill="#111" stroke="none" dominant-baseline="central">D = WS² / 8T → S = √(8TD/W)</text>
 </svg>
