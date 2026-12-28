@@ -1969,6 +1969,7 @@ function renderDay(day,box){
   qbox.appendChild(row);qbox.appendChild(hint);qbox.appendChild(fb);
   var sol=el("details","ws-sol","<summary>풀이 보기</summary><p>"+esc(q.sol)+"</p>");qbox.appendChild(sol);
   if(window.DDMach){var qm=DDMach.find(q.q),sm=DDMach.find(q.sol).filter(function(m){return qm.indexOf(m)<0}),sr=DDMach.row(sm,"🔧 풀이에 나온 기계");if(sr)sol.appendChild(sr)}
+  if(window.DDObj)qbox.appendChild(DDObj.box(q.id,{q:q.q}));
   var hi=0;
   hintBtn.onclick=function(){hint.style.display="block";hint.textContent="힌트 "+Math.min(hi+1,q.hints.length)+"/"+q.hints.length+": "+q.hints[Math.min(hi,q.hints.length-1)];hi++};
   function doCheck(){
