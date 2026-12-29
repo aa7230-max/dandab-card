@@ -1,5 +1,5 @@
-const C="dandab-v107";
-const ASSETS=["./","index.html","widget.html","game.html","integrations.js","clover-sync.js","machines/m.js","machines/obj.js","worksheets.js","teach-elec.js","restore/","restore/index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
+const C="dandab-v108";
+const ASSETS=["./","index.html","widget.html","game.html","integrations.js","clover-sync.js","machines/m.js","machines/obj.js","worksheets.js","teach-elec.js","restore/","restore/index.html","gichul/","gichul/index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.allSettled(ASSETS.map(a=>c.add(a)))));
   self.skipWaiting();

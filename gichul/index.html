@@ -49,6 +49,19 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 .bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:4px 0 2px}.bar i{display:block;height:100%}.bar .ok{background:#2e9e5b}.bar .hm{background:#e0a400}.bar .ng{background:#d64545}
 .tip{font-size:13px;color:var(--mut);margin:2px 0 10px}
 .more{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;margin:2px 0 10px}.more b{font-size:15px}.more .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.more select{font:inherit;font-weight:800;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}.more a{display:inline-flex;align-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:800;text-decoration:none;min-height:44px}.more a[aria-disabled=true]{opacity:.45;pointer-events:none}.more small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
+.gaskfab{position:fixed;right:max(8px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:40;writing-mode:vertical-rl;border:2px solid var(--blue);background:var(--blueb);color:var(--blue);border-radius:999px;padding:14px 9px;font-weight:800;font-size:14px;letter-spacing:.04em;box-shadow:0 4px 16px rgb(0 0 0/.18);opacity:.94;min-height:44px}
+.gaskfab:active{opacity:1}
+.gask{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.42);display:flex;align-items:flex-end;justify-content:center}
+.gask[hidden]{display:none}
+.gask .sheet{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media(min-width:700px){.gask{align-items:center}.gask .sheet{border-radius:18px}}
+.gask h2{font-size:19px;margin:0;display:flex;align-items:center;gap:8px}.gask h2 img{width:34px;height:34px;border-radius:50%;background:#fff}
+.gask .ctx{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0;max-height:150px;overflow:auto}
+.gask .gchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.gask .gchips button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;min-height:40px}
+.gask textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:64px;resize:vertical}
+.gask .out{white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;line-height:1.65}
+.gask .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.gask .acts button{border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:9px 16px;font-weight:800;min-height:44px}
+.gask .acts .go{border-color:var(--blue);background:var(--blue);color:#fff}.gask .acts button:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -64,11 +77,23 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 <p class="prog" id="prog"></p>
 <div id="list"></div>
 </div>
+<button type="button" class="gaskfab" id="gask-fab" aria-haspopup="dialog" aria-label="이 문제 구름이에게 물어보기">☁️ 이 문제 구름이에게 물어보기</button>
+<div class="gask" id="gask" hidden role="dialog" aria-modal="true" aria-labelledby="gask-t">
+<div class="sheet">
+<h2 id="gask-t"><img src="../grum/curious.webp" alt="">구름이랑 같이 공부</h2>
+<div class="ctx" id="gask-ctx"></div>
+<div class="gchips">
+<button type="button" data-k="easy">📖 쉽게 설명</button><button type="button" data-k="hint">💡 힌트만</button><button type="button" data-k="memo">🧠 암기법</button><button type="button" data-k="check">✍️ 내 답 봐줘</button><button type="button" data-k="similar">🔁 비슷한 문제</button>
+</div>
+<textarea id="gask-in" placeholder="모르는 걸 구름이에게 물어봐요"></textarea>
+<div class="out" id="gask-out" hidden role="status"></div>
+<div class="acts"><button type="button" id="gask-copy">질문 복사</button><button type="button" id="gask-x">닫기</button><button type="button" class="go" id="gask-go">물어보기</button></div>
+</div></div>
 <script src="../machines/m.js?v=2"></script><script src="../machines/obj.js?v=1"></script>
 <script>
 (function(){
 "use strict";
-var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all",year="all",flt="all",hotFirst=false;
+var KEY="dandab-gichul-v1",D=null,exam="elec",topic="all",year="all",flt="all",hotFirst=false,QBY={},curId=null;
 /* 진도 체크: 맞음(ok)·헷갈림(hm)·틀림(ng). 이 기기에 저장하고, 구름이 연결돼 있으면 dandabGichul:mark로 같이 써요 */
 var MK="dandab-gichul-mark-v1",GK="dandab-grum-v1",MSK="dandab-gichul-mark-seen";
 function marks(){try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return{}}}
@@ -131,10 +156,10 @@ function render(){
  var hb2=el("button",null,"출제 많은 순");hb2.type="button";hb2.setAttribute("aria-pressed",hotFirst);hb2.onclick=function(){hotFirst=!hotFirst;render()};fb2.appendChild(hb2);
  var tc={};D.items.forEach(function(x){if(x.exam===exam)tc[x.topic]=(tc[x.topic]||0)+1});var tps=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
  chips.innerHTML="";["all"].concat(tps).forEach(function(t){var b=el("button",null,t==="all"?"전체":esc(t)+" "+tc[t]);b.type="button";b.setAttribute("aria-pressed",t===topic);b.onclick=function(){topic=t;render()};chips.appendChild(b)});
- var its=items();setProg();
+ var its=items();setProg();QBY={};
  list.innerHTML="";
  its.forEach(function(q){
-  var d=el("details");var rd=q.round.split("-");
+  var d=el("details");d.dataset.qid=q.id;QBY[q.id]=q;d.addEventListener("toggle",function(){if(d.open)curId=q.id});var rd=q.round.split("-");
   d.appendChild(el("summary",null,"<span class='a'>"+esc(rd[0])+"년 "+esc(rd[1])+"회 "+(q.kind?esc(q.kind)+" ":"")+q.no+"번</span>"+esc(q.topic)+"<span class='d'>"+(ICON[markOf(q.id)]||"")+"</span>"));
   d.appendChild(el("div","meta",[(q.cnt||1)>=3?"🔥 빈출":"",q.pts?q.pts+"점":"",q.src||"",q.cnt?"출제 "+q.cnt+"회":""].filter(Boolean).map(esc).join(" · ")));d.appendChild(markRow(q,d));
   d.appendChild(el("div","qt",esc(q.q)));
@@ -162,6 +187,55 @@ function render(){
  });
  if(!its.length)list.appendChild(el("p","empty",flt==="review"?"다시 볼 문제가 없어요. 틀림·헷갈림으로 체크한 문제가 여기 모여요.":flt==="todo"?"이 범위는 다 체크했어요.":"아직 풀이가 붙은 문제가 없어요."));
 }
+
+/* 이 문제 구름이에게 물어보기: 옆쪽 고정 버튼이 스크롤을 따라다니고, 지금 열린(없으면 화면 가운데에 가장 가까운) 문제를 그대로 물어봐요 */
+var GASK={hint:"정답을 바로 말하지 말고, 내가 스스로 떠올릴 수 있게 첫 힌트만 줘.",easy:"이 문제를 처음 보는 사람도 알게 자세히 설명해 줘. 핵심 개념 한 줄, 왜 그런지, 공식이 있으면 숫자를 대입하는 순서까지.",memo:"이 답을 오래 기억할 수 있는 암기법(앞글자 따기, 이야기, 이미지)을 만들어 줘.",check:"내가 쓴 답이 맞는지 채점해 주고, 빠진 항목이나 틀린 부분을 짚어 줘.",similar:"같은 원리로 확인할 수 있는 짧은 연습 문제를 하나 내 줘. 정답은 맨 아래 '정답:' 뒤에."},gq=null,gkind=null;
+function pickQ(){
+ var ds=document.querySelectorAll("#list details"),i,r,mid=innerHeight/2,best=null,bd=1e9;
+ for(i=0;i<ds.length;i++){if(ds[i].open&&QBY[ds[i].dataset.qid])return QBY[ds[i].dataset.qid]}
+ for(i=0;i<ds.length;i++){r=ds[i].getBoundingClientRect();var dist=r.top>mid?r.top-mid:(r.bottom<mid?mid-r.bottom:0);if(dist<bd){bd=dist;best=ds[i]}}
+ if(best&&QBY[best.dataset.qid])return QBY[best.dataset.qid];
+ if(curId&&QBY[curId])return QBY[curId];
+ var its=D?items():[];return its[0]||null;
+}
+function gLabel(q){var rd=q.round.split("-");return rd[0]+"년 "+rd[1]+"회 "+(q.kind?q.kind+" ":"")+q.no+"번 · "+q.topic}
+function gMine(q){var d=document.querySelector('#list details[data-qid="'+CSS.escape(q.id)+'"]'),i=d&&d.querySelector(".inp input");return i?i.value.trim():""}
+function gPrompt(){
+ var q=gq,ask=document.getElementById("gask-in").value.trim(),mine=gMine(q);
+ return "너는 '구름'이야. 주인(씨캣)이랑 전기·산업안전 실기 기출을 같이 공부하는 친구 같은 AI야. 반말로 다정하게, 하지만 내용은 정확하게. 자료에 없는 법령 수치는 지어내지 말고, 주어진 풀이가 의심스러우면 솔직하게 말해. 마크다운 기호 없이 짧은 줄로.\n\n시험: "+(D.exams[q.exam]||q.exam)+" 실기 기출 ("+gLabel(q)+")\n문제: "+q.q+(q.figs&&q.figs.length?"\n(그림이 있는 문제예요. 그림 내용은 글에 없을 수 있어요)":"")+"\n풀이: "+q.sol+((q.hints&&q.hints.length)?"\n힌트: "+q.hints.join(" / "):"")+(mine?"\n내가 쓴 답: "+mine:"")+(gkind?"\n\n요청: "+GASK[gkind]:"")+(ask?"\n\n"+(gkind==="check"?"내 답/질문: ":"주인 질문: ")+ask:"");
+}
+function gOpen(){
+ gq=pickQ();gkind=null;var out=document.getElementById("gask-out");
+ if(!gq){document.getElementById("gask-ctx").textContent="지금 물어볼 문제가 없어요. 기출이 불러와진 뒤 다시 눌러 주세요."}
+ else document.getElementById("gask-ctx").textContent=gLabel(gq)+"\n문제: "+gq.q;
+ out.hidden=true;out.textContent="";document.getElementById("gask-in").value="";
+ document.getElementById("gask").hidden=false;document.getElementById("gask-in").focus({preventScroll:true});
+}
+function gClose(){document.getElementById("gask").hidden=true}
+document.getElementById("gask-fab").onclick=gOpen;
+document.getElementById("gask-x").onclick=gClose;
+document.getElementById("gask").addEventListener("click",function(e){if(e.target===this)gClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!document.getElementById("gask").hidden)gClose()});
+document.querySelectorAll("#gask [data-k]").forEach(function(b){b.onclick=function(){gkind=b.getAttribute("data-k");document.getElementById("gask-go").click()}});
+document.getElementById("gask-copy").onclick=function(){
+ if(!gq)return;var t=gPrompt(),b=this;
+ function done(ok){b.textContent=ok?"복사됐어요":"복사 못 했어요";setTimeout(function(){b.textContent="질문 복사"},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});else done(false);
+};
+document.getElementById("gask-go").onclick=async function(){
+ var out=document.getElementById("gask-out"),go=this,ask=document.getElementById("gask-in").value.trim();
+ if(!gq){out.hidden=false;out.textContent="지금 물어볼 문제가 없어요.";return}
+ if(!ask&&!gkind){out.hidden=false;out.textContent="궁금한 점을 적거나 위 버튼을 눌러 주세요.";return}
+ if(gkind==="check"&&!ask&&!gMine(gq)){out.hidden=false;out.textContent="아래 칸에 내 답을 적고 다시 눌러 주세요.";gkind=null;return}
+ if(!gcfg()){out.hidden=false;out.textContent="구름이가 아직 연결돼 있지 않아요. 홈 ⚙ 설정에서 구름을 연결하면 여기서 바로 물어볼 수 있어요. 지금은 '질문 복사'를 눌러 다른 AI에 붙여넣어도 돼요.";gkind=null;return}
+ out.hidden=false;out.textContent="생각하는 중…";go.disabled=true;
+ try{
+  var r=await gcall("/v1/chat",{method:"POST",body:{prompt:gPrompt()}});
+  out.textContent=(r&&r.text)||"답이 비어 있어요. 질문을 조금 바꿔 다시 물어보세요.";
+ }catch(e){
+  out.textContent="구름 무료 AI가 지금 답하지 못했어요. 한도가 찼거나 연결이 불안정할 수 있어요. 잠시 뒤 다시 물어보세요.";
+ }finally{go.disabled=false;gkind=null}
+};
 fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){D=d;pullMarks().then(function(ch){if(ch)render()},function(){});render()})
  .catch(function(){document.getElementById("list").innerHTML="<p class='empty'>기출을 못 불러왔어요. 인터넷 연결 후 다시 열어 보세요.</p>"});
 })();
