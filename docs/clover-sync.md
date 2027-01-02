@@ -87,7 +87,7 @@
 | `ek-ink:<문제키>` | `restore/index.html` | 문제 위 필기 획 |
 | `ssib-memo` | `pilgi/index.html` | 문제 위 펜 메모(획) |
 | `ek-sim-stack`, `ek-subj`, `ek-gex-auto`, `ek-gsheet`, `ek-navpos`, `dandab-restore-seen` | `restore/index.html` | 화면 상태·위치 |
-| `ssib-year`, `ssib-cf`, `ssib-open` | `pilgi/index.html` | 마지막 선택(연도·카드 필터·열어둔 회차) |
+| `ssib-year`, `ssib-cf`, `ssib-open`, `ssib-2027` | `pilgi/index.html` | 마지막 선택(연도·카드 필터·열어둔 회차·2027 4과목 기준 보기 토글) |
 | `study-exam` | `study/index.html` | 마지막 고른 시험 탭 |
 | `gasGameSnapshot` | `game.html` | 이어하기용 현재 위치·큐(임시 세션) |
 | `dandab.status`, `dandab.custom` | `index.html` | 예전 형식(첫 실행 때 `dandab2`로 옮겨짐) |

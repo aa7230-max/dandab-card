@@ -90,6 +90,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .bm{margin-left:auto}
 .bm[aria-pressed=true] svg{fill:currentColor}
 .qmeta{padding:12px 20px 0;color:var(--mut);font-size:14px;display:flex;gap:8px;flex-wrap:wrap}
+.qmeta .tag27{color:var(--blue);font-weight:700}
 .tag{background:#ffd43b;color:#222;font-weight:800;border-radius:4px;padding:0 7px}
 .qtext{font-family:"Noto Serif KR",serif;font-size:20px;line-height:1.6;padding:16px 24px 8px;white-space:pre-wrap}
 .qimg{padding:0 24px}.qimg img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
@@ -139,6 +140,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;font-size:15px}
 .chip[aria-pressed=true]{border-color:var(--blue);background:var(--blueb);color:var(--blue)}
 .chip small{opacity:.7;margin-left:4px}
+.n27{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--mut)}
+.n27 b{color:var(--ink)}
+.n27 .chip{margin-left:auto;font-size:14px;padding:4px 12px}
+.n27i{background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px;color:var(--mut);line-height:1.55}
+.n27i b{color:var(--ink)}
+.n27i ul{margin:6px 0 0;padding-left:20px}
+.n27i .src2{font-size:13px;margin-top:6px;word-break:break-all}
+.n27i a{color:var(--blue)}
 .fc{perspective:1200px;margin:10px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .fc.drag .fcin{transition:none}
 .swh{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;font-weight:700}.swh b{color:var(--bad)}.swh em{font-style:normal;color:var(--ok)}
@@ -173,6 +182,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <body>
 <div class="wrap">
   <div class="top"><h1>산업안전산업기사</h1><span class="pill">필기 기출</span></div>
+  <div class="n27" id="n27bar"><span><b>2027년 1월 개편 기준 매핑</b> · 기출 원문은 출제 당시 법령 기준</span><button class="chip" id="t27" aria-pressed="false">2027년 4과목 기준 보기</button></div>
   <nav class="tabs" id="tabs" aria-label="학습 방식"></nav>
   <main id="main"><p class="none">불러오는 중…</p></main>
 </div>
@@ -225,6 +235,7 @@ const WHY = ['개념 모름', '계산 실수', '법령 수치 헷갈림'];      
 let wrongs = load('ssib-wrong', {});    // id -> 틀린 횟수
 let sessions = load('ssib-sess', {});   // 풀이 중/완료 회차
 let year = load('ssib-year', null), selEx = null;
+let s27 = load('ssib-2027', false) === true;   // 2027년 4과목 개편 기준 보기 (기기별 설정)
 let S = null, tick = null, panel = 'exp', histI = 0;
 
 const exOf = id => D.exams.find(e => e.id === id);
@@ -234,6 +245,13 @@ const shortEx = e => e ? `${String(e.year).slice(2)}년 ${e.session}` : '';
 const byExam = id => D.questions.filter(q => q.exam === id).sort((a, b) => a.no - b.no);
 const sortQ = (a, b) => { const ea = exOf(a.exam), eb = exOf(b.exam); return (eb?.year||0) - (ea?.year||0) || String(eb?.id).localeCompare(String(ea?.id)) || a.no - b.no; };
 const subjList = () => { const u = [...new Set(D.questions.map(q => q.subject))]; return u; };
+/* ---------- 2027년 4과목 개편 매핑 (data.json subjects2027 · 문제별 s2027·p2027) ---------- */
+const S27 = () => (D.subjects2027 && D.subjects2027.list) || [];
+const name27 = n => (S27().find(s => s.no === n) || {}).name || `${n}과목`;
+const part27 = q => q.s2027 === 3 ? (q.p2027 || (/건설/.test(q.subject || '') ? '건설' : '기계')) : '';
+const tag27 = q => q.s2027 ? `2027 ${q.s2027}과목${part27(q) ? '·' + part27(q) : ''}` : '';
+const is27src = src => /^(sub27|mock27)/.test(src || '');
+function sync27() { const b = $('t27'); if (b) b.setAttribute('aria-pressed', s27); }
 const same = q => q.same ? D.questions.filter(x => x.same === q.same).sort(sortQ) : [q];
 
 /* ---------- 화면: 탭/하단 메뉴 ---------- */
@@ -289,6 +307,28 @@ function vExams() {
   return `<div class="yr"><button class="circ" data-yr="${years[yi+1] ?? ''}" ${yi >= years.length - 1 ? 'disabled' : ''} aria-label="이전 연도">←</button><b>${year}년</b><button class="circ" data-yr="${years[yi-1] ?? ''}" ${yi <= 0 ? 'disabled' : ''} aria-label="다음 연도">→</button></div>
     <div class="sess">${cards}</div>${modeCards(!selEx || !byExam(selEx).length, `data-src="ex:${esc(selEx||'')}"`)}
     <div class="sep"></div><div class="sh"><h2>풀이 중인 회차</h2><small>최근 순</small></div>${progressList(() => true)}`;
+}
+
+function vSubjects27() {
+  if (!D.questions.length) return emptyBox();
+  const L = S27(), M = D.subjects2027 || {};
+  const rows = L.map(s => {
+    const qs = D.questions.filter(q => q.s2027 === s.no), w = qs.filter(q => wrongs[q.id]).length;
+    const pt = s.no === 3 ? ` · 기계 ${qs.filter(q => part27(q) === '기계').length} / 건설 ${qs.filter(q => part27(q) === '건설').length}` : '';
+    return `<button class="row" data-start="sub27:${s.no}" data-title="2027 ${s.no}과목 ${esc(s.name)}"><div><b>${s.no}과목 · ${esc(s.name)}</b><small>${qs.length}문제${pt} · 틀린 문제 ${w}개</small></div><em>연습 ›</em></button>`;
+  }).join('');
+  const un = D.questions.filter(q => !q.s2027);
+  const unLine = un.length
+    ? `<button class="row" data-start="sub27:0" data-title="2027 미분류 · 참고"><div><b>2027 미분류 · 참고</b><small>${un.length}문제 · 4과목에 확실히 대응되지 않아 따로 둔 문항</small></div><em>연습 ›</em></button>`
+    : `<p class="none" style="padding:12px 6px;text-align:left">2027 미분류 0문제 — 담긴 ${D.questions.length}문항 모두 출제 당시 과목이 2027 4과목 중 하나에 그대로 대응돼요.</p>`;
+  const srcs = (M.source || []).map(u => { const i = u.indexOf('http'); return i > 0 ? `<a href="${esc(u.slice(i))}" target="_blank" rel="noopener">${esc(u.slice(0, i).replace(/[\s:]+$/, ''))}</a>` : esc(u); }).join(' · ');
+  return `<div class="sh" style="margin-top:18px"><h2>과목별 학습</h2><small>2027년 4과목 개편 기준</small></div>
+    <div class="n27i"><b>${esc(M.title || '2027년 4과목')}</b> — ${esc(M.method || '객관식')} ${M.questions || 80}문항(과목별 ${M.perSubject || 20}문항) · ${M.minutes || 120}분<br>합격: ${esc(M.pass || '')}<br>문제·정답·해설은 출제 당시 원문 그대로이고, 과목 이름·번호만 2027년 1월 개편 기준으로 옮긴 매핑이에요. 통합 3과목은 기계·건설 두 갈래를 표시해 둬요.
+    <ul>${L.map(s => `<li>${s.no}과목 ${esc(s.name)} (${s.n}문항)${s.parts ? ' — ' + s.parts.join(' + ') : ''}</li>`).join('')}</ul>${srcs ? `<div class="src2">출처: ${srcs}</div>` : ''}${M.applies ? `<div class="src2">적용기간: ${esc(M.applies)}</div>` : ''}</div>
+    ${rows}${unLine}
+    <div class="sh" style="margin-top:18px"><h2>2027 실전 80문항 모의 연습</h2><small>과목별 20문항 · 120분</small></div>
+    <button class="row" data-start="mock27:" data-title="2027 실전 80문항"><div><b>2027 실전 80문항 시작</b><small>4과목 각 20문항 · 3과목은 기계 10 + 건설 10</small></div><em>풀기 ›</em></button>
+    <p style="color:var(--mut);margin:4px 0 0;font-size:14px">시험모드·실전모드(${M.minutes || 120}분 타이머)는 아래 <b>모의고사</b> 탭에서 골라요.</p>`;
 }
 
 function groupView(field, label, src) {
@@ -386,7 +426,7 @@ function vCards() {
     const BA = bl ? bl.ans : backA(q), BK = bl ? bl.full : backK(q);
     return `<div class="sh" style="margin-top:18px"><h2>${bl ? '법령 수치 빈칸' : '암기카드'}</h2><small>남은 카드 ${deck.ids.length} · 본 카드 ${deck.seen}</small></div>
       <div class="fc ${flip ? 'flip' : ''}" id="fc"><div class="fcin">
-        <div class="face" data-flip="1"><small>${esc(exName(e))} ${esc(q.no)}번 · ${esc(q.subject)}${q.important ? ' · 중요' : ''}</small><div class="ft">${F}</div><small>눌러서 뒤집기 · 왼쪽으로 밀면 몰라요, 오른쪽으로 밀면 알아요</small></div>
+        <div class="face" data-flip="1"><small>${esc(exName(e))} ${esc(q.no)}번 · ${esc(q.subject)}${s27 && q.s2027 ? ' · ' + esc(tag27(q)) : ''}${q.important ? ' · 중요' : ''}</small><div class="ft">${F}</div><small>눌러서 뒤집기 · 왼쪽으로 밀면 몰라요, 오른쪽으로 밀면 알아요</small></div>
         <div class="face back" data-flip="1"><small>정답</small><div class="ba">${esc(BA)}</div>${BK ? `<div class="bk">${markup(BK)}</div>` : ''}<small>${r ? `지난번 ${r.lv ? r.lv + '단계' : '다시 볼 카드'}` : '처음 보는 카드'}</small></div>
       </div></div>
       <div class="swh"><b>← 몰라요</b><em>알아요 →</em></div>
@@ -438,7 +478,14 @@ function vHome() {
 function vMock() {
   if (!D.questions.length) return emptyBox();
   const subs = subjList();
-  return `<div class="sh" style="margin-top:18px"><h2>섞어 풀기 모의고사</h2><small>담긴 모든 회차에서 과목별 무작위</small></div>
+  const L = S27();
+  const cnt27 = n => D.questions.filter(q => q.s2027 === n).length;
+  const ready27 = L.length > 0 && L.every(s => cnt27(s.no) >= s.n) && D.questions.filter(q => q.s2027 === 3 && part27(q) === '기계').length >= 10 && D.questions.filter(q => q.s2027 === 3 && part27(q) === '건설').length >= 10;
+  const m27 = `<div class="sh" style="margin-top:18px"><h2>2027 실전 80문항</h2><small>4과목 × 20문항 · ${(D.subjects2027 || {}).minutes || 120}분</small></div>
+    <p style="color:var(--mut);margin:4px 0 0">2027년 1월 개편 출제기준과 같은 구성으로 뽑아요. 1·2·4과목은 각 20문항, 3과목(기계·기구 및 건설공사 안전관리)은 기계 10 + 건설 10문항이에요. 채점은 2027년 4과목 기준(과목별 40점 이상, 평균 60점 이상)으로 매겨요.</p>
+    ${modeCards(!ready27, 'data-src="mock27:"')}
+    <div class="sep"></div>`;
+  return m27 + `<div class="sh" style="margin-top:18px"><h2>섞어 풀기 모의고사</h2><small>담긴 모든 회차에서 과목별 무작위</small></div>
     <p style="color:var(--mut);margin:4px 0 0">지금 ${D.exams.length}개 회차에서 과목마다 최대 20문제씩 섞어 뽑아요. 회차가 쌓일수록 더 고르게 섞여요. 지금 ${subs.length}과목 ${Math.min(D.questions.length, subs.reduce((a, s) => a + Math.min(20, D.questions.filter(q => q.subject === s).length), 0))}문제가 나와요.</p>
     ${modeCards(false, 'data-src="mock:"')}`;
 }
@@ -453,7 +500,8 @@ function vBookmark() {
 function render() {
   const v = location.hash.slice(1) || 'exams';
   nav(v);
-  const m = {exams:vExams, subjects:() => groupView('subject', '과목별 학습', 'sub'), topics:() => groupView('topic', '주제별 학습', 'top'), important:vImportant, cards:vCards, memo:vMemo, retry:vRetry, home:vHome, mock:vMock, bookmark:vBookmark}[v] || vExams;
+  sync27();
+  const m = {exams:vExams, subjects:() => s27 ? vSubjects27() : groupView('subject', '과목별 학습', 'sub'), topics:() => groupView('topic', '주제별 학습', 'top'), important:vImportant, cards:vCards, memo:vMemo, retry:vRetry, home:vHome, mock:vMock, bookmark:vBookmark}[v] || vExams;
   $('main').innerHTML = m();
 }
 
@@ -470,12 +518,27 @@ function idsFor(src) {
   if (k === 'bm') return D.questions.filter(q => marks[q.id]).sort(sortQ).map(q => q.id);
   if (k === 'one') return [v];
   if (k === 'mock') return subjList().flatMap(s => D.questions.filter(q => q.subject === s).sort(() => Math.random() - .5).slice(0, 20)).map(q => q.id);
+  if (k === 'sub27') return D.questions.filter(q => (q.s2027 || 0) === +v).sort(sortQ).map(q => q.id);
+  if (k === 'mock27') return mock27ids();
   return [];
+}
+const rnd = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+function mock27ids() {
+  const out = [];
+  S27().forEach(s => {
+    const pool = D.questions.filter(q => q.s2027 === s.no);
+    if (s.no === 3) {
+      const mach = rnd(pool.filter(q => part27(q) === '기계')).slice(0, 10);
+      const cons = rnd(pool.filter(q => part27(q) === '건설')).slice(0, 10);
+      out.push(...rnd([...mach, ...cons]));
+    } else out.push(...rnd(pool).slice(0, s.n));
+  });
+  return out.map(q => q.id);
 }
 function start(src, mode, title) {
   const ids = idsFor(src);
   if (!ids.length) return;
-  if (!title) { const e = exOf(src.slice(3)); title = src.startsWith('ex:') ? exName(e) : src.startsWith('mock') ? '모의고사' : src; }
+  if (!title) { const e = exOf(src.slice(3)); title = src.startsWith('ex:') ? exName(e) : src.startsWith('mock27') ? '2027 실전 80문항' : src.startsWith('mock') ? '모의고사' : src; }
   const key = src.startsWith('mock') ? 'mock:' + Date.now() : src;
   const old = sessions[key];
   if (old && !old.done && old.mode === mode) { S = old; }
@@ -530,7 +593,7 @@ function draw() {
       <a class="sb gai" href="${canHelp ? gaiUrl(q) : '#'}" target="_blank" rel="noopener" aria-disabled="${!canHelp}" title="이 문제를 구글 AI 모드로 검색 (새 탭)">🔎 구글 AI</a>
       ${S.mode !== 'practice' && !S.done ? `<button class="submit" id="sSubmit">제출</button>` : ''}
       <button class="ib bm" data-bm="${esc(q.id)}" aria-pressed="${!!marks[q.id]}" aria-label="북마크"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
-    <div class="qmeta"><span>${esc(exName(e))} ${esc(q.no)}번</span><span>· ${esc(q.subject)}</span>${q.topic ? `<span>· ${esc(q.topic)}</span>` : ''}${q.important ? '<span class="tag">중요</span>' : ''}${q.cnt ? `<span>· 출제 ${esc(q.cnt)}회</span>` : ''}${wrongs[q.id] ? `<span>· 틀린 횟수 ${wrongs[q.id]}</span>` : ''}</div>
+    <div class="qmeta"><span>${esc(exName(e))} ${esc(q.no)}번</span><span>· ${esc(q.subject)}</span>${(s27 || is27src(S.src)) && q.s2027 ? `<span class="tag27">· ${esc(tag27(q))}</span>` : ''}${q.topic ? `<span>· ${esc(q.topic)}</span>` : ''}${q.important ? '<span class="tag">중요</span>' : ''}${q.cnt ? `<span>· 출제 ${esc(q.cnt)}회</span>` : ''}${wrongs[q.id] ? `<span>· 틀린 횟수 ${wrongs[q.id]}</span>` : ''}</div>
     <div class="qtext">${markup(q.q)}</div>
     ${q.img ? `<div class="qimg"><img src="${esc(q.img)}" alt="${esc(q.no)}번 문제 그림"></div>` : ''}
     <div class="chs">${chs}</div>
@@ -640,8 +703,8 @@ function tally(q, n) {
 function finish(auto) {
   if (S.done) return;
   S.ids.forEach(id => { const q = qOf(id); if (q && S.ans[id] != null && S.mode !== 'practice') tally(q, S.ans[id]); });
-  const per = {};
-  S.ids.forEach(id => { const q = qOf(id); if (!q) return; const p = per[q.subject] = per[q.subject] || {n:0, r:0}; p.n++; if (q.answer && S.ans[id] === q.answer) p.r++; });
+  const per = {}, is27 = is27src(S.src);
+  S.ids.forEach(id => { const q = qOf(id); if (!q) return; const g = is27 && q.s2027 ? `${q.s2027}과목 ${name27(q.s2027)}` : q.subject; const p = per[g] = per[g] || {n:0, r:0}; p.n++; if (q.answer && S.ans[id] === q.answer) p.r++; });
   const all = Object.values(per), n = all.reduce((a, p) => a + p.n, 0), r = all.reduce((a, p) => a + p.r, 0);
   S.score = n ? Math.round(r / n * 100) : 0; S.done = true; persist();
   const fail = Object.values(per).some(p => p.r / p.n * 100 < 40);
@@ -654,6 +717,7 @@ function finish(auto) {
 }
 
 /* ---------- 이벤트 ---------- */
+$('n27bar').addEventListener('click', ev => { if (!ev.target.closest('#t27')) return; s27 = !s27; save('ssib-2027', s27); render(); });
 $('main').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.yr) { year = +b.dataset.yr; save('ssib-year', year); selEx = null; render(); }
